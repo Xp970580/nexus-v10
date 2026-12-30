@@ -1,12 +1,12 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 20,
-  "versionName": "0.5.4",
+  "versionCode": 21,
+  "versionName": "0.5.5",
   "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "sha256": "1203240a605a7bd853a86104ea33e5f85c752f6b951860d319e81c820a18356a",
-  "size": 56421223,
+  "sha256": "e7263c448cdce7de61ae434fef4460a6ad1dc35bf6ccbda50a1cf7191899ac06",
+  "size": 56423499,
   "publishedAt": "2026-12-30",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "v0.5.4：深度检查全部代码，修复悬浮窗并发/旧回调/可见性门禁、确认走棋方与箭头方向、棋力切换清旧结果、候选去重、取消更彻底、断点续传416自动重下"
+  "notes": "v0.5.5：主界面暂停悬浮识别、投屏并发保护、识别方向/暖色回退、应将搜索、摆棋校正与后台安装修复"
 }
