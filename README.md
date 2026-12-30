@@ -74,17 +74,22 @@ python -m http.server 8765
 
 不要只双击 `index.html`：`file://` 下 Service Worker 不会注册，热榜/天气/AI 的跨域请求也会受限。
 
-## 部署
+## 部署（已切换为自动部署）
 
-推荐直接拖 **`releases/NEXUS-V9-20261210x.zip`**，或拖 **`v8/` 文件夹**到 Netlify Drop。
-ZIP 的根目录已经包含 `index.html`，不需要再套一层文件夹。
+正式站：<https://likui-god.netlify.app/>。`Xp970580/nexus-v10` 的 `main` 分支已通过 GitHub App 连接 Netlify 项目 `likui-god`，推送到 `main` 后自动构建 `v8/` 并上线；**不再手动拖 ZIP，也不再用本机 Netlify CLI 发布。**
 
-**注意 AI**：Netlify Drop 只保证静态页面；`v8/netlify/functions/ai.mjs` 不会被 Drop 自动部署，AI 会返回 503。要在线使用 AI，必须用 Git 或 Netlify CLI 部署 functions，并在 Netlify 环境变量中设置 `ZHIPU_API_KEY`。完整步骤见 `docs/ai-proxy.md`。
+**给 AI 的约定**：详见根目录 `AGENTS.md`。站点改动并通过验收后，默认自动执行：
 
-项目根目录现在有 `index.html` 兜底：如果误拖了整个项目根目录，它会自动跳到 `v8/index.html`。
-如果使用 Git 连接 Netlify，根目录的 `netlify.toml` 已把发布目录设为 `v8`，不会把 `archive/` 发布出去。
+```powershell
+cd 'D:\学习\问卷星\网站'
+pwsh -NoProfile -File scripts\deploy\publish-site.ps1 -Bump -Message "这次改了什么"
+```
 
-如果 Netlify 仍提示部署失败，优先改用“拖文件夹”的方式；仍然失败时，记录页面上的完整错误文案再排查。
+脚本会自动统一版本戳、跑版本检查、归档、提交推送，并轮询线上确认新版本生效。
+
+App 更新页 <https://likui-god.netlify.app/xq.html> 的清单与 GitHub Releases 单文件 APK 联动；出新 APK 用 `scripts\deploy\publish-apk.ps1` 一条命令上传并自动部署，详见 `docs\自动发布与App更新说明.md`。
+
+旧的手动上传站保留在 `https://likui-god-legacy.netlify.app/` 作回滚，不要再作为发布目标。`netlify.toml` 已把发布目录设为 `v8`，函数目录为 `v8/netlify/functions`，不会把 `archive/` 发布出去。
 
 ## 已实现
 
