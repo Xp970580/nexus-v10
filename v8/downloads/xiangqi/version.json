@@ -1,12 +1,15 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 21,
-  "versionName": "0.5.5",
-  "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "sha256": "e7263c448cdce7de61ae434fef4460a6ad1dc35bf6ccbda50a1cf7191899ac06",
-  "size": 56423499,
-  "publishedAt": "2026-12-30",
+  "versionCode": 22,
+  "versionName": "0.5.6",
+  "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper-lite.apk",
+  "sha256": "d8a9f729b770960aa3f7fb7888074121156b45a90ced8117d60a791a6e8c51f1",
+  "size": 5704969,
+  "fullApkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
+  "fullSha256": "d219468fc97cf622d1225052fd3c7dfb82e4bc04663c8524f5857e1195f764cb",
+  "fullSize": 56424403,
+  "publishedAt": "2026-12-31",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "v0.5.5：主界面暂停悬浮识别、投屏并发保护、识别方向/暖色回退、应将搜索、摆棋校正与后台安装修复"
+  "notes": "v0.5.6：精简更新包约5.4MB复用NNUE模型 + 6路并发断点下载 + 网页完整包/App精简包双包发布"
 }

@@ -2,13 +2,13 @@
 (function () {
   'use strict';
 
-  var FALLBACK_VERSION = '0.5.5';
+  var FALLBACK_VERSION = '0.5.6';
   var FALLBACK_APK_URL = 'https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk';
   var staticInfo = {
     versionName: FALLBACK_VERSION,
     apkParts: [],
     apkUrl: FALLBACK_APK_URL,
-    size: 56423499
+    size: 56424403
   };
   var latestInfo = null;
   var busy = false;
@@ -62,16 +62,20 @@
       var notesEl = find('xqNotes');
       if (notesEl && info.notes) notesEl.textContent = String(info.notes);
 
+      // 网页下载完整包（含 NNUE 模型）；App 内更新走 version.json 的 apkUrl（有精简包时约 8MB）
+      var displaySize = Number(info.fullSize || info.size || 0);
+      var displayHash = String(info.fullSha256 || info.sha256 || '');
+
       var sizeEl = find('xqSize');
-      if (sizeEl && info.size) sizeEl.textContent = formatSize(Number(info.size)) + '（' + Number(info.size).toLocaleString('zh-CN') + ' 字节）';
+      if (sizeEl && displaySize) sizeEl.textContent = formatSize(displaySize) + '（' + displaySize.toLocaleString('zh-CN') + ' 字节）';
 
       var hashEl = find('xqHash');
-      if (hashEl && info.sha256) hashEl.textContent = String(info.sha256);
+      if (hashEl && displayHash) hashEl.textContent = displayHash;
 
       var dl = find('xqDownload');
-      if (dl && info.size) dl.textContent = '下载 APK（' + formatSize(Number(info.size)) + '）';
+      if (dl && displaySize) dl.textContent = '下载 APK（' + formatSize(displaySize) + '）';
 
-      setLive('更新源在线 · 已读取 v' + version + '（本站高速下载）', 'is-ok');
+      setLive('更新源在线 · 已读取 v' + version + '（网页提供完整包；App 内自动用精简更新包）', 'is-ok');
     } catch (err) {
       setLive('离线显示（无法读取实时更新源，显示静态版本信息）', 'is-warn');
     }
@@ -92,10 +96,12 @@
       var parts = partsOf(info);
       if (!parts.length) throw new Error('没有可下载的安装包');
       var fileName = '象棋支招器-v' + String(info.versionName || FALLBACK_VERSION) + '.apk';
+      var displaySize = Number(info.fullSize || info.size || 0);
+      var fullUrl = info.fullApkUrl || info.apkUrl;
 
-      // 单文件 APK：直接用浏览器原生下载，避免把 56MB 全读进内存再拼 Blob
-      if (info.apkUrl && (!Array.isArray(info.apkParts) || info.apkParts.length === 0)) {
-        var directUrl = resolvePart(info.apkUrl);
+      // 单文件 APK：直接用浏览器原生下载完整安装包（包含 NNUE 模型），避免把大文件全读进内存再拼 Blob
+      if (fullUrl && (!Array.isArray(info.apkParts) || info.apkParts.length === 0)) {
+        var directUrl = resolvePart(fullUrl);
         var link = document.createElement('a');
         link.href = directUrl;
         link.download = fileName;
@@ -104,7 +110,7 @@
         link.remove();
         setLive('已开始下载完整安装包 · 请到浏览器下载列表查看', 'is-ok');
         btn.textContent = '已开始下载 · 可再次点击重新下载';
-        setTimeout(function () { if (!busy) btn.textContent = '下载 APK（' + formatSize(info.size) + '）'; }, 5000);
+        setTimeout(function () { if (!busy) btn.textContent = '下载 APK（' + formatSize(displaySize) + '）'; }, 5000);
         return;
       }
 
@@ -131,7 +137,7 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 120000);
       setLive('已生成安装包 · 共 ' + formatSize(total) + '，请到浏览器下载列表查看', 'is-ok');
       btn.textContent = '已开始下载 · 可再次点击重新下载';
-      setTimeout(function () { if (!busy) btn.textContent = '下载 APK（' + formatSize(info.size) + '）'; }, 5000);
+      setTimeout(function () { if (!busy) btn.textContent = '下载 APK（' + formatSize(displaySize) + '）'; }, 5000);
     } catch (err) {
       var msg = err && err.message ? err.message : '网络错误';
       setLive('下载失败：' + msg, 'is-warn');
