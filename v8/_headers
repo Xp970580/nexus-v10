@@ -14,6 +14,22 @@
   X-Content-Type-Options: nosniff
   Access-Control-Allow-Origin: *
 
+# 手机象棋支招器 APK：浏览器端每次 revalidate（避免旧包），仅让 Netlify 边缘节点缓存整文件，
+# 让 App 的断点续传/分段 Range 请求直接命中边缘缓存，不再逐段回源限速。
+/downloads/xiangqi/xiangqi-helper-lite.apk
+  Content-Type: application/vnd.android.package-archive
+  Cache-Control: public, max-age=0, must-revalidate
+  Netlify-CDN-Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+  Access-Control-Allow-Origin: *
+
+/downloads/xiangqi/xiangqi-helper.apk
+  Content-Type: application/vnd.android.package-archive
+  Cache-Control: public, max-age=0, must-revalidate
+  Netlify-CDN-Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+  Access-Control-Allow-Origin: *
+
 /downloads/xiangqi/parts/*
   Content-Type: application/octet-stream
   Cache-Control: public, max-age=31536000, immutable

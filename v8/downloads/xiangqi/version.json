@@ -1,15 +1,15 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 23,
-  "versionName": "0.5.7",
+  "versionCode": 24,
+  "versionName": "0.5.8",
   "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper-lite.apk",
-  "sha256": "f14a6d495493ae936db499e4cea339528ece8d483e7fb9b05f02da9947bdaf9a",
-  "size": 5706477,
+  "sha256": "b65b725a9e7da4bed2b4edbb5ab0d288b7d2f682e4010dfaf513f9873a606d89",
+  "size": 2617468,
   "fullApkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "fullSha256": "0bf8ac9271d7a5cf007b137cdbe5c86cb3001e6a3751fe34cf4b3fa543fe118c",
-  "fullSize": 56425923,
+  "fullSha256": "ce93b35fa4f956741e065a4a4c5c46c30850490d2f5c281d60951c8a23a1330a",
+  "fullSize": 53336954,
   "publishedAt": "2026-12-31",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "v0.5.7 修复自动读盘漏帧后永久卡冲突；新增多步合法走法追子恢复、棋盘区域指纹探针避免每秒反复隐藏箭头识别导致闪烁/误识别；隐藏箭头后等画面稳定再取干净帧；移除固定220ms丢帧窗口；诊断日志更具体；识别更及时。"
+  "notes": "v0.5.8 下载提速：默认改回单连接直下（修复6路并发在Netlify逐段限速反慢约5倍）；APK请求去掉no-cache并启用Netlify边缘缓存；开启R8与资源裁剪，精简包从5.44MB降到2.50MB；保留断点续传与SHA-256校验。"
 }
