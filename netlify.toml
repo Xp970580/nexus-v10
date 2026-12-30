@@ -1,3 +1,4 @@
 [build]
+  command = "node scripts/deploy/fetch-apk.mjs"
   publish = "v8"
   functions = "v8/netlify/functions"

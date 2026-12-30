@@ -1,9 +1,9 @@
-/* 手机象棋支招器更新页：实时读取 version.json，优先从 GitHub Releases 下载单文件 APK（兼容旧分片清单） */
+/* 手机象棋支招器更新页：实时读取 version.json，优先从本站 Netlify CDN 下载单文件 APK（兼容旧分片清单） */
 (function () {
   'use strict';
 
   var FALLBACK_VERSION = '0.4.1';
-  var FALLBACK_APK_URL = 'https://github.com/Xp970580/nexus-v10/releases/latest/download/xiangqi-helper.apk';
+  var FALLBACK_APK_URL = 'https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk';
   var staticInfo = {
     versionName: FALLBACK_VERSION,
     apkParts: [],
@@ -71,7 +71,7 @@
       var dl = find('xqDownload');
       if (dl && info.size) dl.textContent = '下载 APK（' + formatSize(Number(info.size)) + '）';
 
-      setLive('更新源在线 · 已读取 v' + version + '（' + partsOf(info).length + ' 个分片）', 'is-ok');
+      setLive('更新源在线 · 已读取 v' + version + '（本站高速下载）', 'is-ok');
     } catch (err) {
       setLive('离线显示（无法读取实时更新源，显示静态版本信息）', 'is-warn');
     }
@@ -90,7 +90,23 @@
       }
       var info = latestInfo || staticInfo;
       var parts = partsOf(info);
-      if (!parts.length) throw new Error('没有可下载的安装包分片');
+      if (!parts.length) throw new Error('没有可下载的安装包');
+      var fileName = '象棋支招器-v' + String(info.versionName || FALLBACK_VERSION) + '.apk';
+
+      // 单文件 APK：直接用浏览器原生下载，避免把 56MB 全读进内存再拼 Blob
+      if (info.apkUrl && (!Array.isArray(info.apkParts) || info.apkParts.length === 0)) {
+        var directUrl = resolvePart(info.apkUrl);
+        var link = document.createElement('a');
+        link.href = directUrl;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setLive('已开始下载完整安装包 · 请到浏览器下载列表查看', 'is-ok');
+        btn.textContent = '已开始下载 · 可再次点击重新下载';
+        setTimeout(function () { if (!busy) btn.textContent = '下载 APK（' + formatSize(info.size) + '）'; }, 5000);
+        return;
+      }
 
       var buffers = [];
       var total = 0;
