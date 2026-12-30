@@ -1,0 +1,3 @@
+[build]
+  publish = "v8"
+  functions = "v8/netlify/functions"

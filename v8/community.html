@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script defer src="assets/version.js?v=20261230d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同频广场 · NEXUS V10</title>
+<meta name="description" content="NEXUS 同频广场：本周话题、共建清单与本地草稿。默认只在本机保存，可选配置 Supabase 远程社区。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050912">
+<link rel="preload" href="assets/core.js?v=20261230d" as="script">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="同频广场 · NEXUS V9">
+<meta property="og:description" content="先做社区感，再做真社区：本周话题、精选卡、本地草稿与可选远程发布。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
+<link rel="stylesheet" href="assets/plus.css?v=20261230d">
+<link rel="stylesheet" href="assets/tokens.css?v=20261230d">
+<link rel="stylesheet" href="assets/components.css?v=20261230d">
+<link rel="stylesheet" href="assets/v9.css?v=20261230d">
+<link rel="stylesheet" href="assets/identity.css?v=20261230d">
+<script src="assets/core.js?v=20261230d" defer></script>
+<script src="assets/plus.js?v=20261230d" defer></script>
+<script src="assets/v9.js?v=20261230d" defer></script>
+<script src="assets/identity.js?v=20261230d" defer></script>
+<script src="assets/community.js?v=20261230d" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS · 本地优先的个人 WebOS">
+<meta name="twitter:image" content="assets/og-cover.png">
+<meta name="twitter:image:alt" content="NEXUS V9 分享封面：今天，先做一件真正重要的事。">
+
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="同频广场 · NEXUS V9">
+<meta name="twitter:description" content="NEXUS 同频广场：本周话题、共建清单与本地草稿。默认只在本机保存，可选配置 Supabase 远程社区。">
+<meta name="application-name" content="NEXUS">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="assets/v10.css?v=20261230d">
+</head>
+<body class="v9" data-page="community" data-shell="v9">
+<a class="skip-link" href="#main">跳到主内容</a>
+<noscript><div class="noscript-note">NEXUS 依赖 JavaScript 运行。请在浏览器允许本站脚本后刷新页面。</div></noscript>
+<div id="siteHeader"></div>
+
+<div id="communityNotice" class="community-notice" hidden role="status"></div>
+
+<main id="main" class="shell">
+  <header class="page-title">
+    <p class="eyebrow"><span class="dot"></span>COMMUNITY / LOCAL-FIRST</p>
+    <div data-s="row10">
+      <h1>同频广场：<span>先做社区感，再做真社区</span></h1>
+      <span class="community-mode-badge" id="communityModeBadge">本机模式</span>
+    </div>
+    <p>这里不伪造在线人数，也不假装有人回复。默认所有内容只在这台设备上；你可以在设置里接自己的 Supabase，把广场变成真正的多人社区。</p>
+  </header>
+
+  <section class="community-hero" aria-labelledby="weeklyTitle">
+    <div>
+      <span class="community-kicker">WEEKLY / PROMPT</span>
+      <h2 id="weeklyTitle">本周话题</h2>
+      <p class="community-topic-prompt" id="communityWeekPrompt">你最近用 NEXUS 解决了什么小问题？</p>
+      <p>不用写长文，一条具体的用法、一个踩过的坑，或一个“我希望有”的功能就够了。先把它存成草稿，再决定要不要发出去。</p>
+      <div class="community-topic-actions">
+        <button class="btn soft sm" id="communityTopicDraft" type="button">就这个话题写一条</button>
+        <button class="btn ghost sm" id="communityTopicShare" type="button">复制邀请文案</button>
+      </div>
+      <div class="community-week-meta" id="communityWeekMeta" role="status" aria-live="polite"></div>
+    </div>
+    <div class="community-rules">
+      <b>这里的规则</b>
+      <span>只发自己愿意公开的内容；不搬运隐私，不冒充他人；不刷屏，不引战。远程模式只在你配置后生效，管理员是你自己。</span>
+    </div>
+  </section>
+
+  <div class="community-layout">
+    <div class="community-main">
+      <div class="community-tabs" role="tablist" aria-label="社区视图">
+        <button class="community-tab on" type="button" data-community-tab="feed" role="tab" aria-selected="true" aria-controls="communityFeedView">广场</button>
+        <button class="community-tab" type="button" data-community-tab="drafts" role="tab" aria-selected="false" aria-controls="communityDraftsView">我的草稿 <span id="communityDraftCount">0</span></button>
+        <button class="community-tab" type="button" data-community-tab="settings" role="tab" aria-selected="false" aria-controls="communitySettingsView">设置 / 远程</button>
+      </div>
+
+      <section id="communityFeedView" role="tabpanel">
+        <section class="community-composer" aria-labelledby="composerTitle">
+          <h2 id="composerTitle">写一条</h2>
+          <p id="communityPublishHint">当前是本机模式：发布只会进入这台设备的广场，不会上传。</p>
+          <div class="community-field">
+            <label for="communityName">署名</label>
+            <div class="community-name-row"><span class="community-avatar" id="communityAvatar">N</span><input id="communityName" name="communityName" maxlength="24" value="本机访客" autocomplete="name"></div>
+          </div>
+          <div class="community-field">
+            <label for="communityTopicSelect">话题</label>
+            <select id="communityTopicSelect"></select>
+          </div>
+          <div class="community-field">
+            <label for="communityTitle">标题</label>
+            <input autocomplete="off" id="communityTitle" maxlength="80" placeholder="一句话说清楚你要分享什么">
+          </div>
+          <div class="community-field">
+            <label for="communityBody">正文</label>
+            <textarea id="communityBody" maxlength="1200" placeholder="具体一点：你做了什么、遇到了什么、结果如何。"></textarea>
+          </div>
+          <div class="community-composer-actions">
+            <button class="btn soft sm" id="communitySaveDraft" type="button">存草稿</button>
+            <button class="btn sm" id="communityPublish" type="button">发布</button>
+            <button class="btn ghost sm" id="communityClearComposer" type="button">清空</button>
+            <span class="mini-note" id="communityComposerCount">0 / 1200</span>
+            <span class="mini-note" id="communityComposerStatus" role="status"></span>
+          </div>
+        </section>
+        <div id="communityFeed" class="community-feed" aria-live="polite"></div>
+      </section>
+
+      <section id="communityDraftsView" class="community-main" role="tabpanel" hidden>
+        <div id="communityDrafts" class="community-feed"></div>
+      </section>
+
+      <section id="communitySettingsView" class="community-main" role="tabpanel" hidden>
+        <div class="community-composer community-settings">
+          <h2>远程社区（可选）</h2>
+          <p>默认不需要设置。只有你希望别人也能看到帖子时，才填自己的 Supabase 项目。`anon` key 会保存在本机浏览器，不要填 `service_role` key。</p>
+          <div class="community-field">
+            <label for="communityEndpoint">Supabase URL</label>
+            <input id="communityEndpoint" placeholder="https://你的项目.supabase.co" autocomplete="off" inputmode="url" enterkeyhint="done">
+          </div>
+          <div class="community-field">
+            <label for="communityAnonKey">anon key</label>
+            <input id="communityAnonKey" placeholder="eyJ…（可公开的 anon key）" autocomplete="off">
+          </div>
+          <div class="community-field">
+            <label for="communityTable">帖子表名</label>
+            <input id="communityTable" value="nexus_posts" autocomplete="off">
+          </div>
+          <div class="community-composer-actions">
+            <button class="btn soft sm" id="communitySaveConfig" type="button">保存配置</button>
+            <button class="btn ghost sm" id="communityTest" type="button">测试连接</button>
+            <button class="btn ghost sm" id="communityClearConfig" type="button">清除远程配置</button>
+          </div>
+          <p id="communityConfigStatus" class="mini-note" role="status"></p>
+          <div class="community-help">
+            需要先在 Supabase 建表并开启 RLS 策略，表结构见项目文档 <code>docs/community-supabase.md</code>。
+            如果连接失败，页面会显示具体错误；不会偷偷切回本机并假装成功。
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="community-side">
+      <div class="community-side-card">
+        <h3>本周共建</h3>
+        <div class="community-topic-list" id="communityTopicList"></div>
+      </div>
+      <div class="community-side-card">
+        <h3>发帖模板</h3>
+        <div class="community-topic-list" id="communityTemplates"></div>
+        <p class="mini-note" data-s="mt8">只填入本机表单，不自动发布；当前表单有内容时不会覆盖。</p>
+      </div>
+      <div class="community-side-card">
+        <h3>本机清单</h3>
+        <div id="communityChecklist"></div>
+        <p class="mini-note" data-s="mt8">只勾在本机，不上传，也不作为考核。</p>
+      </div>
+      <div class="community-side-card">
+        <h3>回访与周报</h3>
+        <div class="community-topic-actions">
+          <button class="btn ghost sm" id="communityNotify" type="button">开启回应通知</button>
+          <button class="btn ghost sm" id="communityDigest" type="button">生成本周周报</button>
+        </div>
+        <p id="communityNotifyStatus" class="mini-note" data-s="mt8">默认关闭；只在远程模式检查新回应，不会伪造通知。</p>
+        <p class="mini-note" data-s="mt6">周报只汇总本机/远程真实帖子，生成草稿后由你决定是否发布。</p>
+      </div>
+      <div class="community-side-card">
+        <h3>模式说明</h3>
+        <p id="communityModeNote">本机模式：帖子、草稿、共鸣都只在当前浏览器。换设备或清缓存会丢，建议在个人中枢导出备份。</p>
+        <p class="mini-note" data-s="mt8">远程模式：需要 Supabase；你仍然是管理员，负责审核与删除。</p>
+        <div class="community-topic-actions" data-s="mt10">
+          <a class="btn ghost sm" href="profile.html">去个人中枢备份 →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<div id="siteFooter"></div>
+
+<div class="overlay" id="communityDigestOverlay" hidden>
+  <div class="modal community-digest-modal" role="dialog" aria-modal="true" aria-labelledby="communityDigestTitle">
+    <div class="card-head" data-s="mb6">
+      <div><span class="card-kicker">WEEKLY / DRAFT</span><h2 id="communityDigestTitle" data-s="fs20">本周社区周报</h2></div>
+      <button class="icon-btn" id="closeCommunityDigest" type="button" aria-label="关闭">×</button>
+    </div>
+    <p class="mini-note">只汇总本周真实帖子与回应；这是草稿，不会自动发布。</p>
+    <textarea id="communityDigestText" class="community-digest-text" rows="14" aria-label="本周周报草稿"></textarea>
+    <div class="mini-actions">
+      <button class="btn sm" id="copyCommunityDigest" type="button">复制周报</button>
+      <button class="btn ghost sm" id="communityDigestDraft" type="button">存为社区草稿</button>
+      <button class="btn ghost sm" id="communityDigestClose" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
+

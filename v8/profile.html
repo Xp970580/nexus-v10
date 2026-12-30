@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script defer src="assets/version.js?v=20261230d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人中枢 · NEXUS V10</title>
+<meta name="description" content="NEXUS 个人中枢：等级、经验、成就、签到、加密便签、收藏与本地设置。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050912">
+<link rel="preload" href="assets/core.js?v=20261230d" as="script">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="个人中枢 · NEXUS V9">
+<meta property="og:description" content="你的赛博档案：等级、成就与只属于本机的数据。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
+<link rel="stylesheet" href="assets/plus.css?v=20261230d">
+<link rel="stylesheet" href="assets/tokens.css?v=20261230d">
+<link rel="stylesheet" href="assets/components.css?v=20261230d">
+<link rel="stylesheet" href="assets/identity.css?v=20261230d">
+<link rel="stylesheet" href="assets/v9.css?v=20261230d">
+<script src="assets/core.js?v=20261230d" defer></script>
+<script src="assets/plus.js?v=20261230d" defer></script>
+<script src="assets/identity.js?v=20261230d" defer></script>
+<script src="assets/profile.js?v=20261230d" defer></script>
+<script src="assets/v9.js?v=20261230d" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS · 本地优先的个人 WebOS">
+<meta name="twitter:image" content="assets/og-cover.png">
+<meta name="twitter:image:alt" content="NEXUS V9 分享封面：今天，先做一件真正重要的事。">
+
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="个人中枢 · NEXUS V9">
+<meta name="twitter:description" content="NEXUS 个人中枢：等级、经验、成就、签到、加密便签、收藏与本地设置。">
+<meta name="application-name" content="NEXUS">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="assets/v10.css?v=20261230d">
+</head>
+<body class="v9" data-page="profile" data-shell="v9">
+<a class="skip-link" href="#main">跳到主内容</a>
+<noscript><div class="noscript-note">NEXUS 依赖 JavaScript 运行。请在浏览器允许本站脚本后刷新页面。</div></noscript>
+<div id="siteHeader"></div>
+
+<main id="main" class="shell">
+  <div class="profile-console-head">
+    <div>
+      <p class="profile-kicker">IDENTITY / LOCAL</p>
+      <h1>个人档案</h1>
+      <p class="mini-note">等级、经验、便签与收藏只保存在本机。没有账号，也没有云端同步。</p>
+    </div>
+    <a class="v9-btn" href="#memo">写一条便签</a>
+  </div>
+
+  <section class="profile-dash" aria-label="个人档案概览">
+    <div class="profile-hero glass" aria-label="本机档案卡">
+      <div class="avatar" id="avatar" title="点击切换头像" role="button" tabindex="0">N</div>
+      <div class="profile-id">
+        <div class="profile-name-row">
+          <input autocomplete="off" id="displayName" type="text" maxlength="16" value="NEXUS 住户" aria-label="显示名称">
+          <button class="btn ghost sm" id="saveName" type="button">保存</button>
+        </div>
+        <p class="profile-level" data-level-name>Lv.1 代码搬运工</p>
+        <div class="progress-row"><div class="progress"><i data-level-progress></i></div><span class="mono" data-level-percent>0%</span></div>
+        <p class="mini-note">经验 <b data-exp>0</b> · 下一级 <b data-exp-next>40</b> · 访问页面即可获得经验</p>
+        <p class="mini-note" id="identityBioText">本机身份 · 未生成公开名片</p>
+      </div>
+      <button class="btn sm" id="checkinBtn" type="button">今日签到</button>
+    </div>
+
+    <aside class="profile-side" aria-label="今日状态与最近活动">
+      <article class="glass profile-status-card" aria-labelledby="profileStatusTitle">
+        <div class="profile-mini-head"><span class="profile-kicker">TODAY / STATUS</span><h2 id="profileStatusTitle">今日状态</h2></div>
+        <div class="profile-status-grid">
+          <div><span>等级</span><b data-level-name>Lv.1 代码搬运工</b></div>
+          <div><span>经验</span><b data-exp>0</b></div>
+          <div><span>连续签到</span><b id="streak">0 天</b></div>
+        </div>
+        <p class="mini-note" id="profileTodayHint">今天还没签到。</p>
+      </article>
+
+      <article class="glass profile-activity-card" aria-labelledby="profileActivityTitle">
+        <div class="profile-mini-head"><span class="profile-kicker">RECENT / 03</span><h2 id="profileActivityTitle">最近 3 条活动</h2></div>
+        <div class="profile-activity-list" id="recentActivity"><p class="profile-activity-empty">正在读取本机活动…</p></div>
+        <a class="profile-activity-all" href="timeline.html">查看全部 →</a>
+      </article>
+    </aside>
+  </section>
+
+  <section class="profile-grid">
+    <article class="glass profile-card identity-card" aria-labelledby="identityTitle">
+      <div class="card-head"><div><span class="card-kicker">IDENTITY / OPT-IN</span><h2 class="card-title" id="identityTitle">本机身份与公开名片</h2></div><span class="badge">默认私密</span></div>
+      <p class="mini-note">昵称和头像只存在这台设备。只有你勾选「允许生成公开名片」并选中内容后，名片链接才会包含对应信息；不生成就什么都不会上传。</p>
+      <div class="identity-editor">
+        <div class="field"><label for="identityBio">一句话简介</label><input autocomplete="off" id="identityBio" maxlength="100" placeholder="例如：把复杂的事拆成能复用的链"></div>
+        <label class="identity-toggle"><input type="checkbox" id="identityPublic"> 允许生成公开名片（默认关闭）</label>
+      </div>
+      <div class="identity-picks" id="identityPicks"></div>
+      <div class="mini-actions">
+        <button class="btn sm" id="identitySave" type="button">保存身份</button>
+        <button class="btn soft sm" id="identityCard" type="button">生成并复制名片链接</button>
+        <a class="btn ghost sm" id="identityPreview" href="card.html" target="_blank" rel="noopener">预览名片</a>
+      </div>
+      <p class="hint-line" id="identityStatus">默认全部私密；名片链接不包含便签正文、API Key 或加密内容。</p>
+    </article>
+
+    <article class="glass profile-card calendar-card" aria-labelledby="calendarTitle">
+      <div class="card-head"><div><span class="card-kicker">STREAK / CALENDAR</span><h2 class="card-title" id="calendarTitle">最近 35 天签到</h2></div><span class="badge" id="calendarBadge">LOCAL</span></div>
+      <p class="mini-note">只记录日期，不记录具体时间；连续 3 天和 7 天会解锁徽章。</p>
+      <div class="checkin-calendar" id="checkinCalendar" aria-label="最近 35 天签到记录"></div>
+    </article>
+
+    <article class="glass profile-card" aria-labelledby="achTitle">
+      <div class="card-head"><div><span class="card-kicker">BADGES</span><h2 class="card-title" id="achTitle">成就徽章</h2></div><span class="badge" id="achBadge">0/6</span></div>
+      <div class="achievement-grid" id="achievementGrid"></div>
+    </article>
+
+    <article class="glass profile-card" id="memo" aria-labelledby="memoTitle">
+      <div class="card-head"><div><span class="card-kicker">MEMO TIMELINE</span><h2 class="card-title" id="memoTitle">普通便签</h2></div><span class="badge">LOCAL</span></div>
+      <p class="mini-note">不加密的快速记事，按时间倒序保存在本机。选中文字后点「存便签」、以后工具和情报的结果，也会进入这条时间线。</p>
+      <div class="memo-toolbar">
+        <input class="memo-search" id="memoSearch" type="search" placeholder="搜索便签或标签…" autocomplete="off" aria-label="搜索普通便签" enterkeyhint="search">
+        <button class="btn soft sm" id="memoNew" type="button">新建便签</button>
+      </div>
+      <div class="memo-list" id="memoList" aria-live="polite"></div>
+      <button class="btn ghost sm memo-more" id="memoMore" type="button" hidden>加载更多</button>
+      <div class="memo-editor">
+        <div class="memo-editor-head"><b id="memoEditorMode">新建便签</b><span id="memoTimeText">尚未保存</span></div>
+        <textarea class="memo-area" id="memoInput" rows="3" maxlength="4000" placeholder="记一条待办、一个链接，或一句提醒…" aria-label="普通便签内容"></textarea>
+        <div class="memo-meta-row">
+          <span class="mini-note" id="memoCount">0 / 4000</span>
+          <input autocomplete="off" class="memo-tags" id="memoTags" type="text" maxlength="80" placeholder="标签，用逗号分隔" aria-label="便签标签">
+        </div>
+        <div class="mini-actions">
+          <button class="btn sm" id="memoSave" type="button">保存便签</button>
+          <button class="btn ghost sm" id="memoCancel" type="button">取消编辑</button>
+          <button class="btn ghost sm" id="memoClear" type="button">清空输入</button>
+        </div>
+      </div>
+      <p class="hint-line" id="memoStatus">普通便签不上传、不加密，请不要放密钥或隐私数据。</p>
+    </article>
+
+    <article class="glass profile-card" aria-labelledby="noteTitle">
+      <div class="card-head"><div><span class="card-kicker">ENCRYPTED NOTE</span><h2 class="card-title" id="noteTitle">加密便签</h2></div><span class="badge">AES-GCM</span></div>
+      <p class="mini-note" id="noteHint">用口令加密后保存在本地；口令不保存，忘记无法恢复。加密依赖浏览器 WebCrypto。</p>
+      <textarea class="memo-area" id="noteInput" rows="4" placeholder="写下只想留在这台设备上的内容…" aria-label="加密便签内容" aria-describedby="noteHint"></textarea>
+      <div class="field"><label for="notePass">口令</label><input id="notePass" type="password" placeholder="至少 6 位，不要复用重要密码" autocomplete="new-password"></div>
+      <div class="mini-actions">
+        <button class="btn sm" id="lockNote" type="button">加密保存</button>
+        <button class="btn soft sm" id="unlockNote" type="button">解锁读取</button>
+        <button class="btn ghost sm" id="clearNote" type="button">删除</button>
+      </div>
+      <p class="hint-line" id="noteStatus">还没有加密便签。</p>
+    </article>
+
+    <article class="glass profile-card" aria-labelledby="favTitle">
+      <div class="card-head"><div><h2 class="card-title" id="favTitle">统一收藏夹</h2></div><span class="badge" id="favCount">0</span></div>
+      <p class="mini-note">工具、资源、情报、便签共用一套收藏；只记录编号和标题，不保存文件、不上传。</p>
+      <div class="fav-tabs" id="favTabs">
+        <button class="fav-tab is-on" type="button" data-fav-tab="all">全部</button>
+        <button class="fav-tab" type="button" data-fav-tab="tools">工具</button>
+        <button class="fav-tab" type="button" data-fav-tab="resources">资源</button>
+        <button class="fav-tab" type="button" data-fav-tab="intel">情报</button>
+        <button class="fav-tab" type="button" data-fav-tab="memos">便签</button>
+      </div>
+      <div class="fav-list" id="favList"></div>
+      <p class="hint-line" id="favHint">还没有收藏。在工具页、资源页或情报页点收藏即可。</p>
+    </article>
+
+    <article class="glass profile-card" aria-labelledby="dataTitle">
+      <div class="card-head"><div><span class="card-kicker">LOCAL DATA</span><h2 class="card-title" id="dataTitle">本地设置</h2></div></div>
+      <label class="switch wide-switch"><input type="checkbox" id="particlesToggle" checked><span>星空粒子背景</span></label>
+      <p class="mini-note">关闭粒子可减少低性能设备上的绘制开销；设置立即生效并保存在本机。</p>
+      <label class="switch wide-switch" data-s="mt8"><input type="checkbox" id="exportSensitive"><span>导出时包含敏感数据（便签/帖子正文、事件日志、API Key / 对话 / 加密便签 / 远程社区配置）</span></label>
+      <p class="mini-note">默认关闭：默认导出只有计数与元数据，不含正文。Base64 只是混淆，不是加密；导出文件请勿上传到公共网盘。</p>
+      <label class="switch wide-switch" data-s="mt8"><input type="checkbox" id="exportResurfaceDetail"><span>导出回捞明细（条目标记、理由、时间；不含正文）</span></label>
+      <p class="mini-note">默认只导出回捞计数；勾选后才包含 items/events 标记。</p>
+      <div class="mini-actions">
+        <button class="btn soft sm" id="exportData" type="button">导出本地数据</button>
+        <button class="btn ghost sm" id="importData" type="button">导入备份</button>
+        <button class="btn ghost sm" id="wipeData" type="button">清除全部本地数据</button>
+        <button class="btn ghost sm" id="resurfaceClear" type="button">清除回捞记录</button>
+      </div>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+      <p class="mini-note" id="errorLogNote" hidden>最近异常记录 <b id="errorLogCount">0</b> 条（只存在本机，不会进入导出备份）。<button class="text-link" id="errorLogClear" type="button">清空</button></p>
+      <p class="hint-line" id="exportHint">默认只导出计数与元数据：不含便签正文、帖子/草稿原文、事件日志、API Key、AI 对话或加密便签。</p>
+    </article>
+  </section>
+</main>
+<div id="siteFooter"></div>
+</body>
+</html>
+

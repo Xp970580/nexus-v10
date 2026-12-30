@@ -1,0 +1,26 @@
+/* NEXUS V9 · 公开名片 */
+.card-page { max-width: 880px; }
+.card-topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0 18px; color:var(--dim); }
+.card-topbar a { color:var(--cyan); text-decoration:none; }
+.card-stage { padding:26px; overflow:hidden; position:relative; }
+.card-stage:before { content:''; position:absolute; inset:-40% -20% auto; height:220px; background:radial-gradient(ellipse at 30% 20%,rgba(0,242,254,.12),transparent 65%),radial-gradient(ellipse at 85% 0%,rgba(176,107,255,.14),transparent 65%); pointer-events:none; }
+.card-profile { position:relative; display:flex; align-items:center; gap:16px; padding-bottom:18px; border-bottom:1px solid rgba(255,255,255,.08); }
+.card-avatar { width:74px; height:74px; display:grid; place-items:center; flex:none; border-radius:22px; border:1px solid rgba(0,242,254,.38); background:rgba(0,242,254,.08); font-size:34px; box-shadow:0 0 28px rgba(0,242,254,.12); }
+.card-name { margin:0; font-size:26px; letter-spacing:.01em; }
+.card-bio { margin:6px 0 0; color:var(--dim); line-height:1.6; max-width:52ch; }
+.card-meta { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; }
+.card-section { padding-top:18px; }
+.card-section h3 { margin:0 0 10px; font-size:13px; color:var(--cyan); letter-spacing:.12em; text-transform:uppercase; }
+.card-items { display:grid; gap:8px; }
+.card-item { display:block; padding:12px 14px; border:1px solid rgba(255,255,255,.1); border-radius:12px; background:rgba(255,255,255,.025); color:var(--text); text-decoration:none; }
+.card-item:hover { border-color:rgba(0,242,254,.4); background:rgba(0,242,254,.05); }
+.card-item b { display:block; font-size:14px; }
+.card-item small { display:block; color:var(--dim); margin-top:4px; line-height:1.5; }
+.card-item p { margin:6px 0 0; color:var(--dim); font-size:13px; line-height:1.6; white-space:pre-wrap; }
+.card-empty { padding:18px 0; color:var(--dim); }
+.card-footnote { margin-top:18px; }
+.card-loading { color:var(--dim); padding:24px 0; }
+body.theme-light .card-profile { border-bottom-color:rgba(15,23,42,.12); }
+body.theme-light .card-item { border-color:rgba(15,23,42,.12); background:rgba(15,23,42,.025); }
+body.theme-light .card-item:hover { border-color:rgba(0,150,175,.4); background:rgba(0,150,175,.05); }
+@media (max-width:560px){ .card-stage{padding:18px}.card-avatar{width:58px;height:58px;font-size:26px}.card-name{font-size:22px} }

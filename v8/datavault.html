@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script defer src="assets/version.js?v=20261230d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据保险库 · NEXUS V10</title>
+<meta name="description" content="NEXUS 数据保险库：导出、导入、体检本机数据，管理 PWA 缓存。所有操作只在本机完成。">
+<meta name="theme-color" content="#050912">
+<link rel="preload" href="assets/core.js?v=20261230d" as="script">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="数据保险库 · NEXUS V9">
+<meta property="og:description" content="导出、导入、体检本机数据，管理 PWA 缓存；全量导出会先点数并提示未加密风险，所有操作只在本机完成。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
+<link rel="stylesheet" href="assets/plus.css?v=20261230d">
+<link rel="stylesheet" href="assets/tokens.css?v=20261230d">
+<link rel="stylesheet" href="assets/components.css?v=20261230d">
+<link rel="stylesheet" href="assets/v9.css?v=20261230d">
+<link rel="stylesheet" href="assets/workshop.css?v=20261230d">
+<script src="assets/core.js?v=20261230d" defer></script>
+<script src="assets/plus.js?v=20261230d" defer></script>
+<script src="assets/datavault.js?v=20261230d" defer></script>
+<script src="assets/v9.js?v=20261230d" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS · 本地优先的个人 WebOS">
+<meta name="twitter:image" content="assets/og-cover.png">
+<meta name="twitter:image:alt" content="NEXUS V9 分享封面：今天，先做一件真正重要的事。">
+
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="数据保险库 · NEXUS V9">
+<meta name="twitter:description" content="NEXUS 数据保险库：导出、导入、体检本机数据，管理 PWA 缓存。所有操作只在本机完成。">
+<meta name="application-name" content="NEXUS">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="assets/v10.css?v=20261230d">
+</head>
+<body class="v9" data-page="datavault" data-shell="v9">
+<a class="skip-link" href="#main">跳到主内容</a>
+<noscript><div class="noscript-note">NEXUS 依赖 JavaScript 运行。请在浏览器允许本站脚本后刷新页面。</div></noscript>
+<div id="siteHeader"></div>
+
+<main class="shell ws-shell" id="main">
+  <section class="ws-hero v9-reveal" aria-labelledby="vaultTitle">
+    <div>
+      <p class="ws-kicker">DATA / VAULT</p>
+      <h1 id="vaultTitle">先备份，<br><span>再折腾。</span></h1>
+      <p class="ws-hero-lead">把便签、收藏、对话、设置和玄机结果导出成一个 JSON；需要时再导入。这里只处理以 <code>nexus.</code> 开头的本机键，不碰微信、QQ 或其他网站的数据。</p>
+      <div class="ws-hero-actions">
+        <button class="v9-btn primary" id="exportBtn" type="button">导出全部 NEXUS 数据</button>
+        <a class="v9-btn ghost" href="capabilities.html">回到能力中枢</a>
+      </div>
+    </div>
+    <aside class="ws-hero-aside" aria-label="数据保险库边界">
+      <p class="ws-kicker">LOCAL ONLY</p>
+      <p>导出文件只包含当前浏览器的 NEXUS 数据。导入时会覆盖同名的本机键；建议先导出，再导入。</p>
+    </aside>
+  </section>
+
+  <section class="ws-stats v9-reveal" aria-label="数据概览">
+    <div class="ws-stat"><span>NEXUS KEYS</span><b id="vaultStatKeys">—</b><small>本机键数量</small></div>
+    <div class="ws-stat"><span>APPROX SIZE</span><b id="vaultStatSize">—</b><small>localStorage 约占用</small></div>
+    <div class="ws-stat"><span>CACHE ENTRIES</span><b id="vaultStatCache">—</b><small>PWA 缓存条目</small></div>
+    <div class="ws-stat"><span>LAST EXPORT</span><b id="vaultStatBackup">—</b><small>最近一次导出</small></div>
+  </section>
+
+  <div class="ws-layout is-two">
+    <section class="ws-panel v9-reveal" aria-labelledby="backupTitle">
+      <div class="ws-panel-head">
+        <div><p class="ws-kicker">BACKUP / RESTORE</p><h2 id="backupTitle">备份与恢复</h2></div>
+        <span class="badge" id="vaultStatus">READY</span>
+      </div>
+
+      <div class="ws-actions">
+        <button class="btn sm" id="exportBtn2" type="button">导出 JSON</button>
+        <button class="btn ghost sm" id="exportNotesBtn" type="button">导出便签 Markdown</button>
+        <label class="btn ghost sm" for="importFile">选择导入文件</label>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+      </div>
+
+      <div class="ws-hint">导出文件包含你的便签与对话，属于隐私文件。不要上传到网盘公开链接，也不要发给不认识的人。</div>
+
+      <div id="importPreview" hidden>
+        <div class="divider"></div>
+        <div class="ws-panel-head"><h2>导入预览</h2><span class="badge" id="importBadge">—</span></div>
+        <p class="ws-mini" id="importSummary">—</p>
+        <label class="ws-check"><input type="checkbox" id="importBackupFirst" checked> <span>导入前先自动导出一份当前备份</span></label>
+        <div class="ws-actions">
+          <button class="btn sm" id="applyImportBtn" type="button">确认导入（合并）</button>
+          <button class="btn ghost sm" id="cancelImportBtn" type="button">取消</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="ws-panel-head"><h2>数据清单</h2><span class="badge" id="vaultKeyCount">—</span></div>
+      <label class="ws-search" for="vaultSearch">
+        <span aria-hidden="true">⌕</span>
+        <input id="vaultSearch" type="search" placeholder="筛选键名：memo、ai、favorites…" autocomplete="off" aria-label="筛选数据键">
+      </label>
+      <div class="ws-table-wrap">
+        <table class="ws-table">
+          <thead><tr><th scope="col">键</th><th scope="col">约大小</th><th scope="col">预览</th></tr></thead>
+          <tbody id="vaultTable"></tbody>
+        </table>
+      </div>
+      <p class="ws-mini" id="vaultTableEmpty" hidden>没有匹配的键。</p>
+    </section>
+
+    <aside class="ws-panel v9-reveal" aria-labelledby="healthTitle">
+      <div class="ws-panel-head"><h2 id="healthTitle">数据体检</h2><span class="badge">LOCAL</span></div>
+      <div class="ws-data-grid">
+        <div class="ws-data-card"><span>NOTES</span><b id="vaultNotes">—</b><small>便签</small></div>
+        <div class="ws-data-card"><span>FAVORITES</span><b id="vaultFavs">—</b><small>收藏</small></div>
+        <div class="ws-data-card"><span>AI CHATS</span><b id="vaultChats">—</b><small>对话</small></div>
+        <div class="ws-data-card"><span>POSTS</span><b id="vaultPosts">—</b><small>帖子</small></div>
+        <div class="ws-data-card"><span>TOOL LOG</span><b id="vaultTools">—</b><small>工具记录</small></div>
+        <div class="ws-data-card"><span>XUANJI</span><b id="vaultXuanji">—</b><small>排盘记录</small></div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="ws-panel-head"><h2>存储与缓存</h2><span class="badge" id="vaultQuotaBadge">—</span></div>
+      <p class="ws-mini" id="vaultQuotaText">正在读取浏览器存储估算…</p>
+      <div class="ws-meter" aria-hidden="true"><i id="vaultQuotaBar"></i></div>
+      <div class="ws-actions">
+        <button class="btn ghost sm" id="refreshVaultBtn" type="button">刷新</button>
+        <button class="btn ghost sm" id="clearCacheBtn" type="button">清理 NEXUS 缓存</button>
+      </div>
+      <div class="ws-list" id="cacheList" aria-live="polite"></div>
+
+      <div class="divider"></div>
+      <div class="ws-panel-head"><h2>危险区</h2><span class="badge">IRREVERSIBLE</span></div>
+      <p class="ws-mini">清除所有以 <code>nexus.</code> 开头的本机键。先导出备份，再输入 <code>DELETE</code> 解锁。</p>
+      <div class="ws-field">
+        <label for="wipeConfirm">输入 DELETE 确认</label>
+        <input class="ws-input" id="wipeConfirm" type="text" placeholder="DELETE" autocomplete="off">
+      </div>
+      <label class="ws-check"><input type="checkbox" id="wipeBackupFirst" checked> <span>清除前先自动导出一份备份</span></label>
+      <div class="ws-actions">
+        <button class="btn ghost sm" id="wipeBtn" type="button" disabled>清除 NEXUS 数据</button>
+      </div>
+      <p class="ws-hint is-danger">此操作不可撤销。不会删除非 NEXUS 数据，也不会清空整个浏览器。</p>
+    </aside>
+  </div>
+</main>
+
+<div id="siteFooter"></div>
+</body>
+</html>
+

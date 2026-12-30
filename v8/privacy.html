@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script defer src="assets/version.js?v=20261230d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 · NEXUS</title>
+<meta name="description" content="NEXUS 隐私政策：本地存储、第三方 API 请求、无账号与无追踪的说明。">
+<meta name="theme-color" content="#050912">
+<link rel="preload" href="assets/core.js?v=20261230d" as="script">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="隐私政策 · NEXUS">
+<meta property="og:description" content="你的数据在哪里，什么时候会离开浏览器。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
+<link rel="stylesheet" href="assets/plus.css?v=20261230d">
+<link rel="stylesheet" href="assets/tokens.css?v=20261230d">
+<link rel="stylesheet" href="assets/components.css?v=20261230d">
+<link rel="stylesheet" href="assets/v9.css?v=20261230d">
+<script src="assets/core.js?v=20261230d" defer></script>
+<script src="assets/plus.js?v=20261230d" defer></script>
+<script src="assets/v9.js?v=20261230d" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS · 本地优先的个人 WebOS">
+<meta name="twitter:image" content="assets/og-cover.png">
+<meta name="twitter:image:alt" content="NEXUS V9 分享封面：今天，先做一件真正重要的事。">
+
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="隐私政策 · NEXUS">
+<meta name="twitter:description" content="NEXUS 隐私政策：本地存储、第三方 API 请求、无账号与无追踪的说明。">
+<meta name="application-name" content="NEXUS">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="assets/v10.css?v=20261230d">
+</head>
+<body class="v9" data-page="privacy" data-shell="v9">
+<a class="skip-link" href="#main">跳到主内容</a>
+<noscript><div class="noscript-note">NEXUS 依赖 JavaScript 运行。请在浏览器允许本站脚本后刷新页面。</div></noscript>
+<div id="siteHeader"></div>
+
+<main id="main" class="shell privacy-page">
+  <header class="page-title">
+    <p class="eyebrow"><span class="dot"></span>PRIVACY / PLAIN LANGUAGE</p>
+    <h1>隐私政策：<span>说清楚数据去哪了</span></h1>
+    <p>最后更新：2026 年 12 月 24 日。这份说明适用于 NEXUS V10 静态站点。它不是法律意见，但尽量把真实的数据流向写清楚。</p>
+  </header>
+
+  <article class="glass privacy-card">
+    <h2>一、我们收集什么</h2>
+    <p>NEXUS 不建立账号系统，不收集姓名、手机号、邮箱、身份证号等个人身份信息，也不接入统计、广告或用户画像 SDK。站点本身没有服务端数据库。</p>
+    <p>你在页面中输入的内容（密码、BMI、JSON、便签、加密便签、AI 问题、本地公屏留言等）默认只在当前浏览器中处理。密码、BMI、JSON、Base64 等工具页不会把输入发送到任何服务器。联机大厅默认使用本机演示（仅当前浏览器）；只有在 <code>assets/online-config.js</code> 配置了 Supabase URL 与 anon public key 时，游客联机才使用 Supabase 匿名会话同步房间与棋局，不要求邮箱、手机号、密码或实名信息。</p>
+  </article>
+
+  <article class="glass privacy-card">
+    <h2>二、保存在浏览器本地的数据</h2>
+    <p>为了让你下次打开时还在，以下数据会写入当前浏览器的 localStorage 或 sessionStorage：</p>
+    <ul>
+      <li>等级、经验、成就、签到记录、显示名称与本机身份（昵称、头像、简介、公开开关）；</li>
+      <li>首页便签、收藏/偏好、搜索历史、粒子背景开关；</li>
+      <li>AI 对话历史与 AI 接口配置；智谱模式不保存 Key，自定义模式才可能保存本机接口密钥；</li>
+      <li>社区帖子、草稿、回访通知开关、已读回应、本人帖子标识；若你启用远程社区，帖子和回应会发送到你配置的 Supabase；V10.0 起社区页默认隐藏，旧帖子只作为本机存档显示在“我的内容”；</li>
+      <li>游客联机数据：本机演示的房间与走子记录（<code>nexus.online.demo.rooms.v1</code>）、当前标签页的演示游客身份与房间 ID（sessionStorage），或配置远程联机后的游客昵称、匿名会话令牌与当前房间 ID（<code>nexus.online.guest.v1</code> / <code>nexus.online.currentRoom.v1</code>）；不保存密码或支付信息；</li>
+      <li>天气城市、抽签结果、本机公屏留言；</li>
+      <li>玄机排盘的显示主题、我的命造、命盘档案与测算历史（<code>xj_theme</code> / <code>my_birth</code> / <code>bz_history</code> / <code>xj_history</code>，历史最多 30 条），默认只存当前浏览器，可随备份导出；</li>
+      <li>加密便签的密文、盐与 IV（不含口令，也不含明文）；</li>
+      <li>异常记录：页面出现未被处理的脚本错误时，只记录错误文本、出错文件与行号、发生时间，最多 20 条，仅存本机；</li>
+      <li>若干功能状态键（例如「今天已清理过经验账本」「收藏已迁移」这类标记），只用于避免重复执行，不含内容数据。</li>
+    </ul>
+    <p>导出备份默认不包含异常记录，也不包含已按日清理掉的经验账本明细；异常记录可以在「个人中枢 → 本地设置」里看到条数并一键清空。自 <code>20261201d</code> 起，玄机排盘的 <code>xj_theme</code> / <code>my_birth</code> / <code>bz_history</code> / <code>xj_history</code> 也纳入备份与恢复（导入时会校验 JSON 结构），「清除全部本地数据」同样会清除这 4 个键。</p>
+    <p>自定义 AI 接口的密钥会以 Base64 编码写入 localStorage。Base64 只是编码，<strong>不是加密</strong>；能访问这台设备浏览器存储的人仍可能读取它。智谱模式已改为服务端代理，浏览器不保存智谱 Key。不要在公共电脑上保存任何真实密钥。</p>
+    <p>「公开名片」默认关闭。只有你在个人中枢勾选允许生成、并选中要公开的帖子/工具/收藏后，点击生成才会把对应内容编码进一条链接；名片页不经过 NEXUS 服务器。你把链接发给谁，谁就能看到链接里的内容。</p>
+    <p>你可以随时在「个人中枢 → 本地设置」导出或清除这些数据。清除后不可恢复。</p>
+  </article>
+
+  <article class="glass privacy-card">
+    <h2>三、什么时候会请求第三方</h2>
+    <p>只有你主动使用对应功能时，浏览器才会向第三方发起请求：</p>
+    <ul>
+      <li><strong>热榜：</strong>请求 <code>api.vvhan.com</code>；失败时尝试 <code>api.codelife.cc</code>。请求会暴露你的 IP、浏览器类型与大致网络位置，具体以对方的隐私政策为准。</li>
+      <li><strong>天气：</strong>先请求 <code>get.geojs.io</code> 获取大致城市，再请求 <code>wttr.in</code> 获取天气。城市也可能来自你手动填写的值。</li>
+      <li><strong>AI：</strong>只有你选择智谱或自定义接口并点击发送后，问题与对话上下文才会发送到站内 <code>/api/ai</code> 代理（智谱模式）或你配置的接口地址（自定义模式）。智谱 Key 只存在服务端环境变量；代理不记录请求体、Authorization 或 Key，只做转发与限流。</li>
+      <li><strong>远程社区（可选）：</strong>只有你保存 Supabase 配置并在设置中测试/发布后，帖子、回应、署名与时间才会写入你自己的 Supabase 表；匿名 key 会保存在本机。NEXUS 不托管你的社区数据。</li>
+      <li><strong>游客联机（可选）：</strong>默认本机演示不发起远程请求；配置 Supabase 后，页面会向该 Supabase 项目发起匿名登录并写入房间号、游客昵称、棋盘、走子记录与对局结果。请勿在昵称中填写真实姓名、联系方式、病历等敏感信息。</li>
+      <li><strong>公开名片：</strong>名片内容只编码在链接中，不写入 NEXUS 服务器；对方打开链接时由浏览器本地解码。</li>
+      <li><strong>外部链接：</strong>资源页与工具页中的外链会打开第三方站点；打开后适用对方的隐私政策。</li>
+    </ul>
+    <p>上述第三方可能记录访问日志、使用 Cookie 或类似技术。NEXUS 无法控制这些服务，也无法替你删除它们的数据。</p>
+  </article>
+
+  <article class="glass privacy-card">
+    <h2>四、Cookie 与追踪</h2>
+    <p>NEXUS 自身不设置广告 Cookie，不读取第三方 Cookie，不进行跨站追踪。第三方 API 是否设置 Cookie，取决于对方服务与你的浏览器设置。</p>
+    <p>本站不使用 Google Analytics、百度统计、Matomo 等访问统计工具。若未来接入，会在本页更新说明并明确标注。</p>
+  </article>
+
+  <article class="glass privacy-card">
+    <h2>五、离线缓存</h2>
+    <p>在 http(s) 环境下，Service Worker 会缓存本站的 HTML、CSS、JS 与图标，以便断网打开。缓存保存在浏览器中，可通过清除站点数据移除。离线时，依赖网络的热榜、天气与 AI 请求会失败，页面会显示缓存或演示数据。</p>
+  </article>
+
+  <article class="glass privacy-card">
+    <h2>六、儿童与敏感信息</h2>
+    <p>本站不是面向儿童设计的产品，也不建议未成年人在无人指导下填写健康、身份或财务信息。请不要在 AI 对话、便签或公屏中提交身份证号、银行卡号、病历、他人隐私等敏感内容。</p>
+  </article>
+
+  <article class="glass privacy-card">
+    <h2>七、你的选择</h2>
+    <ul>
+      <li>不填写任何输入框，即可使用静态页面与本地工具；</li>
+      <li>在浏览器设置中清除本站的 Cookie/站点数据，即可删除本地档案、身份、名片和社区草稿；</li>
+      <li>不配置 AI 密钥，即可只使用本地规则引擎；智谱模式不需要也不建议在浏览器填 Key；</li>
+      <li>不勾选「允许生成公开名片」，就不会生成含身份信息的分享链接；</li>
+      <li>不启用远程社区，帖子和回应只留在本机；关闭回应通知可停止浏览器通知；</li>
+      <li>联机大厅可随时点“重置游客”生成新的匿名身份并离开当前房间；清缓存/站点数据后旧游客身份与战绩不可找回；</li>
+      <li>关闭粒子背景可减少绘制开销，不影响功能；浅色主题下星空会自动停止绘制；</li>
+      <li>异常记录可单独清空，也可以随「清除全部本地数据」一并删除。</li>
+    </ul>
+    <p>如果你对数据流向有疑问，请先停止使用相关第三方功能，并在清除本地数据前导出备份。</p>
+  </article>
+
+  <article class="glass privacy-card">
+    <h2>八、变更</h2>
+    <p>当功能或第三方服务发生变化时，本页会更新日期与对应段落。继续使用即表示你了解上述数据流向；如果你不同意，请不要使用对应的联网功能。</p>
+    <p><a class="link" href="about.html">了解 NEXUS 的设计原则 →</a></p>
+  </article>
+</main>
+<div id="siteFooter"></div>
+</body>
+</html>
+

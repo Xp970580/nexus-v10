@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script defer src="../assets/version.js?v=20261230d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>玄机排盘 · 传统术数综合排盘 | NEXUS</title>
+<meta name="description" content="NEXUS 的术数排盘子应用：八字、紫微、六爻、梅花、奇门、大六壬、小六壬、测字、择日、堪舆、姓名、七政、一掌经、称骨、流年、今日运势等 19 个模块，全部在本机计算，不联网。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f5efe2">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:title" content="玄机排盘 · 传统术数综合排盘 | NEXUS">
+<meta property="og:description" content="NEXUS 的术数排盘子应用：八字、紫微、六爻、梅花、奇门、大六壬、小六壬、测字、择日、堪舆、姓名、七政、一掌经、称骨、流年、今日运势等 19 个模块，全部在本机计算，不联网。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/og-cover.png">
+<meta property="og:image:alt" content="NEXUS 玄机排盘">
+<link rel="stylesheet" href="xuanji.css?v=20261230d">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+<header class="nx-topbar">
+  <div class="nx-topbar-inner">
+    <a class="nx-brand" href="../index.html" aria-label="NEXUS 首页">
+      <span class="nx-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <b>NEXUS</b><span class="nx-brand-ver">V10</span>
+    </a>
+    <nav class="nx-nav" aria-label="NEXUS 主导航">
+      <a href="../index.html">今日</a>
+      <a href="../tools.html">工具</a>
+      <a href="../games.html">联机</a>
+      <a href="../timeline.html">内容</a>
+      <a href="../profile.html">我的</a>
+    </nav>
+    <a class="nx-back-link" href="../zen.html">← 返回玄学</a>
+  </div>
+</header>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="#a83228" stroke-width="2"/>
+        <path d="M20 4a16 16 0 0 1 0 32a8 8 0 0 1 0-16a8 8 0 0 0 0-16z" fill="#a83228"/>
+        <circle cx="20" cy="13" r="2.4" fill="#f5efe2"/>
+        <circle cx="20" cy="27" r="2.4" fill="#a83228"/>
+      </svg>
+      <div>
+        <h1 class="brand-name">玄机排盘</h1>
+        <div class="brand-sub">传 统 术 数 综 合 排 盘 系 统</div>
+      </div>
+    </div>
+    <div class="top-tag">多法互参 · 一主多辅</div>
+    <button class="btn btn-ghost xjs1" id="theme_btn" data-act="0">主题·自动</button>
+    <button class="btn btn-ghost xjs1" id="teach_btn" data-act="1">学 堂</button>
+    <button class="btn btn-ghost xjs1" id="help_btn" data-act="2">说 明</button>
+    <button class="btn btn-ghost xjs1" id="dict_btn" data-act="3">词 典</button>
+    <button class="btn btn-ghost xjs1" id="hist_btn" data-act="4">历 史</button>
+  </header>
+  <div id="hist_panel" class="ref-panel hidden xjs2">
+    <div class="rp-title">最近测算记录（仅记模块与标题，点击回到模块重新测算；最多30条）<button class="btn btn-ghost xjs3" data-act="5">清空</button></div>
+    <div id="hist_list" class="xjs4"></div>
+  </div>
+  
+
+  <!-- 术语词典弹窗 -->
+  <div id="dict_mask" class="help-mask" data-act="6">
+    <div class="help-box xjs5">
+      <button class="btn btn-ghost help-close" data-act="7">关闭 ✕</button>
+      <h2>术语速查词典</h2>
+      <p class="xjs6">按 天干地支 / 五行 / 八字 / 神煞 / 紫微 / 奇门六壬 / 六爻梅花 / 通用 分类，点词条可复制。</p>
+      <div id="dict_list" class="xjs7"></div>
+    </div>
+  </div>
+
+  <!-- 使用说明弹窗 -->
+  <div id="help_mask" class="help-mask" data-act="8" role="dialog" aria-modal="true" aria-labelledby="help_title">
+    <div class="help-box">
+      <button class="btn btn-ghost help-close" data-act="9">关闭 ✕</button>
+      <h2 id="help_title">使用说明</h2>
+      <template data-tpl-body="help">
+      <p>这是一套传统术数排盘工具，共 19 个术数模块，全在本页内。<b>不用联网</b>，所有计算都在你自己电脑上完成。结果按古籍规则推得，<b>仅供参考，请理性看待</b>。</p>
+
+      <h3>一、第一次用：先填出生信息</h3>
+      <p>1. 点「八字命理」，填出生<b>年月日时</b>和<b>性别</b>。</p>
+      <p>2. <b>出生地城市一定要选</b>——系统按经度把出生时间校正为「真太阳时」，城市选错时辰可能就错，整盘都偏。</p>
+      <p>3. 点「排盘」出结果。紫微、七政、一掌经共用这份信息，填一次通用。</p>
+      <div class="h-tip">晚上 23:00–24:00 出生：用「晚子时」开关（归当日/归次日，两派分歧，默认归次日），拿不准就两种都排来对照。</div>
+
+      <h3>二、结果页怎么看（四件套）</h3>
+      <div class="h-card">
+      <h4>① 本盘速览</h4><p>最上方卡片，挑出本盘最关键的 5~6 条结论，赶时间看它即可。</p>
+      <h4>② 趋避建议</h4><p><b class="xjs8">宜</b>（绿）=适合做什么，<b class="xjs9">忌</b>（红）=避开什么，条末括号注明出处栏目，全部抽取自下方专业断语原文。</p>
+      <h4>③ 专业断语 + 白话</h4><p>一栏一栏的正式断语；<b>每栏下面一行浅色「白话」</b>，看不懂术语看白话。</p>
+      <h4>④ 底部按钮</h4><p>导出命盘 / 复制结果 / 打印；顶部「历 史」可回看最近 30 次测算（仅存本机）。</p>
+      </div>
+
+      <h3>三、19 个术数模块什么时候用</h3>
+      <table>
+        <tr><th class="xjs10">功能</th><th>干什么用</th></tr>
+        <tr><td><b>八字命理</b></td><td>一生的底子：性格、事业、财运、婚姻、配偶长相类型、桃花、贵人属相、婚恋年份、十年大运</td></tr>
+        <tr><td><b>紫微斗数</b></td><td>把人生分 12 宫（命/财/事业/夫妻…）逐个细看</td></tr>
+        <tr><td><b>八字合婚</b></td><td>两人生日合看：哪里互补哪里冲，附相处建议</td></tr>
+        <tr><td><b>六爻占卜</b></td><td>问一件具体的事成不成；问一个具体的人（长相、性情、利弊）看「对方特征」栏</td></tr>
+        <tr><td><b>梅花易数</b></td><td>按时间起卦快占一件事，体用生克断吉凶</td></tr>
+        <tr><td><b>奇门遁甲</b></td><td>问财/事/婚的策略盘：往哪个方向、何时动有利</td></tr>
+        <tr><td><b>大六壬</b></td><td>三传断一件事的开端、过程、结局</td></tr>
+        <tr><td><b>小六壬</b></td><td>掐指快占，一事一断，最简单</td></tr>
+        <tr><td><b>测字</b></td><td>随手写一个字问事，按康熙字典笔画起卦</td></tr>
+        <tr><td><b>择日黄历</b></td><td>结婚、开业、搬家、动土选日子，每日宜忌直接列</td></tr>
+        <tr><td><b>多法互参</b></td><td>八字+紫微+六爻一起算，看结论一不一致</td></tr>
+        <tr><td><b>堪舆风水</b></td><td>按命卦看家中方位吉凶：床、门、灶朝哪</td></tr>
+        <tr><td><b>姓名学</b></td><td>名字五格打分；按八字喜用推荐起名用字</td></tr>
+        <tr><td><b>七政四余</b></td><td>古典星命：按真实星象看星曜落宿</td></tr>
+        <tr><td><b>一掌经</b></td><td>达摩十二宫，一掌推命途起伏</td></tr>
+      </table>
+
+      <h3>四、"看人"的三栏（别会错意）</h3>
+      <div class="h-card">
+      <p><b>八字·配偶相貌</b>：未来配偶的<b>类型</b>（高矮胖瘦、脸型、肤色）。男看财星、女看官星加夫妻宫；五行对形貌：木=修长清秀、火=红润、土=敦厚、金=白净有轮廓、水=圆润眼大。</p>
+      <p><b>八字·桃花</b>：感情易动的年份与恋爱对象类型。命局带桃花=人缘天生旺；不带的逢桃花年易动。</p>
+      <p><b>六爻·对方特征</b>：起卦问"某个人"时看此栏——应爻五行断形貌、六亲断性情（父母=长辈型、官鬼=威严型、子孙=乐天型、妻财=务实型、兄弟=平辈型）。</p>
+      </div>
+      <div class="h-tip"><b>重要</b>：这类栏目只能看出"类型"，看不出照片级长相。说"白净"指气质那一挂，不当标准答案——当参考可以，当定论就会觉得"不准"。</div>
+
+      <h3>五、常见问题</h3>
+      <p><b>时辰记不清？</b>选最接近的；完全不知道可不填时柱，其余三柱照样看。</p>
+      <p><b>日柱和别的网站差一天？</b>多是真太阳时校正（本系统按城市经度校正）或晚子时归属不同——是口径差异，不是算错。</p>
+      <p><b>感觉"不准"？</b>先查：生日、城市、晚子时开关。都对仍觉不准——命理是概率性参考，尤其长相性格只到"类型"级。</p>
+      <p><b>同一件事测两次不一样？</b>六爻、测字按起卦时刻起课，时刻不同卦不同，属正常；八字紫微是定盘，同一天算多少遍都一样。</p>
+      <p><b>数据会外传吗？</b>不会。全部计算在本机，断网可用；历史只存在你自己浏览器。</p>
+
+      <p class="xjs11">断语依《渊海子平》《三命通会》《紫微斗数全书》《增删卜易》《大六壬指南》等典籍规则编写；白话与建议为预写模板，不做自由发挥。术数为传统文化，结果仅供参考。</p>
+      </template>
+    </div>
+  </div>
+
+  <!-- 学堂弹窗：逐模块教学/辅助解读 -->
+  <div id="teach_mask" class="help-mask" data-act="10" role="dialog" aria-modal="true" aria-labelledby="teach_title">
+    <div class="help-box">
+      <button class="btn btn-ghost help-close" data-act="11">关闭 ✕</button>
+      <h2 id="teach_title">排盘学堂 · 结果怎么读</h2>
+      <template data-tpl-body="teach">
+      <p>每个模块一节教程，教你按<b>正确的顺序</b>看结果。打开学堂时会自动跳到你当前所在模块的教程。</p>
+
+      <details id="teach_base" open><summary>入门：通用看法（先看这个）</summary><div>
+        <p><b>第1步</b> 看「本盘速览」——整盘最重要的几条结论。</p>
+        <p><b>第2步</b> 看「趋避建议」——绿=宜做，红=避开。</p>
+        <p><b>第3步</b> 逐栏看专业断语，<b>术语不懂就看栏下浅色「白话」</b>。</p>
+        <p><b>第4步</b> 记住五行口诀：<b>木火土金水，顺位相生，隔位相克</b>（木生火、火生土…；木克土、土克水…）。断语里"生我=帮我，克我=管我，我生=我付出，我克=我得利"。</p>
+      </div></details>
+
+      <details id="teach_bazi"><summary>八字命理：六步看一生</summary><div>
+        <p><b>①日主</b>：先看"身强/身弱"——强能任事，弱宜借力。</p>
+        <p><b>②格局+喜用</b>：喜用神是你的"贵人五行"，之后所有建议都围绕它。</p>
+        <p><b>③事业/财运</b>：看官星（事业）、财星（钱财）的强弱状态。</p>
+        <p><b>④婚姻+配偶相貌</b>：男看财星、女看官星，配合夫妻宫；相貌是"类型"参考。</p>
+        <p><b>⑤桃花+婚期</b>：感情易动的年份，主动把握。</p>
+        <p><b>⑥大运</b>：十年一换的运势节奏，好运进取、平运守成。</p>
+      </div></details>
+
+      <details id="teach_ziwei"><summary>紫微斗数：先命宫，后十二宫</summary><div>
+        <p><b>①命宫主星</b>=你的性格底色；<b>②身宫</b>=后天发展方向。</p>
+        <p><b>③十二宫</b>逐宫看各领域（财帛=钱、官禄=事业、夫妻=婚姻…）。</p>
+        <p><b>④庙旺落陷</b>：星的强弱等级，庙旺是强项、落陷需谨慎。</p>
+        <p><b>⑤大限</b>：十年一宫，看当下走在哪个领域运。</p>
+      </div></details>
+
+      <details id="teach_hehun"><summary>八字合婚：总分+六维</summary><div>
+        <p><b>①综合得分</b>（满分15）：≥11 天作之合、≥8 良缘可期、≥5 中平需磨合。</p>
+        <p><b>②六维雷达</b>：看哪一维最短——那就是两人要磨合的点。</p>
+        <p><b>③五行互补</b>：对方最旺的五行恰好是你缺的（喜用），才是真互补。</p>
+        <p><b>④冲克</b>：日支相冲不代表不能在一起，看建议栏怎么调和。</p>
+      </div></details>
+
+      <details id="teach_liuyao"><summary>六爻占卜：问事问人最对口</summary><div>
+        <p><b>①吉凶标签</b>：先看卦名旁的吉/凶/中平。</p>
+        <p><b>②世应</b>：世爻=你，应爻=对方或那件事。</p>
+        <p><b>③用神</b>：所问之事的代表爻；<b>④旺衰</b>：月建日辰生扶则事有底气。</p>
+        <p><b>⑤动爻</b>：事情变化的关键点；变卦=最终走向。</p>
+        <p><b>⑥对方特征</b>：问人时看——应爻五行断形貌、六亲断性情、旺衰断对方当下靠不靠得住。</p>
+        <p><b>⑦起卦日期</b>：补卦、复盘旧卦时填写，月建日辰六神都按它算；留空=今天。</p>
+      </div></details>
+
+      <details id="teach_meihua"><summary>梅花易数：体用生克一线看</summary><div>
+        <p><b>①体卦=自己，用卦=事情</b>：用生体=事来就我（吉）；体生用=我去就事（耗）；用克体=事压我（凶）；体克用=我制事（可为但费力）。</p>
+        <p><b>②互卦</b>=过程，<b>变卦</b>=结局。体卦旺相则底气足。</p>
+      </div></details>
+
+      <details id="teach_qimen"><summary>奇门遁甲：策略盘这么看</summary><div>
+        <p><b>①吉凶格</b>总断；<b>②值符值使</b>=这盘的主宰。</p>
+        <p><b>③门宫关系</b>：门迫/宫制=行动受阻，宜缓；比和/相生=顺。</p>
+        <p><b>④用神落宫</b>：问财看生门、问事看开门、问婚看六合，落宫旺相则事成。</p>
+        <p><b>⑤趋避建议卡</b>：直接告诉你往哪动、何时动。</p>
+      </div></details>
+
+      <details id="teach_liuren"><summary>大六壬：三传看事情三段</summary><div>
+        <p><b>①初传</b>=事情开端，<b>中传</b>=发展过程，<b>末传</b>=最终结果。</p>
+        <p><b>②四课</b>=事情的来由与对立面；<b>③天将</b>（贵人、青龙…）给每传定性。</p>
+        <p>三传生日干=事顺；三传克日干=事逆。</p>
+      </div></details>
+
+      <details id="teach_xliun"><summary>小六壬：一宫直断</summary><div>
+        <p>落宫即答案：<b>大安</b>=安稳可成、<b>留连</b>=拖延反复、<b>速喜</b>=快成有喜、<b>赤口</b>=口舌是非、<b>小吉</b>=和合顺遂、<b>空亡</b>=落空难成。</p>
+        <p>「历程」栏看月→日→时三数怎么走到这一宫。</p>
+      </div></details>
+
+      <details id="teach_cezi"><summary>测字：一字一卦</summary><div>
+        <p>①先看「字义」直断；②笔画起的卦看吉凶走向；③结合你选的事项类型看对应断语。</p>
+        <p>字要随手写、第一念想到的字最准。</p>
+      </div></details>
+
+      <details id="teach_zheji"><summary>择日黄历：三步选日子</summary><div>
+        <p><b>①宜/忌</b>栏：你要办的事在"宜"里就能用，在"忌"里换天。</p>
+        <p><b>②冲生肖</b>：这天冲你的生肖就避开（如冲兔，属兔不用）。</p>
+        <p><b>③吉神凶煞</b>：吉神多=顺，凶煞多=慎。</p>
+      </div></details>
+
+      <details id="teach_hucan"><summary>多法互参：看一致还是打架</summary><div>
+        <p><b>①总断</b>：命层（八字/紫微）+卜层（六爻/六壬等）投票的平均结论。</p>
+        <p><b>②各法一致</b>=结论可信度高；<b>③出现分歧</b>：看哪一法独异，多半是它的口径问题，以多数为准。</p>
+        <p>注意：六爻在互参里按<b>时间起卦</b>，和独立六爻的手报三数卦源不同，结论互相参照即可。</p>
+      </div></details>
+
+      <details id="teach_kanyu"><summary>堪舆风水：命卦对方位</summary><div>
+        <p><b>①命卦</b>：分东四命/西四命。<b>②四吉方</b>（生气/延年/天医/伏位）：门、床、灶宜朝这些方向。</p>
+        <p><b>③四凶方</b>：忌作卧室主位；不得不作时用化解栏的办法。</p>
+      </div></details>
+
+      <details id="teach_xingming"><summary>姓名学：五格+喜用</summary><div>
+        <p><b>①五格</b>（天/人/地/总/外）：人格=主运最重要，总格=一生总势。</p>
+        <p><b>②三才配置</b>：天人地三格五行的生克，相生为顺。</p>
+        <p><b>③起名</b>：按八字喜用选补字五行；正式起名请结合完整八字（页面有注明）。</p>
+      </div></details>
+
+      <details id="teach_qizheng"><summary>七政四余：看星曜住哪间"房"</summary><div>
+        <p><b>①十一星曜</b>各落二十八宿某度：宿吉=住得好，宿凶=住得差。</p>
+        <p><b>②五星行</b>："星性×宿度"合参——星吉宿吉=吉上加吉；星凶宿吉=凶性得制；星吉宿凶=吉力打折；星凶宿凶=要留意的领域。</p>
+        <p><b>③命宫</b>：安身立命之宿，统看全局。</p>
+      </div></details>
+
+      <details id="teach_yizhang"><summary>一掌经：十二宫顺推</summary><div>
+        <p>按农历月日时在一掌上起十二宫，逐宫看：命、财、兄弟、田宅、男女、奴仆、夫妻、疾厄、迁移、官禄、福德、相貌。落到哪宫强，哪个领域就顺。</p>
+      </div></details>
+
+      <details id="teach_chenggu"><summary>称骨算命：四骨相加看分档</summary><div>
+        <p><b>①</b>年、月、日、时各有骨重，四项相加得总骨重；<b>②</b>再查对应的称骨歌。</p>
+        <p>骨重是传统分档，不是越重越好；同一骨重在不同版本歌诀里措辞也有差异。</p>
+      </div></details>
+
+      <details id="teach_liunian"><summary>流年运程：一年一张小盘</summary><div>
+        <p><b>①</b>流年干支对日主起十神；<b>②</b>流年支与日支论刑冲合害；<b>③</b>再叠大运与神煞。</p>
+        <p>评分口径：吉 ≥ 2、凶 &lt; -0.5、其余为平；单年只作倾向参考。</p>
+      </div></details>
+
+      <details id="teach_jinyun"><summary>今日运势：今天怎么过</summary><div>
+        <p><b>①</b>今日干支对命主日主；<b>②</b>互动链（合冲刑害破、十神、喜忌）；<b>③</b>桃花与财运是独立分项，不并入总评。</p>
+        <p>阈值 ±2，是刻意做窄的：绝大多数日子落在「平」，别把每天都当大凶或大吉。</p>
+      </div></details>
+
+      <details id="teach_qianyun"><summary>前运校验：用已知事件验盘</summary><div>
+        <p>录入「日期 类型」（婚恋/分手/进财/破财/事业/官非），系统回算当日日运，给命中 / 未命中 / 无信号三态。</p>
+        <p>样本少于 5 条会标「不足」；它验的是规则与你的盘合不合，不是预测未来。</p>
+      </div></details>
+
+      <p class="xjs12">学堂内容为传统读法入门，配合每栏「白话」与「使用说明」同看，效果最佳。</p>
+      </template>
+    </div>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a href="#bazi" data-route="bazi">八字命理</a>
+    <a href="#ziwei" data-route="ziwei">紫微斗数</a>
+    <a href="#hehun" data-route="hehun">八字合婚</a>
+    <a href="#liuyao" data-route="liuyao">六爻占卜</a>
+    <a href="#meihua" data-route="meihua">梅花易数</a>
+    <a href="#qimen" data-route="qimen">奇门遁甲</a>
+    <a href="#liuren" data-route="liuren">大六壬</a>
+    <a href="#xliun" data-route="xliun">小六壬</a>
+    <a href="#cezi" data-route="cezi">测字</a>
+    <a href="#zheji" data-route="zheji">择日黄历</a>
+    <a href="#kanyu" data-route="kanyu">堪舆风水</a>
+    <a href="#xingming" data-route="xingming">姓名学</a>
+    <a href="#qizheng" data-route="qizheng">七政四余</a>
+    <a href="#yizhang" data-route="yizhang">一掌经</a>
+    <a href="#chenggu" data-route="chenggu">称骨算命</a>
+    <a href="#liunian" data-route="liunian">流年运程</a>
+    <a href="#hucan" data-route="hucan">多法互参</a>
+    <a href="#jinyun" data-route="jinyun">今日运势</a>
+    <a href="#qianyun" data-route="qianyun">前运校验</a>
+    <a href="#about" data-route="about">关于</a>
+  </nav>
+
+  <main id="main">
+    <!-- 路由兜底：手改/收到一条不存在的 #模块 时，不能白屏，要说明并回到默认模块 -->
+    <p id="routeNotice" class="route-notice" role="status" hidden></p>
+    <!-- ===== 八字命理 ===== -->
+    <section class="view" data-route="bazi">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">命</text></svg>
+        <h2 class="mod-h1">四柱八字命理</h2>
+        <p>真实历法排四柱 · 断十神格局 · 观大运流年神煞</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入出生信息</div>
+        <div class="row5">
+          <div class="field"><label for="bz_year">公历年</label><input type="number" id="bz_year" value="1995" min="1900" max="2100"></div>
+          <div class="field"><label for="bz_month">月</label><input type="number" id="bz_month" value="8" min="1" max="12"></div>
+          <div class="field"><label for="bz_day">日</label><input type="number" id="bz_day" value="15" min="1" max="31"></div>
+          <div class="field"><label for="bz_hour">时(24h)</label><input type="number" id="bz_hour" value="14" min="0" max="23"></div>
+          <div class="field"><label for="bz_gender">性别</label><select id="bz_gender"><option value="male">男</option><option value="female">女</option></select>
+          </div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="bz_ask">所问之事（选填，出专项断语）</label><select id="bz_ask">
+              <option value="">综合</option><option value="shi">事业</option><option value="cai">财运</option><option value="hun">婚姻</option>
+              <option value="jian">健康</option><option value="xue">学业</option><option value="chu">出行</option><option value="guan">官讼</option><option value="jia">家宅</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="bz_lon">出生地经度（东经°）</label><input type="number" id="bz_lon" aria-describedby="hint_bz_lon" value="114.1" min="-180" max="180" step="0.1"><small class="hint" id="hint_bz_lon">选城市自动带出；真太阳时按经度校正；<b>海外出生请手填当地经度（西经为负），并以当地钟表标准时填时刻</b>；1986-1991夏令时出生请填标准时</small></div>
+          <div class="field"><label for="bz_zihour">子时处理</label><select id="bz_zihour"><option value="early">晚子归次日（23点起算次日日柱，主流·默认）</option><option value="late">晚子归当日（23点起仍算今日日柱）</option></select>
+          </div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="bz_cy">当前/推演年份</label><input type="number" id="bz_cy" aria-describedby="hint_bz_cy" value="" placeholder="默认今年" min="1900" max="2100"><small class="hint" id="hint_bz_cy">用于岁运联动推演流年；留空或清空后按今年计算</small></div>
+          <div class="field"><label for="bz_school">排盘流派</label><select id="bz_school">
+              <option value="fuyi">子平扶抑（默认）</option><option value="tiaohou">调候优先</option>
+              <option value="wangshuai">旺衰平衡</option><option value="geju">格局法</option>
+              <option value="tongguan">通关取用</option><option value="bingyao">病药取用</option><option value="congge">从格/专旺</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-act="12">起 盘</button>
+          <button class="btn xjs14" data-act="13">📌 存为命造</button>
+          <button class="btn ghost" data-act="14">起盘并入互参</button>
+          <button class="btn ghost" data-act="15">保存命盘</button>
+          <button class="btn ghost" data-act="16">历史命盘</button>
+        </div>
+      </div>
+      <div class="result hidden" id="bz_result"></div>
+    </section>
+
+    <!-- ===== 紫微斗数 ===== -->
+    <section class="view" data-route="ziwei">
+      <template data-tpl="ziwei">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">紫</text></svg>
+        <h2 class="mod-h1">紫微斗数命盘</h2>
+        <p>十四主星十二宫完整安星 · 四化辅星 · 三方四正格局</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入出生信息</div>
+        <div class="row4">
+          <div class="field"><label for="zw_year">农历年</label><input type="number" id="zw_year" value="1995" min="1900" max="2100"></div>
+          <div class="field"><label for="zw_month">农历月</label><input type="number" id="zw_month" value="7" min="1" max="12"></div>
+          <div class="field"><label for="zw_day">农历日</label><input type="number" id="zw_day" value="20" min="1" max="30"></div>
+          <div class="field"><label for="zw_leap">闰月</label><select id="zw_leap"><option value="0">否（平月）</option><option value="1">是（闰月）</option></select>
+          </div>
+          <div class="field"><label for="zw_hour">时辰</label><select id="zw_hour">
+              <option value="0">子时</option><option value="1">丑时</option><option value="2">寅时</option><option value="3">卯时</option>
+              <option value="4">辰时</option><option value="5">巳时</option><option value="6">午时</option><option value="7">未时</option>
+              <option value="8">申时</option><option value="9">酉时</option><option value="10">戌时</option><option value="11">亥时</option>
+            </select>
+          </div>
+        </div>
+        <div class="row3 xjs13">
+          <div class="field"><label for="zw_gender">性别</label><select id="zw_gender"><option value="male">男</option><option value="female">女</option></select>
+          </div>
+          <div class="field"><label for="zw_ask">所问之事（选填，出专项断语）</label><select id="zw_ask">
+              <option value="">综合</option><option value="shi">事业</option><option value="cai">财运</option><option value="hun">婚姻</option>
+              <option value="jian">健康</option><option value="xue">学业</option><option value="chu">出行</option><option value="guan">官讼</option><option value="jia">家宅</option>
+            </select>
+          </div>
+          <div class="field"><label for="zw_lon">出生地经度（东经°）</label><input type="number" id="zw_lon" aria-describedby="hint_zw_lon" value="120" min="-180" max="180" step="0.1"><small class="hint" id="hint_zw_lon">真太阳时校正时辰，默认120°</small></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-act="17">安 星</button>
+          <button class="btn xjs14" data-act="18">📌 存为命造</button>
+          <button class="btn ghost" data-act="19">安星并入互参</button>
+        </div>
+      </div>
+      <div class="result hidden" id="zw_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 八字合婚 ===== -->
+    <section class="view" data-route="hehun">
+      <template data-tpl="hehun">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="22" fill="#f5efe2" font-family="serif" font-weight="700">婚</text></svg>
+        <h2 class="mod-h1">八字合婚</h2>
+        <p>年柱纳音 · 日柱天干五合 · 五行互补 · 十神配对</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">男方出生信息 <span class="hint xjs15">（默认已填我的命造，合婚时请确认是否为男方本人）</span></div>
+        <div class="row5">
+          <div class="field"><label for="hh_m_year">公历年</label><input type="number" id="hh_m_year" value="1990" min="1900" max="2100"></div>
+          <div class="field"><label for="hh_m_month">月</label><input type="number" id="hh_m_month" value="5" min="1" max="12"></div>
+          <div class="field"><label for="hh_m_day">日</label><input type="number" id="hh_m_day" value="12" min="1" max="31"></div>
+          <div class="field"><label for="hh_m_hour">时(24h)</label><input type="number" id="hh_m_hour" value="8" min="0" max="23"></div>
+          <div class="field"><label for="hh_m_lon">经度</label><input type="number" id="hh_m_lon" value="120" step="0.1"></div>
+        </div>
+        <div class="panel-title xjs16">女方出生信息 <span class="hint xjs15">（示例值，请改成对方真实信息）</span></div>
+        <div class="row5">
+          <div class="field"><label for="hh_f_year">公历年</label><input type="number" id="hh_f_year" value="1995" min="1900" max="2100"></div>
+          <div class="field"><label for="hh_f_month">月</label><input type="number" id="hh_f_month" value="6" min="1" max="12"></div>
+          <div class="field"><label for="hh_f_day">日</label><input type="number" id="hh_f_day" value="15" min="1" max="31"></div>
+          <div class="field"><label for="hh_f_hour">时(24h)</label><input type="number" id="hh_f_hour" value="12" min="0" max="23"></div>
+          <div class="field"><label for="hh_f_lon">经度</label><input type="number" id="hh_f_lon" value="120" step="0.1"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-act="20">合 婚</button>
+          <button class="btn xjs14" data-act="21">📌 存为命造</button>
+        </div>
+      </div>
+      <div class="result hidden" id="hh_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 六爻占卜 ===== -->
+    <section class="view" data-route="liuyao">
+      <template data-tpl="liuyao">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">卦</text></svg>
+        <h2 class="mod-h1">六爻占卜</h2>
+        <p>八宫64卦世应装卦 · 六亲六神 · 断事吉凶</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">起卦（报三个数字1-9；7/8/9 分别等同 1/2/3 取动爻）</div>
+        <div class="row3">
+          <div class="field"><label for="ly_a">第一个数</label><input type="number" id="ly_a" value="3" min="1" max="9"></div>
+          <div class="field"><label for="ly_b">第二个数</label><input type="number" id="ly_b" value="5" min="1" max="9"></div>
+          <div class="field"><label for="ly_c">第三个数</label><input type="number" id="ly_c" value="7" min="1" max="9"></div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="ly_ask">所问之事（决定用神）</label><select id="ly_ask">
+              <option value="cai">财运</option><option value="shi">事业</option><option value="hun">婚姻感情</option>
+              <option value="jian">健康</option><option value="xing">出行</option><option value="sw">失物</option>
+              <option value="qita">其他</option>
+            </select>
+          </div>
+          <div class="field"><label for="ly_gender">起卦人性别（婚姻定用神）</label><select id="ly_gender"><option value="male">男</option><option value="female">女</option></select>
+          </div>
+        </div>
+        <div class="row3 xjs13">
+          <div class="field"><label for="ly_year">起卦年（留空=今年）</label><input type="number" id="ly_year" min="1900" max="2100" placeholder="默认今天"></div>
+          <div class="field"><label for="ly_month">起卦月</label><input type="number" id="ly_month" min="1" max="12" placeholder="默认今月"></div>
+          <div class="field"><label for="ly_day">起卦日</label><input type="number" id="ly_day" min="1" max="31" placeholder="默认今日"></div>
+        </div>
+        <div class="field xjs13"><label for="ly_q">详细想问的内容（仅记录，不参与断卦）</label><input type="text" id="ly_q" maxlength="60" placeholder="如：这次面试能成吗／这个人可交吗"></div>
+        <div class="btn-row">
+          <button class="btn" data-act="22">起 卦</button>
+          <button class="btn ghost" data-act="23">随机起卦</button>
+        </div>
+        <p class="xjs17">第一个数定上卦、第二个数定下卦（各除8取余）；第三个数定动爻（除6取余，余0即为第六爻，故7/8/9分别与1/2/3落同一动爻）。此处为<b>手报三数起卦</b>；「多法互参」按起卦时间起卦，两者卦源不同，结论可互相参照。</p>
+      </div>
+      <div class="result hidden" id="ly_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 梅花易数 ===== -->
+    <section class="view" data-route="meihua">
+      <template data-tpl="meihua">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">梅</text></svg>
+        <h2 class="mod-h1">梅花易数</h2>
+        <p>时间起卦 · 体用生克 · 互变卦观过程结果</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">时间起卦</div>
+        <div class="row4">
+          <div class="field"><label for="mh_year">年支数</label><select id="mh_year">
+            <option value="1">子年1</option><option value="2">丑年2</option><option value="3">寅年3</option><option value="4">卯年4</option>
+            <option value="5">辰年5</option><option value="6">巳年6</option><option value="7">午年7</option><option value="8">未年8</option>
+            <option value="9">申年9</option><option value="10">酉年10</option><option value="11">戌年11</option><option value="12">亥年12</option>
+          </select></div>
+          <div class="field"><label for="mh_month">农历月</label><input type="number" id="mh_month" value="7" min="1" max="12"></div>
+          <div class="field"><label for="mh_day">农历日</label><input type="number" id="mh_day" value="20" min="1" max="30"></div>
+          <div class="field"><label for="mh_hour">时辰</label><select id="mh_hour">
+              <option value="1">子时1</option><option value="2">丑时2</option><option value="3">寅时3</option><option value="4">卯时4</option>
+              <option value="5">辰时5</option><option value="6">巳时6</option><option value="7">午时7</option><option value="8">未时8</option>
+              <option value="9">申时9</option><option value="10">酉时10</option><option value="11">戌时11</option><option value="12">亥时12</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="mh_ask">所问之事（仅此选择参与断卦）</label><select id="mh_ask">
+              <option value="cai">财运</option><option value="shi">事业</option><option value="hun">婚姻</option>
+              <option value="jian">健康</option><option value="chu">出行</option><option value="sw">失物</option>
+            </select>
+          </div>
+          <div class="field"><label for="mh_q">详细想问的内容（仅记录）</label><input type="text" id="mh_q" maxlength="60" placeholder="如：这笔投资该进吗"></div>
+          <div class="field xjs18"><button class="btn" data-act="24">起 卦</button><button class="btn ghost" data-act="25">用当前时间</button></div>
+        </div>
+        <p class="xjs19">时间起卦：年支数+农历月+农历日+时辰；另支持下方「报数起卦」。</p>
+      </div>
+      <div class="panel xjs20">
+        <div class="panel-title">报数起卦（梅花经典：三数定上卦/下卦/动爻）</div>
+        <div class="row3">
+          <div class="field"><label for="mh_n1">第一个数</label><input type="number" id="mh_n1" value="3" min="1" max="999"></div>
+          <div class="field"><label for="mh_n2">第二个数</label><input type="number" id="mh_n2" value="5" min="1" max="999"></div>
+          <div class="field"><label for="mh_n3">第三个数</label><input type="number" id="mh_n3" value="7" min="1" max="999"></div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="mh_ask2">所问之事</label><select id="mh_ask2">
+              <option value="cai">财运</option><option value="shi">事业</option><option value="hun">婚姻</option>
+              <option value="jian">健康</option><option value="chu">出行</option><option value="sw">失物</option>
+            </select>
+          </div>
+          <div class="field"><label for="mh_q2">详细想问的内容（选填）</label><input type="text" id="mh_q2" maxlength="60" placeholder="如：考试能过吗"></div>
+          <div class="field xjs21"><button class="btn" data-act="26">报 数 起 卦</button></div>
+        </div>
+      </div>
+      <div class="result hidden" id="mh_result"></div>
+      <div class="result hidden" id="mh_num_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 奇门遁甲 ===== -->
+    <section class="view" data-route="qimen">
+      <template data-tpl="qimen">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">遁</text></svg>
+        <h2 class="mod-h1">奇门遁甲</h2>
+        <p>阳遁起局 · 三奇六仪八门九星八神 · 用神断事</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入时间</div>
+        <div class="row4">
+          <div class="field"><label for="qm_year">公历年</label><input type="number" id="qm_year" value="2026" min="2000" max="2100"></div>
+          <div class="field"><label for="qm_month">月</label><input type="number" id="qm_month" value="10" min="1" max="12"></div>
+          <div class="field"><label for="qm_day">日</label><input type="number" id="qm_day" value="13" min="1" max="31"></div>
+          <div class="field"><label for="qm_hour">时(24h)</label><input type="number" id="qm_hour" value="10" min="0" max="23"></div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="qm_lon">出生地经度(东经+，默认120)</label><input type="number" id="qm_lon" value="120" min="-180" max="180" step="0.1"></div>
+          <div class="field"><label for="qm_ask">所问之事</label><select id="qm_ask">
+              <option value="cai">求财</option><option value="shi">事业</option><option value="hun">婚姻</option>
+              <option value="chu">出行</option><option value="guan">官讼</option><option value="bing">病灾</option>
+              <option value="xue">升学考试</option><option value="he">合作</option>
+            </select>
+          </div>
+          <div class="field"><label for="qm_q">详细想问的内容（选填）</label><input type="text" id="qm_q" maxlength="60" placeholder="如：这次合作签约顺利吗"></div>
+          <div class="field"><label for="qm_pai">排盘流派</label><select id="qm_pai"><option value="zhuan">转盘奇门（默认）</option><option value="fei">飞盘奇门</option></select>
+          </div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field xjs21"><button class="btn" data-act="27">起 局</button></div>
+        </div>
+      </div>
+      <div class="result hidden" id="qm_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 大六壬 ===== -->
+    <section class="view" data-route="liuren">
+      <template data-tpl="liuren">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">壬</text></svg>
+        <h2 class="mod-h1">大六壬</h2>
+        <p>月将加时排天地盘 · 四课三传 · 天将类神断事</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入时间</div>
+        <div class="row4">
+          <div class="field"><label for="lr_year">公历年</label><input type="number" id="lr_year" value="2026" min="2000" max="2100"></div>
+          <div class="field"><label for="lr_month">月</label><input type="number" id="lr_month" value="10" min="1" max="12"></div>
+          <div class="field"><label for="lr_day">日</label><input type="number" id="lr_day" value="16" min="1" max="31"></div>
+          <div class="field"><label for="lr_hour">时辰</label><select id="lr_hour">
+              <option value="0">子时</option><option value="1">丑时</option><option value="2">寅时</option><option value="3">卯时</option>
+              <option value="4">辰时</option><option value="5">巳时</option><option value="6">午时</option><option value="7">未时</option>
+              <option value="8">申时</option><option value="9">酉时</option><option value="10">戌时</option><option value="11">亥时</option><option value="23">晚子（23-1点）</option>
+            </select>
+          </div>
+          <div class="field"><label for="lr_lon">出生地经度(东经+，默认120)</label><input type="number" id="lr_lon" value="120" min="-180" max="180" step="0.1"></div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="lr_ask">所问之事</label><select id="lr_ask">
+              <option value="cai">占财运</option><option value="hun">占婚姻</option><option value="guan">占官讼</option>
+              <option value="chu">占出行</option><option value="bing">占疾病</option><option value="shi">占失物</option>
+              <option value="ming">占功名</option><option value="jia">占家宅</option>
+            </select>
+          </div>
+          <div class="field"><label for="lr_q">详细想问的内容（选填）</label><input type="text" id="lr_q" maxlength="60" placeholder="如：今年换工作吉利吗"></div>
+          <div class="field xjs21"><button class="btn" data-act="28">起 课</button></div>
+        </div>
+      </div>
+      <div class="result hidden" id="lr_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 小六壬 ===== -->
+    <section class="view" data-route="xliun">
+      <template data-tpl="xliun">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">壬</text></svg>
+        <h2 class="mod-h1">小六壬掌诀</h2>
+        <p>掐指一算 · 依月日时三数定六宫 · 断事吉凶</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">掐指推算</div>
+        <div class="row3">
+          <div class="field"><label for="xn_month">农历月</label><input type="number" id="xn_month" value="3" min="1" max="12"></div>
+          <div class="field"><label for="xn_day">农历日</label><input type="number" id="xn_day" value="6" min="1" max="30"></div>
+          <div class="field"><label for="xn_hour">时辰</label><select id="xn_hour">
+              <option value="0">子时</option><option value="1">丑时</option><option value="2">寅时</option><option value="3">卯时</option>
+              <option value="4">辰时</option><option value="5">巳时</option><option value="6">午时</option><option value="7">未时</option>
+              <option value="8">申时</option><option value="9">酉时</option><option value="10">戌时</option><option value="11">亥时</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="xn_ask">所问之事</label><select id="xn_ask">
+              <option value="cai">求财</option><option value="sw">失物</option><option value="xr">行人</option><option value="gs">官司</option>
+              <option value="hun">婚姻</option><option value="chu">出行</option><option value="bing">健康</option>
+            </select>
+          </div>
+          <div class="field"><label for="xn_q">详细想问的内容（选填）</label><input type="text" id="xn_q" maxlength="60" placeholder="如：今天出门办事顺吗"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-act="29">推 算</button>
+          <button class="btn ghost" data-act="30">用当前时间</button>
+        </div>
+      </div>
+      <div class="result hidden" id="xn_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 测字 ===== -->
+    <section class="view" data-route="cezi">
+      <template data-tpl="cezi">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">字</text></svg>
+        <h2 class="mod-h1">测字解意</h2>
+        <p>一字藏机 · 依字形字义五行拆解 · 断所问之事</p>
+      </div>
+      <div class="panel">
+        <div class="field"><label for="cz_char">所报之字（一个字）</label><input type="text" id="cz_char" value="福" maxlength="1" placeholder="输入一个字"></div>
+        <div class="field"><label for="cz_ask">所问之事</label><select id="cz_ask">
+            <option value="cai">财运</option><option value="shi">事业</option><option value="hun">婚姻</option>
+            <option value="jian">健康</option><option value="zong">综合</option>
+          </select>
+        </div>
+        <div class="field xjs22"><label for="cz_q">详细想问的内容（选填）</label><input type="text" id="cz_q" maxlength="60" placeholder="如：心里挂念的事能成吗"></div>
+        <button class="btn" data-act="31">拆 字</button><button class="btn btn-ghost" data-act="32">随机字</button>
+      </div>
+      <div class="result hidden" id="cz_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 择日黄历 ===== -->
+    <section class="view" data-route="zheji">
+      <template data-tpl="zheji">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">历</text></svg>
+        <h2 class="mod-h1">择日黄历</h2>
+        <p>干支日 · 建除十二值 · 神煞宜忌 · 择吉行事</p>
+      </div>
+      <div class="panel">
+        <div class="row2">
+          <div class="field"><label for="zj_date">查询日期</label><input type="date" id="zj_date"></div>
+          <div class="field"><label for="zj_ask">欲办之事</label><select id="zj_ask">
+              <option value="jiaqu">嫁娶</option><option value="kaishi">开市</option><option value="chuxing">出行</option>
+              <option value="banjia">搬家</option><option value="dongtu">动土</option><option value="anzang">安葬</option>
+              <option value="zong">综合吉凶</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row"><button class="btn" data-act="33">查 黄 历</button><button class="btn btn-ghost" data-act="34">用今天</button><button class="btn btn-ghost" data-act="35">整月速览</button></div>
+        <div class="result hidden" id="zj_month_result"></div>
+      </div>
+      <div class="result hidden" id="zj_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 称骨算命 ===== -->
+    <section class="view" data-route="chenggu">
+      <template data-tpl="chenggu">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">骨</text></svg>
+        <h2 class="mod-h1">称骨算命 · 袁天罡称骨歌</h2>
+        <p>年月日时四柱骨重相加 · 依称骨歌断一生格局</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入出生信息（公历）</div>
+        <div class="row4">
+          <div class="field"><label for="cg_year">公历年</label><input type="number" id="cg_year" value="1995" min="1900" max="2100"></div>
+          <div class="field"><label for="cg_month">月</label><input type="number" id="cg_month" value="8" min="1" max="12"></div>
+          <div class="field"><label for="cg_day">日</label><input type="number" id="cg_day" value="15" min="1" max="31"></div>
+          <div class="field"><label for="cg_hour">时(24h)</label><input type="number" id="cg_hour" value="14" min="0" max="23"></div>
+        </div>
+        <p class="xjs23">依农历年月日时折算骨重；年柱按立春换年（与八字口径一致），闰月按当月计。</p>
+        <button class="btn" data-act="36">称 骨</button>
+      </div>
+      <div class="result hidden" id="cg_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 流年运程 ===== -->
+    <section class="view" data-route="liunian">
+      <template data-tpl="liunian">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">运</text></svg>
+        <h2 class="mod-h1">流年运程 · 逐年评注</h2>
+        <p>大运流年干支十神 · 刑冲合害 · 神煞驱动逐年吉凶</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入出生信息（公历）</div>
+        <div class="row4">
+          <div class="field"><label for="ln_year">公历年</label><input type="number" id="ln_year" value="1995" min="1900" max="2100"></div>
+          <div class="field"><label for="ln_month">月</label><input type="number" id="ln_month" value="8" min="1" max="12"></div>
+          <div class="field"><label for="ln_day">日</label><input type="number" id="ln_day" value="15" min="1" max="31"></div>
+          <div class="field"><label for="ln_hour">时(24h)</label><input type="number" id="ln_hour" value="14" min="0" max="23"></div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="ln_gender">性别</label><select id="ln_gender"><option value="male">男</option><option value="female">女</option></select>
+          </div>
+          <div class="field"><label for="ln_start">评注起始年份</label><input type="number" id="ln_start" min="1900" max="2100"></div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="ln_n">评注年数（默认10年）</label><input type="number" id="ln_n" value="10" min="1" max="20"></div>
+          <div class="field"><label for="ln_lon">出生地经度（东经°）</label><input type="number" id="ln_lon" aria-describedby="hint_ln_lon" value="120" min="-180" max="180" step="0.1"><small class="hint" id="hint_ln_lon">选城市自动带出；真太阳时按经度校正</small></div>
+        </div>
+        <p class="xjs23">评注由「流年十神+流年支与日支刑冲合害+流年支神煞+大运流年生克」规则驱动，逐年给出吉凶评分与趋避提示；流年按立春换年（与八字口径一致），岁数按年差计。仅供参考。</p>
+        <button class="btn" data-act="37">评 注 流 年</button>
+      </div>
+      <div class="result hidden" id="ln_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 多法互参 ===== -->
+    <section class="view" data-route="hucan">
+      <template data-tpl="hucan">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">参</text></svg>
+        <h2 class="mod-h1">多法互参</h2>
+        <p>同断一事 · 一致则加权 · 矛盾则提示 · 综合取信</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入出生信息（综合断命）</div>
+        <div class="row5">
+          <div class="field"><label for="hc_year">公历年</label><input type="number" id="hc_year" value="1995" min="1900" max="2100"></div>
+          <div class="field"><label for="hc_month">月</label><input type="number" id="hc_month" value="8" min="1" max="12"></div>
+          <div class="field"><label for="hc_day">日</label><input type="number" id="hc_day" value="15" min="1" max="31"></div>
+          <div class="field"><label for="hc_hour">时(24h)</label><input type="number" id="hc_hour" value="14" min="0" max="23"></div>
+          <div class="field"><label for="hc_gender">性别</label><select id="hc_gender"><option value="male">男</option><option value="female">女</option></select>
+          </div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="hc_ask">所问之维度（评分用）</label><select id="hc_ask">
+              <option value="shi">事业</option><option value="cai">财运</option><option value="hun">婚姻</option>
+              <option value="jian">健康</option><option value="xue">学业</option><option value="chu">出行</option>
+              <option value="guan">官讼</option><option value="jia">家宅</option><option value="zong" selected>综合</option>
+            </select>
+          </div>
+          <div class="field"><label for="hc_lon">出生地经度（东经°）</label><input type="number" id="hc_lon" aria-describedby="hint_hc_lon" value="120" min="-180" max="180" step="0.1"><small class="hint" id="hint_hc_lon">真太阳时按经度校正，默认120°</small></div>
+        </div>
+        <div class="row1 xjs13">
+          <div class="field"><label for="hc_ask_text">所问之事（可自由输入具体问题）</label><input type="text" id="hc_ask_text" placeholder="例如：我今年换工作合适吗？" class="xjs24"></div>
+        </div>
+        <div class="row4 xjs13">
+          <div class="field"><label for="hc_g_year">起卦·年</label><input type="number" id="hc_g_year" min="1900" max="2100"></div>
+          <div class="field"><label for="hc_g_month">起卦·月</label><input type="number" id="hc_g_month" min="1" max="12"></div>
+          <div class="field"><label for="hc_g_day">起卦·日</label><input type="number" id="hc_g_day" min="1" max="31"></div>
+          <div class="field"><label for="hc_g_hour">起卦·时(24h)</label><input type="number" id="hc_g_hour" min="0" max="23"></div>
+        </div>
+        <p class="xjs23">起卦时间默认为当前系统时间，可手动修改以确保准确；卜层（梅花/六壬/奇门/小六壬）依此时间起占，结果会显示实际使用的时间供核对。</p>
+        <button class="btn jade" data-act="38">综 合 断 命</button>
+        <button class="btn xjs14" data-act="39">📌 存为命造</button>
+      </div>
+      <div class="result hidden" id="hc_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 堪舆风水 ===== -->
+    <section class="view" data-route="kanyu">
+      <template data-tpl="kanyu">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">宅</text></svg>
+        <h2 class="mod-h1">堪舆风水 · 八宅命卦</h2>
+        <p>依出生年推命卦 · 分东西四宅 · 断八方吉凶与房宅坐向</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入出生信息</div>
+        <div class="row4">
+          <div class="field"><label for="ky_year">公历年（命卦）</label><input type="number" id="ky_year" value="1995" min="1900" max="2100"></div>
+          <div class="field"><label for="ky_gender">性别</label><select id="ky_gender"><option value="male">男</option><option value="female">女</option></select>
+          </div>
+          <div class="field"><label for="ky_liunian">流年（紫白飞星）</label><input type="number" id="ky_liunian" value="2026" min="1900" max="2100"></div>
+          <div class="field"><label for="ky_month">农历月（紫白月星，1-12）</label><input type="number" id="ky_month" aria-describedby="hint_ky_month" value="10" min="1" max="12"><small class="hint" id="hint_ky_month">月飞星按农历月（节气月）起，非公历月</small></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-act="40">推 卦</button><button class="btn btn-ghost" data-act="41">用今年</button>
+        </div>
+        <p class="xjs19">注：八宅命卦以出生年依阳宅三要法推（男命(10-年和个位)等，2000年后另式），分为东四命/西四命，配八方吉凶。</p>
+      </div>
+      <div class="result hidden" id="ky_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 姓名学 ===== -->
+    <section class="view" data-route="xingming">
+      <template data-tpl="xingming">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">名</text></svg>
+        <h2 class="mod-h1">姓名学五格剖象</h2>
+        <p>依姓名字笔画断天格人格地格外格总格 · 三才配置 · 数理吉凶</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入姓名（繁体笔画）</div>
+        <div class="row4">
+          <div class="field"><label for="xm_last">姓氏</label><input type="text" id="xm_last" value="王" placeholder="姓"></div>
+          <div class="field"><label for="xm_mid">名字首字</label><input type="text" id="xm_mid" value="小" placeholder="名第一字"></div>
+          <div class="field"><label for="xm_end">名字末字</label><input type="text" id="xm_end" value="明" placeholder="名第二字"></div>
+          <div class="field"><label for="xm_fix">笔画修正（供未收录字补康熙笔画）</label><input type="text" id="xm_fix" value="" placeholder="如 欧15,阳17（字+画数，逗号分隔）"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-act="42">剖 象</button>
+        </div>
+        <p class="xjs19">注：笔画按<strong>康熙字典繁体字</strong>计（如"王"4画、"小"3画、"明"8画）；三字名计算天/人/地格，两字名外格略不同。</p>
+      </div>
+      <div class="panel xjs20">
+        <div class="panel-title">起名建议（按姓氏数理与五行补益）</div>
+        <div class="row3">
+          <div class="field"><label for="qiming_year">出生公历年</label><input type="number" id="qiming_year" value="2026" min="1900" max="2100"></div>
+          <div class="field"><label for="qiming_month">月（选填）</label><input type="number" id="qiming_month" min="1" max="12"></div>
+          <div class="field"><label for="qiming_day">日（选填）</label><input type="number" id="qiming_day" min="1" max="31"></div>
+        </div>
+        <div class="row3 xjs13">
+          <div class="field"><label for="qiming_hour">时(24h，选填)</label><input type="number" id="qiming_hour" min="0" max="23"></div>
+          <div class="field"><label for="qiming_gender">性别</label><select id="qiming_gender"><option value="male">男</option><option value="female">女</option></select></div>
+          <div class="field"><label for="qiming_type">名型</label><select id="qiming_type"><option value="2">双字名</option><option value="1">单字名</option></select></div>
+        </div>
+        <div class="btn-row"><button class="btn" data-act="43">起名建议</button></div>
+        <p class="xjs19">填齐年月日时按<b>完整八字喜用</b>定补益方向（推荐），只填年份则按年柱简化；依姓氏康熙笔画定天格，推荐五格数理全吉之名，供参考斟酌。</p>
+      </div>
+      <div class="result hidden" id="xm_qm_result"></div>
+      <div class="result hidden" id="xm_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 七政四余 ===== -->
+    <section class="view" data-route="qizheng">
+      <template data-tpl="qizheng">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="22" fill="#f5efe2" font-family="serif" font-weight="700">星</text></svg>
+        <h2 class="mod-h1">七政四余星命</h2>
+        <p>日月金木水火土七政 · 罗睺计都紫炁月孛四余 · 二十八宿度</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入出生信息</div>
+        <div class="row4">
+          <div class="field"><label for="qz_year">公历年</label><input type="number" id="qz_year" value="1995" min="1900" max="2100"></div>
+          <div class="field"><label for="qz_month">月</label><input type="number" id="qz_month" value="8" min="1" max="12"></div>
+          <div class="field"><label for="qz_day">日</label><input type="number" id="qz_day" value="15" min="1" max="31"></div>
+          <div class="field"><label for="qz_hour">时(24h)</label><input type="number" id="qz_hour" value="12" min="0" max="23"></div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="qz_gender">性别</label><select id="qz_gender"><option value="male">男</option><option value="female">女</option></select>
+          </div>
+          <div class="field"><label for="qz_lon">出生地经度</label><input type="number" id="qz_lon" value="120" step="0.1"></div>
+        </div>
+        <div class="btn-row"><button class="btn" data-act="44">排 星</button><button class="btn xjs14" data-act="45">📌 存为命造</button></div>
+      </div>
+      <div class="result hidden" id="qz_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 一掌经 ===== -->
+    <section class="view" data-route="yizhang">
+      <template data-tpl="yizhang">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">掌</text></svg>
+        <h2 class="mod-h1">一掌经 · 达摩十二宫</h2>
+        <p>以年月日时支起佛宫 · 天贵天厄天权天破 · 断一生吉凶与六亲</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入出生信息</div>
+        <div class="row4">
+          <div class="field"><label for="yz_year">公历年</label><input type="number" id="yz_year" value="1995" min="1900" max="2100"></div>
+          <div class="field"><label for="yz_month">月</label><input type="number" id="yz_month" value="8" min="1" max="12"></div>
+          <div class="field"><label for="yz_day">日</label><input type="number" id="yz_day" value="15" min="1" max="31"></div>
+          <div class="field"><label for="yz_hour">时辰</label><select id="yz_hour">
+              <option value="0">子时</option><option value="1">丑时</option><option value="2">寅时</option><option value="3">卯时</option>
+              <option value="4">辰时</option><option value="5">巳时</option><option value="6">午时</option><option value="7">未时</option>
+              <option value="8">申时</option><option value="9">酉时</option><option value="10">戌时</option><option value="11">亥时</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" data-act="46">起 盘</button>
+          <button class="btn btn-ghost" data-act="47">用当前时间</button>
+          <button class="btn xjs14" data-act="48">📌 存为命造</button>
+        </div>
+      </div>
+      <div class="result hidden" id="yz_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 今日运势 ===== -->
+    <section class="view" data-route="jinyun">
+      <template data-tpl="jinyun">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">日</text></svg>
+        <h2 class="mod-h1">今日运势</h2>
+        <p class="sub">今日干支 · 黄历宜忌 · 与命主日柱冲合互动，一页看今日吉凶</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入你的出生信息（真太阳时排盘）</div>
+        <div class="row3">
+          <div class="field"><label for="jy_year">出生公历年</label><input type="number" id="jy_year" min="1900" max="2100"></div>
+          <div class="field"><label for="jy_month">月</label><input type="number" id="jy_month" min="1" max="12"></div>
+          <div class="field"><label for="jy_day">日</label><input type="number" id="jy_day" min="1" max="31"></div>
+        </div>
+        <div class="row3 xjs13">
+          <div class="field"><label for="jy_hour">时(24h)</label><input type="number" id="jy_hour" min="0" max="23"></div>
+          <div class="field"><label for="jy_gender">性别</label><select id="jy_gender"><option value="male">男</option><option value="female">女</option></select></div>
+          <div class="field"><label for="jy_lon">出生地经度</label><input type="number" id="jy_lon" value="120" min="-180" max="180"></div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="jy_q_date">查询日期（留空＝今日，可查任意一天）</label><input type="date" id="jy_q_date" class="xjs24"></div>
+          <div class="field xjs25"><button class="btn ghost xjs24" data-act="49">回到今日</button></div>
+        </div>
+        <div class="row2 xjs13">
+          <div class="field"><label for="jy_ask">所问之维度（多法互参用）</label><select id="jy_ask">
+              <option value="zong">综合</option><option value="shi">事业</option><option value="cai">财运</option>
+              <option value="hun">婚姻</option><option value="jian">健康</option><option value="xue">学业</option>
+              <option value="chu">出行</option><option value="guan">官讼</option><option value="jia">家宅</option>
+            </select>
+          </div>
+          <div class="field"><label for="jy_ask_text">所问之事（选填，仅回显不参与占断）</label><input type="text" id="jy_ask_text" placeholder="例如：今天适合签合同吗？" class="xjs24"></div>
+        </div>
+        <div class="btn-row"><button class="btn" data-act="50">查今日运势</button><button class="btn" data-act="51">查本月运势</button><button class="btn" data-act="52">未来7日</button><button class="btn btn-ghost" data-act="53">填入命盘档案</button></div>
+        <p class="xjs19">以所评之日（默认今日，可指定任意日期）的干支日柱对照你的命主日柱：六合加分、冲害刑减分，再叠加当日黄历宜忌与日干十神，规则驱动、可复算；结果仅供参考。晚子时（真太阳时23点后）按主流口径归次日排命主日柱，与八字页「晚子归次日」开关联动，如需归当日请先在八字页切换口径。</p>
+      </div>
+      <div class="result hidden" id="jy_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 前运校验 ===== -->
+    <section class="view" data-route="qianyun">
+      <template data-tpl="qianyun">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">验</text></svg>
+        <h2 class="mod-h1">前运校验</h2>
+        <p class="sub">用已发生的真实事件回头验算：命理判定是「命中」「未命中」还是「无信号」</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">输入你的出生信息（真太阳时排盘）</div>
+        <div class="row3">
+          <div class="field"><label for="qy_year">出生公历年</label><input type="number" id="qy_year" min="1900" max="2100"></div>
+          <div class="field"><label for="qy_month">月</label><input type="number" id="qy_month" min="1" max="12"></div>
+          <div class="field"><label for="qy_day">日</label><input type="number" id="qy_day" min="1" max="31"></div>
+        </div>
+        <div class="row3 xjs13">
+          <div class="field"><label for="qy_hour">时(24h)</label><input type="number" id="qy_hour" min="0" max="23"></div>
+          <div class="field"><label for="qy_gender">性别</label><select id="qy_gender"><option value="male">男</option><option value="female">女</option></select></div>
+          <div class="field"><label for="qy_lon">出生地经度</label><input type="number" id="qy_lon" value="120" min="-180" max="180"></div>
+        </div>
+        <div class="field xjs22"><label for="qy_events">已知事件（每行一条：日期 + 类型）</label><textarea id="qy_events" rows="6" placeholder="2024-05-20 婚恋&#10;2024-08-15 进财&#10;2025-03-02 事业&#10;2025-11-08 官非"></textarea>
+        </div>
+        <p class="xjs26">支持类型：婚恋／分手／进财／破财／事业／官非（分别复用今日运势同源的 hunEval／caiEval／shiyeEval 判定，本模块不另写吉凶规则）。日期格式 2024-05-20 或 2024/5/20。</p>
+        <div class="btn-row"><button class="btn" data-act="54">开始校验</button><button class="btn btn-ghost" data-act="55">填入示例</button><button class="btn btn-ghost" data-act="56">填入命盘档案</button></div>
+        <p class="xjs19">三态定义：命中＝当日模型信号方向与事件性质一致；未命中＝方向相反；无信号＝当日该类判定为中性、不构成明确指向。样本量小时命中率波动大，请以多条事件累积观察，勿用单条反推吉凶。</p>
+      </div>
+      <div class="panel">
+        <div class="panel-title">回测校准台（不依赖事件录入）</div>
+        <p class="xjs27">不用你整理事件，也能先跑：对整年逐日扫描，统计各事件类型的「正信号 / 负信号 / 无信号」天数分布。<b>单盘的占比会天然偏向你命局喜忌所在的一侧</b>（财星为喜则全年只作正向财判），所以单盘偏一边不算缺陷；真正要看的是<b>三个不同命盘是否同向偏移</b>——三盘同时偏同一侧，才说明评分规则本身有偏置。本台只做诊断，<b>不会自动修改任何权重</b>。</p>
+        <div class="row3">
+          <div class="field"><label for="qy_calib_year">扫描年份</label><input type="number" id="qy_calib_year" min="1900" max="2100" placeholder="留空＝去年"></div>
+          <div class="field"><label for="xjf1">参照盘 A</label><input id="xjf1" type="text" value="1990-06-15 10时 男" readonly class="xjs28"></div>
+          <div class="field"><label for="xjf2">参照盘 B</label><input id="xjf2" type="text" value="1995-07-20 06时 女" readonly class="xjs28"></div>
+        </div>
+        <div class="btn-row"><button class="btn btn-ghost" data-act="57">跑校准诊断</button></div>
+      </div>
+      <div class="result hidden" id="qy_calib"></div>
+      <div class="result hidden" id="qy_result"></div>
+    </template>
+    </section>
+
+    <!-- ===== 关于 ===== -->
+    <section class="view" data-route="about">
+      <template data-tpl="about">
+      <div class="hero">
+        <svg class="hero-seal" viewBox="0 0 56 56"><rect x="3" y="3" width="50" height="50" rx="4" fill="#a83228"/><text x="28" y="34" text-anchor="middle" font-size="24" fill="#f5efe2" font-family="serif" font-weight="700">玄</text></svg>
+        <h2 class="mod-h1">关于玄机排盘</h2>
+      </div>
+      <div class="panel">
+        <div class="section-title">系统说明</div>
+        <div class="list">
+          <div class="list-row"><span class="k">定位</span><span class="v">综合传统术数排盘系统，覆盖八字、紫微、七政四余、六爻、梅花、奇门、大六壬、小六壬、测字、择日、堪舆八宅、姓名学（含五格与起名建议）、一掌经十三大门派。</span></div>
+          <div class="list-row"><span class="k">算法</span><span class="v">排盘依传统经典古籍整理（渊海子平、紫微斗数全书、卜筮正宗、梅花易数、奇门遁甲统宗、大六壬指南、达摩一掌经、果老星宗等），八字日柱与节气用真实历法推算，支持出生地经度真太阳时校正。</span></div>
+          <div class="list-row"><span class="k">互参</span><span class="v">"命卜双层"架构：命层依出生信息（八字＋紫微）推演终身趋向，卜层依问事时辰（梅花、大六壬、六爻、小六壬等）起占断此事之机，两层同参——一致加权、矛盾提示，兼有命层大运流年联动与事件级年份推断。</span></div>
+          <div class="list-row"><span class="k">功能</span><span class="v">紫微十四主星庙旺平陷与地空地劫、八字十二长生与用神流派（通关/病药/从格）、梅花综卦错卦互变、大六壬九宗门齐备、生肖详批、合婚六维雷达图、紫微与七政SVG星盘图、跨模块历史记录、结果导出打印。</span></div>
+          <div class="list-row"><span class="k">精度</span><span class="v">排盘核心算法（日柱、紫微安星、六爻世应）已按经典公式实现并配有常驻回归测试（test.html）；部分派别需精确节气/农历转换，完整精度建议用成熟排盘工具交叉校验。</span></div>
+          <div class="list-row"><span class="k">开源借用</span><span class="v">中国夏令时起止表（1935-1991）取自开源项目 <a href="https://github.com/Renhuai123/ziwei-doushu" target="_blank" rel="noopener">Renhuai123/ziwei-doushu</a> 的 <code>lib/ziwei/dst-cn.ts</code>（MIT License，Copyright © 其作者），仅作数据表引用，未使用其断语库与数据集。</span></div>
+        </div>
+        <div class="section-title">重要提示</div>
+        <div class="ref-panel xjs29">
+          <div class="list-row"><span class="k">声明</span><span class="v">术数乃传统文化，排盘与断语结果仅供娱乐与文化研究，不构成任何生活、健康、投资、婚姻等决策依据，请理性看待。</span></div>
+        </div>
+      </div>
+    </template>
+    </section>
+  </main>
+  <footer>
+    <div class="xjs30">玄机排盘 v<span id="footer_version">1.0.0</span> · 术数乃传统文化，结果仅供娱乐与文化研究，请理性看待，不构成任何决策依据</div>
+    <div class="xjs31">This software is a traditional Chinese metaphysics charting tool for cultural research and entertainment only. It provides no medical, legal, financial, or psychological advice, and it does not predict future events. By using this software you agree that all decisions are your own.</div>
+  </footer>
+</div>
+
+<!-- 脚本占位：engine.js -->
+<script src="xuanji.js?v=20261230d" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script defer src="assets/version.js?v=20261230d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地实验室 · NEXUS V10</title>
+<meta name="description" content="NEXUS 本地实验室：文风指纹、中文分词、记忆宫殿、文件去重、自动记账、时间日报、压缩实验与题目难度标定，全部在当前浏览器计算。">
+<meta name="theme-color" content="#050912">
+<link rel="preload" href="assets/core.js?v=20261230d" as="script">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="本地实验室 · NEXUS V9">
+<meta property="og:description" content="8 个不上传数据的浏览器小工具：文本、记忆、文件、账本、时间与压缩实验。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS · 本地优先的个人 WebOS">
+<meta name="twitter:image" content="assets/og-cover.png">
+<meta name="twitter:image:alt" content="NEXUS V9 分享封面：今天，先做一件真正重要的事。">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
+<link rel="stylesheet" href="assets/plus.css?v=20261230d">
+<link rel="stylesheet" href="assets/tokens.css?v=20261230d">
+<link rel="stylesheet" href="assets/components.css?v=20261230d">
+<link rel="stylesheet" href="assets/v9.css?v=20261230d">
+<link rel="stylesheet" href="assets/lab.css?v=20261230d">
+<script src="assets/core.js?v=20261230d" defer></script>
+<script src="assets/v9.js?v=20261230d" defer></script>
+<script src="assets/lab.js?v=20261230d" defer></script>
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="本地实验室 · NEXUS V9">
+<meta name="twitter:description" content="8 个不上传数据的浏览器小工具：文本、记忆、文件、账本、时间与压缩实验。">
+<meta name="application-name" content="NEXUS">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="assets/v10.css?v=20261230d">
+</head>
+<body class="v9 lab-page" data-page="tools-lab" data-shell="v9">
+<a class="skip-link" href="#main">跳到主内容</a>
+<noscript><div class="noscript-note">NEXUS 依赖 JavaScript 运行。请在浏览器允许本站脚本后刷新页面。</div></noscript>
+<div id="siteHeader"></div>
+
+<main id="main" class="shell lab-wrap">
+  <header class="v9-page-head v9-reveal">
+    <div>
+      <p class="v9-kicker">LAB / LOCAL</p>
+      <h1>本地实验室</h1>
+      <p>8 个不把数据送出浏览器的微型工作台。没有模型下载，没有账号，没有上传。</p>
+    </div>
+  </header>
+
+  <section class="glass lab-shell" aria-label="本地实验室工具">
+    <nav class="lab-tabs" aria-label="实验室模块">
+      <button class="lab-tab is-on" type="button" data-lab="fingerprint"><i>01</i><span>文风指纹</span></button>
+      <button class="lab-tab" type="button" data-lab="segment"><i>02</i><span>中文分词</span></button>
+      <button class="lab-tab" type="button" data-lab="memory"><i>03</i><span>记忆宫殿</span></button>
+      <button class="lab-tab" type="button" data-lab="dedupe"><i>04</i><span>文件去重</span></button>
+      <button class="lab-tab" type="button" data-lab="ledger"><i>05</i><span>自动记账</span></button>
+      <button class="lab-tab" type="button" data-lab="diary"><i>06</i><span>时间日报</span></button>
+      <button class="lab-tab" type="button" data-lab="compress"><i>07</i><span>压缩实验</span></button>
+      <button class="lab-tab" type="button" data-lab="difficulty"><i>08</i><span>难度标定</span></button>
+    </nav>
+
+    <div class="lab-content">
+      <section class="lab-panel is-on" id="panel-fingerprint">
+        <div class="lab-panel-head">
+          <div><h2>文风指纹</h2><p>把一段文字拆成可比较的数字：句长、标点密度、词汇重复与指纹 ID。</p></div>
+          <span class="lab-badge">TEXT / LOCAL</span>
+        </div>
+        <div class="lab-grid2">
+          <div class="lab-stack">
+            <div class="field"><label for="fpText">样本文本</label><textarea class="memo-area" id="fpText" rows="9" spellcheck="false" placeholder="粘贴一段你写的文字，或一段想比较的文字…"></textarea></div>
+            <div class="lab-inline"><button class="btn sm" id="fpRun" type="button">分析文本</button><button class="btn ghost sm" id="fpClear" type="button">清空</button></div>
+          </div>
+          <div class="lab-stack">
+            <div class="field"><label for="fpCompare">对照文本（可选）</label><textarea class="memo-area" id="fpCompare" rows="9" spellcheck="false" placeholder="粘贴第二段文字，看两段有多像…"></textarea></div>
+            <div class="lab-inline"><button class="btn ghost sm" id="fpCompareRun" type="button">对比两段</button></div>
+          </div>
+        </div>
+        <div class="lab-stats" id="fpStats" aria-live="polite"></div>
+        <div class="lab-out" id="fpVerdict">还没有分析。先粘贴一段文字。</div>
+        <div class="chips" id="fpWords"></div>
+        <p class="lab-note">指纹只描述写作表面特征，不判断作者身份；相同 ID 只代表文本归一化后完全一致。</p>
+      </section>
+
+      <section class="lab-panel" id="panel-segment">
+        <div class="lab-panel-head">
+          <div><h2>中文分词</h2><p>用内置词典做最长匹配，把一段中文切成词；可加自己的词典。</p></div>
+          <span class="lab-badge">TEXT / LOCAL</span>
+        </div>
+        <div class="lab-grid2">
+          <div class="lab-stack">
+            <div class="field"><label for="segText">待分词文本</label><textarea class="memo-area" id="segText" rows="9" spellcheck="false" placeholder="例如：今天把网站的首屏和工具库重新排了一遍。"></textarea></div>
+            <div class="field"><label for="segDict">补充词典（逗号或空格分隔）</label><input id="segDict" type="text" placeholder="例如：本地优先, 文风指纹, 记忆宫殿"></div>
+            <div class="lab-inline"><button class="btn sm" id="segRun" type="button">开始分词</button><button class="btn ghost sm" id="segClear" type="button">清空</button></div>
+          </div>
+          <div class="lab-stack">
+            <div class="lab-badge">RESULT / TOKENS</div>
+            <div class="lab-out" id="segResult">分词结果会显示在这里。</div>
+            <div class="lab-stats" id="segStats"></div>
+          </div>
+        </div>
+        <p class="lab-note">这是浏览器内的规则分词，不是大模型；未登录词会按单字或英文串保留，适合快速检查文本节奏。</p>
+      </section>
+
+      <section class="lab-panel" id="panel-memory">
+        <div class="lab-panel-head">
+          <div><h2>记忆宫殿</h2><p>把要背的条目放进一个房间；按 1 / 3 / 7 / 15 天的间隔复习。</p></div>
+          <span class="lab-badge">MEMORY / LOCAL</span>
+        </div>
+        <div class="lab-grid2">
+          <div class="lab-stack">
+            <div class="field"><label for="memRoom">房间 / 场景</label><input id="memRoom" type="text" placeholder="例如：解剖学 · 一楼"></div>
+            <div class="field"><label for="memFront">提示（正面）</label><input id="memFront" type="text" placeholder="例如：肱骨内上髁前方通过什么？"></div>
+            <div class="field"><label for="memBack">答案（背面）</label><textarea class="memo-area" id="memBack" rows="3" placeholder="例如：尺神经"></textarea></div>
+            <div class="lab-inline"><button class="btn sm" id="memAdd" type="button">放进宫殿</button><button class="btn ghost sm" id="memClearDone" type="button">清理已熟</button></div>
+          </div>
+          <div class="lab-stack">
+            <div class="lab-badge" id="memBadge">DUE / 0</div>
+            <div class="lab-out" id="memList">还没有卡片。先添加第一条。</div>
+            <p class="lab-note">全部存在本机 localStorage；换浏览器不会自动同步。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-panel" id="panel-dedupe">
+        <div class="lab-panel-head">
+          <div><h2>文件去重</h2><p>选一组文件，在本地算 SHA-256，找出内容完全相同的重复项。</p></div>
+          <span class="lab-badge">FILES / LOCAL</span>
+        </div>
+        <div class="field"><label for="dedupeFiles">选择文件（可多选）</label><input class="lab-file" id="dedupeFiles" type="file" multiple></div>
+        <div class="lab-inline"><button class="btn sm" id="dedupeRun" type="button">开始查重</button><button class="btn ghost sm" id="dedupeClear" type="button">清空结果</button></div>
+        <div class="lab-stats" id="dedupeStats"></div>
+        <div class="lab-out" id="dedupeOut">只读文件名与内容摘要；文件不会离开本机。</div>
+        <p class="lab-note">按完整文件哈希比对，不做模糊相似；大文件需要几秒钟，请等进度走完。</p>
+      </section>
+
+      <section class="lab-panel" id="panel-ledger">
+        <div class="lab-panel-head">
+          <div><h2>自动记账</h2><p>粘贴“日期, 描述, 金额”三列，自动归类并汇总；数据留在本机。</p></div>
+          <span class="lab-badge">LEDGER / LOCAL</span>
+        </div>
+        <div class="field"><label for="ledgerInput">账目文本</label><textarea class="memo-area" id="ledgerInput" rows="8" spellcheck="false" placeholder="2026-12-01, 食堂午饭, -18&#10;2026-12-02, 地铁, -4&#10;2026-12-03, 家教收入, 120"></textarea></div>
+        <div class="lab-inline"><button class="btn sm" id="ledgerRun" type="button">解析并归类</button><button class="btn ghost sm" id="ledgerClear" type="button">清空</button></div>
+        <div class="lab-stats" id="ledgerStats"></div>
+        <div class="lab-table-wrap" id="ledgerTableWrap" hidden><table class="lab-table" id="ledgerTable"></table></div>
+        <p class="lab-note">分类是关键词规则，不调用银行接口；收入用正数，支出用负数。支持逗号、Tab 与中文逗号。</p>
+      </section>
+
+      <section class="lab-panel" id="panel-diary">
+        <div class="lab-panel-head">
+          <div><h2>时间日报</h2><p>记录今天每一段在做什么；结束一段就落一条，可导出 JSON。</p></div>
+          <span class="lab-badge">TIME / LOCAL</span>
+        </div>
+        <div class="lab-grid2">
+          <div class="lab-stack">
+            <div class="field"><label for="diaryTitle">正在做什么</label><input id="diaryTitle" type="text" placeholder="例如：改首页 Today 3"></div>
+            <div class="lab-inline"><button class="btn sm" id="diaryStart" type="button">开始</button><button class="btn ghost sm" id="diaryStop" type="button">结束并记录</button><button class="btn ghost sm" id="diaryExport" type="button">导出 JSON</button></div>
+            <div class="lab-stats" id="diaryStats"></div>
+            <p class="lab-note">计时状态存在本机；刷新页面不会丢掉正在进行的这一段。</p>
+          </div>
+          <div class="lab-stack">
+            <div class="lab-badge">TODAY / LOG</div>
+            <div class="lab-out" id="diaryList">今天还没有记录。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-panel" id="panel-compress">
+        <div class="lab-panel-head">
+          <div><h2>压缩实验</h2><p>用浏览器原生 gzip 压缩文本，立刻看到原始字节、压缩字节与压缩率。</p></div>
+          <span class="lab-badge">BYTES / LOCAL</span>
+        </div>
+        <div class="lab-grid2">
+          <div class="lab-stack">
+            <div class="field"><label for="compressText">原始文本</label><textarea class="memo-area" id="compressText" rows="9" spellcheck="false" placeholder="粘贴一段重复度高的文本，看看 gzip 能压到多少…"></textarea></div>
+            <div class="lab-inline"><button class="btn sm" id="compressRun" type="button">gzip 压缩</button><button class="btn ghost sm" id="compressDecode" type="button">解压回文本</button><button class="btn ghost sm" id="compressClear" type="button">清空</button></div>
+          </div>
+          <div class="lab-stack">
+            <div class="lab-badge" id="compressBadge">READY</div>
+            <div class="lab-out" id="compressOut">压缩结果会显示在这里。</div>
+            <div class="lab-meter" aria-hidden="true"><i id="compressBar" style="width:0%"></i></div>
+            <p class="lab-note">压缩结果以 Base64 显示，方便复制；解压时把 Base64 粘回输入框再点解压。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-panel" id="panel-difficulty">
+        <div class="lab-panel-head">
+          <div><h2>题目难度标定</h2><p>输入作答人数与答对人数，算经典测验的难度 p 值、标准误与 95% 区间。</p></div>
+          <span class="lab-badge">EDU / LOCAL</span>
+        </div>
+        <div class="lab-grid2">
+          <div class="lab-stack">
+            <div class="field"><label for="diffTotal">作答人数</label><input id="diffTotal" type="number" min="1" step="1" placeholder="例如：40"></div>
+            <div class="field"><label for="diffCorrect">答对人数</label><input id="diffCorrect" type="number" min="0" step="1" placeholder="例如：26"></div>
+            <div class="lab-inline"><button class="btn sm" id="diffRun" type="button">计算难度</button><button class="btn ghost sm" id="diffClear" type="button">清空</button></div>
+          </div>
+          <div class="lab-stack">
+            <div class="lab-badge">P / SE</div>
+            <div class="lab-out" id="diffOut">等待输入。</div>
+            <div class="lab-stats" id="diffStats"></div>
+          </div>
+        </div>
+        <p class="lab-note">p 值 = 答对人数 / 作答人数；这里只做经典测验难度，不冒充 IRT 区分度。样本少于 20 人时结论不稳定。</p>
+      </section>
+    </div>
+  </section>
+</main>
+<div id="siteFooter"></div>
+</body>
+</html>

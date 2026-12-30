@@ -1,0 +1,24 @@
+.env
+.env.*
+server/.env.local
+node_modules/
+.DS_Store
+scripts/qa/edge-*/
+work/
+*.err
+
+
+# Git auto-deploy only tracks lightweight site source (local heavy/runtime files)
+archive/
+backup/
+releases/
+docs/
+server/
+tools/
+.netlify/
+.trae/
+.vscode/
+v8/downloads/xiangqi/parts/
+*.apk
+*.bak
+

@@ -1,0 +1,214 @@
+/* ============================================================
+   NEXUS V9 · Design tokens
+   Scoped to body.v9 so the legacy pages keep their current look
+   until Phase 2 migrates them.
+   ============================================================ */
+
+body.v9 {
+  --ink: var(--v9-ink);
+  --ink-soft: var(--v9-ink-soft);
+  --muted: var(--v9-muted);
+  --muted-2: var(--v9-muted-2);
+  --line: var(--v9-line);
+  --line-strong: var(--v9-line-strong);
+  --neon: var(--v9-accent);
+  color-scheme: dark;
+
+  --v9-bg: #050912;
+  --v9-bg-elevated: #081222;
+  --v9-surface: rgba(10, 22, 40, .80);
+  --v9-surface-solid: #091526;
+  --v9-surface-2: rgba(15, 32, 57, .76);
+  --v9-surface-3: rgba(24, 48, 79, .60);
+  --v9-ink: #eaf6ff;
+  --v9-ink-soft: #c4daec;
+  --v9-muted: #95aec5;
+  --v9-muted-2: #839db5;
+  --v9-line: rgba(111, 203, 255, .16);
+  --v9-line-strong: rgba(111, 203, 255, .34);
+  --v9-accent: #45e0ff;
+  --v9-accent-ink: #031019;
+  --v9-accent-soft: rgba(69, 224, 255, .11);
+  --v9-ice: #8fb8ff;
+  --v9-ice-soft: rgba(143, 184, 255, .10);
+  --v9-warm: #ffb454;
+  --v9-danger: #ff8a9d;
+  --v9-ok: #63f0b4;
+
+  --v9-font-sans: "Segoe UI Variable Display", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --v9-font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --v9-font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "SimSun", serif;
+
+  --v9-r-xs: 8px;
+  --v9-r-sm: 12px;
+  --v9-r-md: 18px;
+  --v9-r-lg: 26px;
+  --v9-r-xl: 36px;
+  --v9-r-pill: 999px;
+
+  --v9-shadow-sm: 0 6px 20px rgba(0, 0, 0, .28);
+  --v9-shadow-md: 0 22px 70px rgba(0, 0, 0, .42);
+  --v9-shadow-glow: 0 0 0 1px rgba(69, 224, 255, .12), 0 18px 60px rgba(0, 0, 0, .38);
+  --v9-ease: cubic-bezier(.2, .75, .25, 1);
+  --v9-fast: .18s;
+  --v9-base: .32s;
+  --v9-slow: .62s;
+
+  --v9-container: 1280px;
+  --v9-gutter: clamp(18px, 3.4vw, 44px);
+  --v9-header-h: 72px;
+}
+
+body.v9.theme-light {
+  color-scheme: light;
+
+  --v9-bg: #eef4fa;
+  --v9-bg-elevated: #f8fbff;
+  --v9-surface: rgba(255, 255, 255, .86);
+  --v9-surface-solid: #fbfdff;
+  --v9-surface-2: rgba(235, 244, 252, .82);
+  --v9-surface-3: rgba(221, 235, 248, .76);
+  --v9-ink: #0b1b2b;
+  --v9-ink-soft: #20384d;
+  --v9-muted: #43586c;
+  --v9-muted-2: #4b5f73;
+  --v9-line: rgba(11, 48, 80, .16);
+  --v9-line-strong: rgba(11, 48, 80, .30);
+  --v9-accent: #006c8a;
+  --v9-accent-ink: #ffffff;
+  --v9-accent-soft: rgba(0, 108, 138, .10);
+  --v9-ice: #225ba8;
+  --v9-ice-soft: rgba(34, 91, 168, .09);
+  --v9-warm: #7f4a00;
+  --v9-danger: #a51f37;
+  --v9-ok: #126845;
+
+  --v9-shadow-sm: 0 6px 18px rgba(32, 43, 49, .07);
+  --v9-shadow-md: 0 24px 60px rgba(32, 43, 49, .12);
+  --v9-shadow-glow: 0 0 0 1px rgba(66, 122, 83, .12), 0 18px 50px rgba(32, 43, 49, .10);
+}
+
+body.v9 {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--v9-bg);
+  color: var(--v9-ink);
+  font-family: var(--v9-font-sans);
+  font-size: 16px;
+  line-height: 1.62;
+  letter-spacing: -.008em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.v9::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(1100px 620px at 8% -8%, rgba(69, 224, 255, .10), transparent 64%),
+    radial-gradient(900px 560px at 94% 2%, rgba(143, 184, 255, .08), transparent 62%),
+    radial-gradient(800px 700px at 50% 116%, rgba(255, 180, 84, .045), transparent 64%),
+    var(--v9-bg);
+}
+
+body.v9::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: .26;
+  background-image:
+    linear-gradient(rgba(173, 199, 214, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(173, 199, 214, .055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(circle at 50% 8%, #000 0%, transparent 76%);
+  mask-image: radial-gradient(circle at 50% 8%, #000 0%, transparent 76%);
+}
+
+body.v9.theme-light::after {
+  opacity: .38;
+  background-image:
+    linear-gradient(rgba(29, 43, 51, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 43, 51, .055) 1px, transparent 1px);
+}
+
+body.v9 #starfield {
+  opacity: .34;
+  filter: saturate(.5);
+}
+
+body.v9.theme-light #starfield {
+  display: none;
+}
+
+body.v9 ::selection {
+  background: var(--v9-accent);
+  color: var(--v9-accent-ink);
+}
+
+body.v9 ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+body.v9 ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.v9 ::-webkit-scrollbar-thumb {
+  background: var(--v9-line-strong);
+  border-radius: 999px;
+}
+
+body.v9 ::-webkit-scrollbar-thumb:hover {
+  background: var(--v9-accent);
+}
+
+body.v9 :focus-visible {
+  outline: 2px solid var(--v9-accent);
+  outline-offset: 3px;
+}
+
+body.v9 a {
+  color: inherit;
+}
+
+/* 固定在顶部的 V9 顶栏会遮住锚点目标；所有带 id 的块都预留顶栏高度。 */
+body.v9 [id] {
+  scroll-margin-top: calc(var(--v9-header-h) + 16px);
+}
+
+body.v9 .mono,
+body.v9 code,
+body.v9 kbd {
+  font-family: var(--v9-font-mono);
+}
+
+body.v9 .muted {
+  color: var(--v9-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.v9 *,
+  body.v9 *::before,
+  body.v9 *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 浅色主题下，表单控件必须保持深色文字；否则十六进制摘要、哈希等内容会变成浅色低对比。 */
+body.v9.theme-light input,
+body.v9.theme-light textarea,
+body.v9.theme-light select,
+body.v9.theme-light .memo-area {
+  color: #17211f;
+  caret-color: #17211f;
+}
+

@@ -1,0 +1,560 @@
+{
+  "checkedAt": "2026-12-10",
+  "total": 89,
+  "ok": 71,
+  "bad": 18,
+  "results": [
+    {
+      "id": "alternativeto",
+      "url": "https://alternativeto.net/",
+      "status": 403,
+      "ok": false,
+      "error": "HTTP"
+    },
+    {
+      "id": "arxiv",
+      "url": "https://arxiv.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "caniuse",
+      "url": "https://caniuse.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "carbon",
+      "url": "https://carbon.now.sh/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "cdstm",
+      "url": "https://www.cdstm.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "ceic",
+      "url": "https://www.ceic.ac.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "chnmuseum",
+      "url": "https://www.chnmuseum.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "cma",
+      "url": "https://www.cma.gov.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "cnipa",
+      "url": "http://epub.cnipa.gov.cn/",
+      "status": 202,
+      "ok": true
+    },
+    {
+      "id": "coolors",
+      "url": "https://coolors.co/",
+      "status": 403,
+      "ok": false,
+      "error": "HTTP"
+    },
+    {
+      "id": "coursera",
+      "url": "https://www.coursera.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "cssgradient",
+      "url": "https://cssgradient.io/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "doab",
+      "url": "https://www.doabooks.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "doaj",
+      "url": "https://doaj.org/",
+      "status": 403,
+      "ok": false,
+      "error": "HTTP"
+    },
+    {
+      "id": "dpm",
+      "url": "https://www.dpm.org.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "edx",
+      "url": "https://www.edx.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "excalidraw",
+      "url": "https://excalidraw.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "exercism",
+      "url": "https://exercism.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "flk-npc",
+      "url": "https://flk.npc.gov.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "fontsource",
+      "url": "https://fontsource.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "freecodecamp",
+      "url": "https://www.freecodecamp.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "gdedu-res",
+      "url": "https://zy.gdedu.gov.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "git-scm",
+      "url": "https://git-scm.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "gitee",
+      "url": "https://gitee.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "github",
+      "url": "https://github.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "google-fonts",
+      "url": "https://fonts.google.com/",
+      "status": null,
+      "ok": false,
+      "error": "URLError"
+    },
+    {
+      "id": "gov-cn",
+      "url": "https://www.gov.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "gutenberg",
+      "url": "https://www.gutenberg.org/",
+      "status": null,
+      "ok": false,
+      "error": "URLError"
+    },
+    {
+      "id": "hathitrust",
+      "url": "https://www.hathitrust.org/",
+      "status": null,
+      "ok": false,
+      "error": "URLError"
+    },
+    {
+      "id": "huggingface",
+      "url": "https://huggingface.co/",
+      "status": null,
+      "ok": false,
+      "error": "URLError"
+    },
+    {
+      "id": "iconify",
+      "url": "https://iconify.design/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "icourse163",
+      "url": "https://www.icourse163.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "internet-archive",
+      "url": "https://archive.org/",
+      "status": null,
+      "ok": false,
+      "error": "URLError"
+    },
+    {
+      "id": "jsoncrack",
+      "url": "https://jsoncrack.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "jyj-shantou",
+      "url": "https://www.shantou.gov.cn/edu/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "kaggle",
+      "url": "https://www.kaggle.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "kepu",
+      "url": "https://www.kepu.net.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "khan-academy",
+      "url": "https://www.khanacademy.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "leetcode",
+      "url": "https://leetcode.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "librivox",
+      "url": "https://librivox.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "lucide",
+      "url": "https://lucide.dev/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "luogu",
+      "url": "https://www.luogu.com.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "mdn",
+      "url": "https://developer.mozilla.org/zh-CN/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "mit-ocw",
+      "url": "https://ocw.mit.edu/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "modelscope",
+      "url": "https://modelscope.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "moe",
+      "url": "https://www.moe.gov.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "ncpssd",
+      "url": "https://www.ncpssd.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "netease-open",
+      "url": "https://open.163.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "nlc",
+      "url": "https://www.nlc.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "nowcoder",
+      "url": "https://www.nowcoder.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "nsfc",
+      "url": "https://www.nsfc.gov.cn/",
+      "status": null,
+      "ok": false,
+      "error": "URLError"
+    },
+    {
+      "id": "nstl",
+      "url": "https://www.nstl.gov.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "nstrs",
+      "url": "https://www.nstrs.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "odin",
+      "url": "https://www.theodinproject.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "onlyoffice",
+      "url": "https://www.onlyoffice.com/zh/",
+      "status": null,
+      "ok": false,
+      "error": "URLError"
+    },
+    {
+      "id": "openalex",
+      "url": "https://openalex.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "openlearn",
+      "url": "https://www.open.edu/openlearn/",
+      "status": 403,
+      "ok": false,
+      "error": "HTTP"
+    },
+    {
+      "id": "openlibrary",
+      "url": "https://openlibrary.org/",
+      "status": null,
+      "ok": false,
+      "error": "URLError"
+    },
+    {
+      "id": "openstax",
+      "url": "https://openstax.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "openstd",
+      "url": "https://openstd.samr.gov.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "ouchn",
+      "url": "https://www.ouchn.edu.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "paper-edu",
+      "url": "https://www.paper.edu.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "pep",
+      "url": "https://www.pep.com.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "pexels",
+      "url": "https://www.pexels.com/",
+      "status": 403,
+      "ok": false,
+      "error": "HTTP"
+    },
+    {
+      "id": "photopea",
+      "url": "https://www.photopea.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "pixabay",
+      "url": "https://pixabay.com/",
+      "status": 403,
+      "ok": false,
+      "error": "HTTP"
+    },
+    {
+      "id": "pubmed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "status": null,
+      "ok": false,
+      "error": "URLError"
+    },
+    {
+      "id": "rayso",
+      "url": "https://ray.so/",
+      "status": null,
+      "ok": false,
+      "error": "URLError"
+    },
+    {
+      "id": "regex101",
+      "url": "https://regex101.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "runoob",
+      "url": "https://www.runoob.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "shields",
+      "url": "https://shields.io/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "smartedu-basic",
+      "url": "https://basic.smartedu.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "smartedu-higher",
+      "url": "https://higher.smartedu.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "smartedu-vocational",
+      "url": "https://vocational.smartedu.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "squoosh",
+      "url": "https://squoosh.app/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "standardebooks",
+      "url": "https://standardebooks.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "stats-gov",
+      "url": "https://www.stats.gov.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "ted-talks",
+      "url": "https://www.ted.com/talks",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "tianditu",
+      "url": "https://www.tianditu.gov.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "tinypng",
+      "url": "https://tinypng.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "undraw",
+      "url": "https://undraw.co/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "unsplash",
+      "url": "https://unsplash.com/",
+      "status": 401,
+      "ok": false,
+      "error": "HTTP"
+    },
+    {
+      "id": "vs-code",
+      "url": "https://code.visualstudio.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "wikibooks",
+      "url": "https://zh.wikibooks.org/",
+      "status": 429,
+      "ok": false,
+      "error": "HTTP"
+    },
+    {
+      "id": "wikimedia-commons",
+      "url": "https://commons.wikimedia.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "wikisource",
+      "url": "https://zh.wikisource.org/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "xuetangx",
+      "url": "https://www.xuetangx.com/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "xuexi",
+      "url": "https://www.xuexi.cn/",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "id": "zujuan",
+      "url": "https://www.zujuan.com/",
+      "status": 200,
+      "ok": true
+    }
+  ]
+}

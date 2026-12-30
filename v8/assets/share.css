@@ -1,0 +1,31 @@
+/* NEXUS V9 · 只读分享页 */
+.share-shell{max-width:980px;margin:0 auto}
+.share-title h1{max-width:900px}
+.share-title code{font-size:.92em;color:var(--cyan,#00f2fe)}
+.share-stage{padding:22px;border-radius:20px}
+.share-loading{color:var(--muted);font-size:13px;padding:20px 0}
+.share-card-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.share-card-head h2{margin:6px 0 0;font-size:clamp(22px,4vw,32px);line-height:1.25;overflow-wrap:anywhere}
+.share-card-sub{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.share-card-meta{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 0}
+.share-body{
+  margin:18px 0 0;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(0,0,0,.22);color:var(--ink);font:13px/1.75 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  white-space:pre-wrap;overflow-wrap:anywhere;max-height:62vh;overflow:auto
+}
+.share-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.share-actions .btn{min-height:42px}
+.share-actions .btn.ghost{color:var(--ink)}
+.share-empty{padding:24px;margin-top:16px}
+.share-empty h2{margin:0 0 8px;font-size:22px}
+.share-empty p{margin:0 0 14px;color:var(--muted);line-height:1.7}
+.share-empty-actions{display:flex;gap:8px;flex-wrap:wrap}
+.share-footnote{margin-top:14px;line-height:1.7}
+body.theme-light .share-body{background:rgba(15,23,42,.04);border-color:rgba(15,23,42,.14)}
+body.theme-light .share-title code{color:#0a6c7a}
+@media (max-width:640px){
+  .share-stage{padding:16px}
+  .share-card-head h2{font-size:22px}
+  .share-body{max-height:none;padding:13px;font-size:12.5px}
+  .share-actions .btn{flex:1 1 auto;min-height:44px}
+}

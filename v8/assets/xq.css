@@ -1,0 +1,209 @@
+/* 手机象棋支招器更新页（仅本页使用，不影响 NEXUS 其它页面） */
+.xq-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-bottom: 64px;
+}
+
+.xq-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 26px;
+  padding: clamp(20px, 3vw, 34px);
+  border-radius: var(--v9-r-lg, 26px);
+}
+
+.xq-hero-main { min-width: 0; }
+
+.xq-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.xq-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(69, 224, 255, .14);
+  border: 1px solid rgba(69, 224, 255, .36);
+  color: #8feeff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.xq-live {
+  color: var(--v9-muted, #95aec5);
+  font-size: 12px;
+}
+
+.xq-live.is-ok { color: var(--v9-ok, #63f0b4); }
+.xq-live.is-warn { color: var(--v9-warm, #ffb454); }
+
+.xq-hero h2 {
+  margin: 0;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -.02em;
+}
+
+.xq-sub {
+  margin: 10px 0 0;
+  color: var(--v9-muted, #95aec5);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.xq-lead {
+  margin: 14px 0 0;
+  color: var(--v9-ink-soft, #c4daec);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.xq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.xq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .16s ease, background .16s ease, border-color .16s ease;
+}
+
+.xq-btn:hover { transform: translateY(-1px); }
+.xq-btn:focus-visible { outline: 2px solid var(--v9-accent, #45e0ff); outline-offset: 3px; }
+
+.xq-btn-primary {
+  background: linear-gradient(135deg, #45e0ff, #79b8ff);
+  color: #031019;
+  box-shadow: 0 10px 30px rgba(69, 224, 255, .22);
+}
+
+.xq-btn-ghost {
+  background: rgba(143, 184, 255, .08);
+  border-color: rgba(111, 203, 255, .28);
+  color: var(--v9-ink, #eaf6ff);
+}
+
+.xq-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0;
+  align-content: start;
+}
+
+.xq-meta > div {
+  padding: 12px 13px;
+  border-radius: 14px;
+  background: rgba(5, 12, 24, .52);
+  border: 1px solid var(--v9-line, rgba(111, 203, 255, .16));
+  min-width: 0;
+}
+
+.xq-meta-wide { grid-column: 1 / -1; }
+
+.xq-meta dt {
+  color: var(--v9-muted-2, #839db5);
+  font-size: 11px;
+  letter-spacing: .04em;
+  margin-bottom: 4px;
+}
+
+.xq-meta dd {
+  margin: 0;
+  color: var(--v9-ink-soft, #c4daec);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.xq-hash {
+  display: block;
+  font-family: var(--v9-font-mono, Consolas, monospace);
+  font-size: 11px;
+  line-height: 1.7;
+  word-break: break-all;
+  color: #b9e8ff;
+  user-select: all;
+}
+
+.xq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.xq-card {
+  padding: clamp(18px, 2.4vw, 26px);
+  border-radius: var(--v9-r-md, 18px);
+  min-width: 0;
+}
+
+.xq-card h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.xq-card p {
+  margin: 0;
+  color: var(--v9-ink-soft, #c4daec);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.xq-card code {
+  font-family: var(--v9-font-mono, Consolas, monospace);
+  font-size: 12px;
+  color: #9feaff;
+  overflow-wrap: anywhere;
+}
+
+.xq-list, .xq-steps {
+  margin: 0;
+  padding-left: 1.25em;
+  color: var(--v9-ink-soft, #c4daec);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.xq-list li, .xq-steps li { margin: 7px 0; }
+.xq-list b { color: var(--v9-ink, #eaf6ff); }
+
+.xq-note {
+  margin-top: 12px !important;
+  padding-top: 12px;
+  border-top: 1px dashed var(--v9-line, rgba(111, 203, 255, .16));
+  color: var(--v9-muted, #95aec5) !important;
+  font-size: 12.5px !important;
+}
+
+.xq-about { border: 1px dashed var(--v9-line-strong, rgba(111, 203, 255, .34)); }
+
+@media (max-width: 860px) {
+  .xq-hero { grid-template-columns: 1fr; gap: 18px; }
+  .xq-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .xq-btn { width: 100%; }
+  .xq-meta { grid-template-columns: 1fr; }
+  .xq-meta-wide { grid-column: auto; }
+}

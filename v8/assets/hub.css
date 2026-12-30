@@ -1,0 +1,344 @@
+/* NEXUS · 首页能力卡 + AI 工作流增量样式（从 workshop.css 拆出，避免入口页加载整套工坊样式） */
+/* ---------- home deck ---------- */
+body.v9 .cap-deck {
+  margin-top: clamp(28px, 4vw, 46px);
+}
+
+body.v9 .cap-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+body.v9 .cap-deck-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 126px;
+  padding: 14px;
+  border: 1px solid var(--v9-line);
+  border-radius: var(--v9-r-md);
+  background: var(--v9-surface);
+  text-decoration: none;
+  transition: transform var(--v9-fast) var(--v9-ease), border-color var(--v9-fast), background var(--v9-fast);
+}
+
+body.v9 .cap-deck-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--v9-line-strong);
+  background: var(--v9-surface-2);
+}
+
+body.v9 .cap-deck-card b {
+  color: var(--v9-ink);
+  font-size: 13px;
+  font-weight: 620;
+}
+
+body.v9 .cap-deck-card small {
+  margin-top: 5px;
+  color: var(--v9-muted);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+body.v9 .cap-deck-card em {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 10px;
+  border: 1px solid var(--v9-line);
+  border-radius: 9px;
+  color: var(--v9-accent);
+  font-size: 14px;
+  font-style: normal;
+}
+
+body.v9 .cap-deck-card span {
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--v9-muted-2);
+  font-family: var(--v9-font-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  body.v9 .ws-grid,
+  body.v9 .ws-flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.v9 .ws-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  body.v9 .ws-layout.is-two {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  body.v9 .ws-layout > .ws-panel:last-child {
+    grid-column: 1 / -1;
+  }
+
+  body.v9 .cap-deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  body.v9 .ws-hero {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  body.v9 .ws-hero h1 {
+    font-size: clamp(38px, 12vw, 56px);
+  }
+
+  body.v9 .ws-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.v9 .ws-grid,
+  body.v9 .ws-flow-grid,
+  body.v9 .ws-data-grid,
+  body.v9 .ws-files,
+  body.v9 .ws-form {
+    grid-template-columns: 1fr;
+  }
+
+  body.v9 .ws-toolbar {
+    position: static;
+    align-items: stretch;
+  }
+
+  body.v9 .ws-count {
+    margin-left: 0;
+  }
+
+  body.v9 .ws-layout,
+  body.v9 .ws-layout.is-two {
+    grid-template-columns: 1fr;
+  }
+
+  body.v9 .ws-list {
+    max-height: 300px;
+  }
+
+  body.v9 .ws-code {
+    max-height: 52vh;
+    font-size: 10.5px;
+  }
+
+  body.v9 .cap-deck-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body.v9 .cap-deck-card {
+    min-height: 118px;
+    padding: 12px;
+  }
+
+  body.v9 .cap-deck-card em {
+    width: 24px;
+    height: 24px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  body.v9 .cap-deck-card small {
+    font-size: 10px;
+    line-height: 1.55;
+  }
+
+  body.v9 .cap-deck-card span {
+    padding-top: 8px;
+    /* 8px 在手机上肉眼几乎读不出来，抬到 9.5px（E14） */
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 359px) {
+  body.v9 .cap-deck-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- AI page add-ons (legacy shell, shared vars) ---------- */
+.ai-flows {
+  margin-top: 22px;
+  padding: 20px;
+}
+
+.ai-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.ai-flow-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 88px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .025);
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .22s, background .22s, transform .22s;
+}
+
+.ai-flow-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 242, 254, .34);
+  background: rgba(0, 242, 254, .05);
+}
+
+.ai-flow-card b {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ai-flow-card span {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.msg-action {
+  min-height: 25px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.msg-action:hover {
+  border-color: rgba(0, 242, 254, .35);
+  color: var(--neon);
+  background: rgba(0, 242, 254, .06);
+}
+
+@media (max-width: 820px) {
+  .ai-flow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ===== NEXUS V10 · Direction B home console ===== */
+body.v9 .v10-hero {
+  grid-template-columns: minmax(0, 1.32fr) minmax(310px, .68fr);
+  min-height: min(560px, 68vh);
+}
+body.v9 .v10-hero h1 {
+  font-family: var(--v9-font-sans);
+  font-size: clamp(42px, 6.4vw, 82px);
+  line-height: 1.03;
+  letter-spacing: -.055em;
+}
+body.v9 .v10-hero h1 span {
+  display: inline;
+  color: var(--v9-accent);
+  font-family: var(--v9-font-mono);
+  font-size: .64em;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -.045em;
+  text-shadow: 0 0 28px rgba(69,224,255,.26);
+}
+body.v9 .v10-hero .v9-kicker { margin-bottom: 14px; }
+body.v9 .v10-hero .v9-hero-lead { max-width: 600px; margin-top: 20px; font-size: 14px; }
+body.v9 .v10-hero .v9-hero-actions { margin-top: 24px; }
+body.v9 .v10-hero .v9-btn.primary { padding-inline: 18px; }
+body.v9 .v10-btn-lobby { border-color: rgba(255,180,84,.38); color: var(--v9-warm); }
+body.v9 .v10-hero-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 30px;
+  padding-top: 14px;
+  border-top: 1px solid var(--v9-line);
+  color: var(--v9-muted);
+  font-family: var(--v9-font-mono);
+  font-size: 9.5px;
+  letter-spacing: .12em;
+}
+body.v9 .v10-hero-strip span { display: inline-flex; align-items: center; gap: 6px; }
+body.v9 .v10-hero-strip i {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--v9-ok); box-shadow: 0 0 8px var(--v9-ok);
+}
+body.v9 .v10-today-card {
+  border-radius: 16px;
+  background-color: #071120;
+  background-image:
+    linear-gradient(150deg, rgba(69,224,255,.12), transparent 34%),
+    linear-gradient(180deg, rgba(12,27,49,.9), rgba(6,14,27,.9));
+}
+body.v9 .v10-today-card::after {
+  content: "";
+  position: absolute;
+  right: 14px; top: 14px; width: 30px; height: 30px;
+  border-top: 1px solid var(--v9-accent);
+  border-right: 1px solid var(--v9-accent);
+  opacity: .55; pointer-events: none;
+}
+body.v9 .v10-card-line {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px;
+  padding-top: 10px; border-top: 1px dashed var(--v9-line);
+  color: var(--v9-muted-2); font-family: var(--v9-font-mono); font-size: 9.5px; letter-spacing: .08em;
+}
+body.v9 .v10-card-line b { color: var(--v9-accent); font-weight: 500; }
+body.v9 .v10-module-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+body.v9 .v10-module-grid .cap-deck-card {
+  position: relative;
+  min-height: 142px;
+  padding: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+body.v9 .v10-module-grid .cap-deck-card::before {
+  content: "";
+  position: absolute; left: 0; top: 18px; bottom: 18px; width: 2px;
+  background: var(--v9-accent); opacity: .42;
+}
+body.v9 .v10-module-grid .cap-deck-card:hover::before { opacity: 1; box-shadow: 0 0 12px var(--v9-accent); }
+body.v9 .v10-module-grid .cap-deck-card em {
+  border-radius: 7px;
+  color: var(--v9-accent);
+  background: rgba(69,224,255,.08);
+}
+body.v9 .v10-module-grid .cap-deck-card b { font-size: 14px; }
+body.v9 .v10-module-grid .cap-deck-card small { font-size: 11px; }
+@media (max-width: 900px) {
+  body.v9 .v10-hero { grid-template-columns: 1fr; min-height: 0; gap: 20px; }
+  body.v9 .v10-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  body.v9 .v10-hero h1 { font-size: clamp(36px, 11vw, 50px); }
+  body.v9 .v10-module-grid { grid-template-columns: 1fr; }
+  body.v9 .v10-module-grid .cap-deck-card { min-height: 118px; }
+}

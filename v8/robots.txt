@@ -1,0 +1,9 @@
+# NEXUS V9 个人 WebOS · 爬虫规则
+User-agent: *
+Allow: /
+Disallow: /share.html
+Disallow: /card.html
+Disallow: /community.html
+Disallow: /offline.html
+Disallow: /404.html
+Disallow: /xuanji/

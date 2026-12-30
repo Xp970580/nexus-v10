@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script defer src="assets/version.js?v=20261230d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文件工坊 · NEXUS V10</title>
+<meta name="description" content="NEXUS 文件工坊：图片批量压缩、改尺寸、转 WebP/JPEG/PNG，文件 SHA-256 指纹。全部在浏览器本地处理，不上传。">
+<meta name="theme-color" content="#050912">
+<link rel="preload" href="assets/core.js?v=20261230d" as="script">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="文件工坊 · NEXUS V9">
+<meta property="og:description" content="图片不上传，压缩在本地完成。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
+<link rel="stylesheet" href="assets/plus.css?v=20261230d">
+<link rel="stylesheet" href="assets/tokens.css?v=20261230d">
+<link rel="stylesheet" href="assets/components.css?v=20261230d">
+<link rel="stylesheet" href="assets/v9.css?v=20261230d">
+<link rel="stylesheet" href="assets/workshop.css?v=20261230d">
+<script src="assets/core.js?v=20261230d" defer></script>
+<script src="assets/plus.js?v=20261230d" defer></script>
+<script src="assets/filelab.js?v=20261230d" defer></script>
+<script src="assets/v9.js?v=20261230d" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS · 本地优先的个人 WebOS">
+<meta name="twitter:image" content="assets/og-cover.png">
+<meta name="twitter:image:alt" content="NEXUS V9 分享封面：今天，先做一件真正重要的事。">
+
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="文件工坊 · NEXUS V9">
+<meta name="twitter:description" content="NEXUS 文件工坊：图片批量压缩、改尺寸、转 WebP/JPEG/PNG，文件 SHA-256 指纹。全部在浏览器本地处理，不上传。">
+<meta name="application-name" content="NEXUS">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="assets/v10.css?v=20261230d">
+</head>
+<body class="v9" data-page="filelab" data-shell="v9">
+<a class="skip-link" href="#main">跳到主内容</a>
+<noscript><div class="noscript-note">NEXUS 依赖 JavaScript 运行。请在浏览器允许本站脚本后刷新页面。</div></noscript>
+<div id="siteHeader"></div>
+
+<main class="shell ws-shell" id="main">
+  <section class="ws-hero v9-reveal" aria-labelledby="fileTitle">
+    <div>
+      <p class="ws-kicker">FILE / LOCAL LAB</p>
+      <h1 id="fileTitle">图片不上传，<br><span>压缩在本地。</span></h1>
+      <p class="ws-hero-lead">批量调整尺寸、质量与格式，输出 JPEG / WebP / PNG。也可以对任意文件算 SHA-256。处理发生在当前浏览器，不会把文件发到服务器。</p>
+      <div class="ws-hero-actions">
+        <a class="v9-btn primary" href="capabilities.html">回到能力中枢</a>
+        <a class="v9-btn ghost" href="automation.html">去自动化工坊</a>
+      </div>
+    </div>
+    <aside class="ws-hero-aside" aria-label="文件工坊边界">
+      <p class="ws-kicker">NO UPLOAD</p>
+      <p>图片通过 Canvas 重新编码，EXIF 中的位置等信息不会写入输出。GIF 只处理第一帧；HEIC 是否支持取决于浏览器。</p>
+    </aside>
+  </section>
+
+  <section class="ws-stats v9-reveal" aria-label="文件处理概览">
+    <div class="ws-stat"><span>IMAGES</span><b id="fileStatCount">0</b><small>已加入队列</small></div>
+    <div class="ws-stat"><span>ORIGINAL</span><b id="fileStatOriginal">0 MB</b><small>原始体积</small></div>
+    <div class="ws-stat"><span>OUTPUT</span><b id="fileStatOutput">0 MB</b><small>处理后体积</small></div>
+    <div class="ws-stat"><span>PRIVACY</span><b>LOCAL</b><small>不上传</small></div>
+  </section>
+
+  <div class="ws-layout is-two">
+    <section class="ws-panel v9-reveal" aria-labelledby="compressTitle">
+      <div class="ws-panel-head">
+        <div><p class="ws-kicker">IMAGE / COMPRESS</p><h2 id="compressTitle">图片压缩</h2></div>
+        <span class="badge" id="fileProgress">IDLE</span>
+      </div>
+
+      <label class="ws-drop" id="imageDrop" for="imageInput">
+        <span>
+          <b>把图片拖进来，或点击选择</b>
+          <span>支持 JPG / PNG / WebP / GIF（第一帧）；可多选。</span>
+        </span>
+      </label>
+      <input id="imageInput" type="file" accept="image/*" multiple hidden>
+
+      <form class="ws-form" id="imageForm" autocomplete="off">
+        <div class="ws-field">
+          <label for="maxWidth">最大宽度（px，0 = 保持原宽）</label>
+          <input class="ws-input" id="maxWidth" type="number" min="0" step="1" value="1600" inputmode="numeric">
+        </div>
+        <div class="ws-field">
+          <label for="quality">质量（JPEG / WebP）</label>
+          <input class="ws-input" id="quality" type="number" min="0.1" max="1" step="0.05" value="0.82" inputmode="decimal">
+        </div>
+        <div class="ws-field">
+          <label for="format">输出格式</label>
+          <select class="ws-select" id="format">
+            <option value="image/webp">WebP（通常更小）</option>
+            <option value="image/jpeg">JPEG（兼容性最好）</option>
+            <option value="image/png">PNG（无损，体积较大）</option>
+          </select>
+        </div>
+        <div class="ws-field">
+          <label for="widthPreset">快捷尺寸</label>
+          <select class="ws-select" id="widthPreset">
+            <option value="">自定义</option>
+            <option value="0">保持原宽</option>
+            <option value="1920">1920 px</option>
+            <option value="1280">1280 px</option>
+            <option value="800">800 px</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="ws-actions">
+        <button class="btn sm" id="processBtn" type="button">开始处理</button>
+        <button class="btn ghost sm" id="downloadAllBtn" type="button">全部下载</button>
+        <button class="btn ghost sm" id="clearBtn" type="button">清空队列</button>
+      </div>
+      <div class="ws-meter" aria-hidden="true"><i id="fileMeter"></i></div>
+      <p class="ws-hint">提示：浏览器可能拦截连续多次下载。若“全部下载”没有反应，请逐个点“下载”。</p>
+
+      <div class="ws-files" id="imageList" aria-live="polite"></div>
+      <div class="ws-empty" id="imageEmpty">还没有图片。先拖一张进来。</div>
+    </section>
+
+    <aside class="ws-panel v9-reveal" id="hash" aria-labelledby="hashTitle">
+      <div class="ws-panel-head"><h2 id="hashTitle">文件指纹</h2><span class="badge">SHA-256</span></div>
+      <p class="ws-mini">选一个文件，计算 SHA-256。适合核对下载包是否完整；文件不会离开浏览器。</p>
+      <label class="ws-drop" for="hashFile" id="hashDrop">
+        <span><b>选择任意文件</b><span>建议不超过 200 MB；大文件会占用内存。</span></span>
+      </label>
+      <input id="hashFile" type="file" hidden>
+      <div class="ws-actions">
+        <button class="btn ghost sm" id="hashBtn" type="button">计算 SHA-256</button>
+        <button class="btn ghost sm" id="hashCopyBtn" type="button">复制结果</button>
+      </div>
+      <pre class="ws-code is-wrap" id="hashOut" aria-live="polite">尚未计算。</pre>
+      <p class="ws-hint is-warn">SHA-256 只证明文件内容一致，不代表文件安全。不要运行来源不明的程序。</p>
+
+      <div class="divider"></div>
+      <div class="ws-panel-head"><h2>处理说明</h2></div>
+      <p class="ws-mini">输出使用 Canvas 重新编码，因此会去掉 EXIF 中的拍摄地点、设备等信息；需要保留元数据时不要用本工具。</p>
+      <p class="ws-mini">GIF 只保留第一帧；动图请用专门工具。透明背景在 JPEG 输出时会变成白色。</p>
+    </aside>
+  </div>
+</main>
+
+<div id="siteFooter"></div>
+</body>
+</html>
+

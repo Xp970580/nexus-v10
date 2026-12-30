@@ -1,0 +1,168 @@
+{
+  "checkedAt": "2026-11-15 14:48:22",
+  "items": [
+    {
+      "id": "alternativeto",
+      "url": "https://alternativeto.net/",
+      "old_status": 403,
+      "old_error": "HTTPError",
+      "status": 403,
+      "final_url": "https://alternativeto.net/",
+      "elapsed_ms": 1088,
+      "error": "HTTPError 403"
+    },
+    {
+      "id": "coolors",
+      "url": "https://coolors.co/",
+      "old_status": 403,
+      "old_error": "HTTPError",
+      "status": 403,
+      "final_url": "https://coolors.co/",
+      "elapsed_ms": 1911,
+      "error": "HTTPError 403"
+    },
+    {
+      "id": "doaj",
+      "url": "https://doaj.org/",
+      "old_status": 403,
+      "old_error": "HTTPError",
+      "status": 403,
+      "final_url": "https://doaj.org/",
+      "elapsed_ms": 1777,
+      "error": "HTTPError 403"
+    },
+    {
+      "id": "github",
+      "url": "https://github.com/",
+      "old_status": null,
+      "old_error": "timeout",
+      "status": "error",
+      "error": "TimeoutError: The read operation timed out",
+      "elapsed_ms": 8343
+    },
+    {
+      "id": "google-fonts",
+      "url": "https://fonts.google.com/",
+      "old_status": null,
+      "old_error": "timeout",
+      "status": "timeout",
+      "error": "timed out",
+      "elapsed_ms": 8079
+    },
+    {
+      "id": "gutenberg",
+      "url": "https://www.gutenberg.org/",
+      "old_status": null,
+      "old_error": "ssl_error",
+      "status": "timeout",
+      "error": "_ssl.c:1018: The handshake operation timed out",
+      "elapsed_ms": 8387
+    },
+    {
+      "id": "hathitrust",
+      "url": "https://www.hathitrust.org/",
+      "old_status": null,
+      "old_error": "timeout",
+      "status": "timeout",
+      "error": "timed out",
+      "elapsed_ms": 16089
+    },
+    {
+      "id": "huggingface",
+      "url": "https://huggingface.co/",
+      "old_status": null,
+      "old_error": "timeout",
+      "status": "timeout",
+      "error": "timed out",
+      "elapsed_ms": 16072
+    },
+    {
+      "id": "internet-archive",
+      "url": "https://archive.org/",
+      "old_status": null,
+      "old_error": "timeout",
+      "status": "timeout",
+      "error": "timed out",
+      "elapsed_ms": 16064
+    },
+    {
+      "id": "ncpssd",
+      "url": "https://www.ncpssd.org/",
+      "old_status": 403,
+      "old_error": "HTTPError",
+      "status": 403,
+      "final_url": "https://www.ncpssd.org/",
+      "elapsed_ms": 217,
+      "error": "HTTPError 403"
+    },
+    {
+      "id": "nsfc",
+      "url": "https://www.nsfc.gov.cn/",
+      "old_status": null,
+      "old_error": "ssl_error",
+      "status": 200,
+      "final_url": "https://www.nsfc.gov.cn/",
+      "elapsed_ms": 343,
+      "title": "国家自然科学基金委员会>首页"
+    },
+    {
+      "id": "onlyoffice",
+      "url": "https://www.onlyoffice.com/zh/",
+      "old_status": null,
+      "old_error": "ssl_error",
+      "status": 200,
+      "final_url": "https://www.onlyoffice.com/zh",
+      "elapsed_ms": 959,
+      "title": "私有的 AI 驱动办公基础设施 | ONLYOFFICE"
+    },
+    {
+      "id": "openlibrary",
+      "url": "https://openlibrary.org/",
+      "old_status": null,
+      "old_error": "timeout",
+      "status": "timeout",
+      "error": "timed out",
+      "elapsed_ms": 16058
+    },
+    {
+      "id": "paper-edu",
+      "url": "https://www.paper.edu.cn/",
+      "old_status": null,
+      "old_error": "timeout",
+      "status": 200,
+      "final_url": "https://www.paper.edu.cn/",
+      "elapsed_ms": 371,
+      "title": "中国科技论文在线-科技论文，开放存取"
+    },
+    {
+      "id": "pexels",
+      "url": "https://www.pexels.com/",
+      "old_status": 403,
+      "old_error": "HTTPError",
+      "status": 403,
+      "final_url": "https://www.pexels.com/",
+      "elapsed_ms": 737,
+      "error": "HTTPError 403"
+    },
+    {
+      "id": "pubmed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "old_status": null,
+      "old_error": "ssl_error",
+      "status": 200,
+      "final_url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "elapsed_ms": 487,
+      "title": "PubMed"
+    },
+    {
+      "id": "unsplash",
+      "url": "https://unsplash.com/",
+      "old_status": 401,
+      "old_error": "HTTPError",
+      "status": 401,
+      "final_url": "https://unsplash.com/",
+      "elapsed_ms": 1570,
+      "error": "HTTPError 401"
+    }
+  ]
+}

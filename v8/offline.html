@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script defer src="assets/version.js?v=20261230d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>离线缓存 · NEXUS</title>
+<meta name="description" content="NEXUS 当前处于离线状态；核心静态页面仍由 Service Worker 缓存提供。">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="离线缓存 · NEXUS">
+<meta property="og:description" content="NEXUS 当前处于离线状态；核心静态页面仍由 Service Worker 缓存提供。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050912">
+<link rel="preload" href="assets/core.js?v=20261230d" as="script">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
+<link rel="stylesheet" href="assets/plus.css?v=20261230d">
+<link rel="stylesheet" href="assets/tokens.css?v=20261230d">
+<link rel="stylesheet" href="assets/components.css?v=20261230d">
+<link rel="stylesheet" href="assets/v9.css?v=20261230d">
+<script src="assets/core.js?v=20261230d" defer></script>
+<script src="assets/v9.js?v=20261230d" defer></script>
+<script src="assets/plus.js?v=20261230d" defer></script>
+<script src="assets/pages/offline.js?v=20261230d" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS · 本地优先的个人 WebOS">
+<meta name="twitter:image" content="assets/og-cover.png">
+<meta name="twitter:image:alt" content="NEXUS V9 分享封面：今天，先做一件真正重要的事。">
+
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="离线缓存 · NEXUS">
+<meta name="twitter:description" content="NEXUS 当前处于离线状态；核心静态页面仍由 Service Worker 缓存提供。">
+<meta name="application-name" content="NEXUS">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="assets/v10.css?v=20261230d">
+</head>
+<body class="v9" data-page="offline" data-shell="v9">
+<a class="skip-link" href="#main">跳到主内容</a>
+<noscript><div class="noscript-note">NEXUS 依赖 JavaScript 运行。请在浏览器允许本站脚本后刷新页面。</div></noscript>
+<div id="siteHeader"></div>
+<main id="main" class="shell">
+  <header class="page-title">
+    <p class="eyebrow"><span class="dot"></span>OFFLINE / CACHE</p>
+    <h1>网络断开，<span>但中枢还在</span></h1>
+    <p>当前请求没有命中缓存。工具、备忘录、加密便签等本地功能仍可使用；热榜、天气、行情与 AI 需要网络。</p>
+  </header>
+  <section class="glass about-card" data-s="mw720">
+    <span class="card-kicker">WHAT STILL WORKS</span>
+    <h2>离线可用清单</h2>
+    <p>已缓存页面、本地工具（含 CSV / JSON、Markdown、Cron、二维码生成）、今日签、2048、赛博电台、备忘录与本地公屏都不依赖服务器。恢复网络后刷新即可继续同步公开数据。</p>
+    <div class="chips" id="offlineCacheList" aria-live="polite"><span class="chips-label">正在读取本机缓存…</span></div>
+    <p class="mini-note" id="offlineCacheMeta">本机缓存只存页面和脚本，不含你的便签内容。</p>
+    <div class="mini-actions" data-s="mt12">
+      <a class="btn sm" href="index.html">返回首页</a>
+      <a class="btn ghost sm" href="tools.html">打开工具库</a>
+      <button class="btn ghost sm" type="button" id="offlineRetry" data-action="reload">重新尝试</button>
+    </div>
+  </section>
+</main>
+</body>
+</html>
+

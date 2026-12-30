@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script defer src="assets/version.js?v=20261230d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联机大厅 · NEXUS V10</title>
+<meta name="description" content="NEXUS 联机大厅：游客免登录，创建房间、输入房间号或快速匹配，进行中国象棋 1v1 联机；支持断线重连与本机双标签演示，也可切回本地人机对弈。">
+<meta name="theme-color" content="#050912">
+<link rel="preload" href="assets/core.js?v=20261230d" as="script">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="联机大厅 · NEXUS V10">
+<meta property="og:description" content="游客免登录的中国象棋 1v1 联机大厅，支持本地对弈回退。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS · 本地优先的个人 WebOS">
+<meta name="twitter:image" content="assets/og-cover.png">
+<meta name="twitter:image:alt" content="NEXUS 联机大厅：游客免登录，中国象棋 1v1。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
+<link rel="stylesheet" href="assets/plus.css?v=20261230d">
+<link rel="stylesheet" href="assets/tokens.css?v=20261230d">
+<link rel="stylesheet" href="assets/components.css?v=20261230d">
+<link rel="stylesheet" href="assets/v9.css?v=20261230d">
+<link rel="stylesheet" href="assets/games.css?v=20261230d">
+<link rel="stylesheet" href="assets/v10.css?v=20261230d">
+<script src="assets/core.js?v=20261230d" defer></script>
+<script src="assets/v9.js?v=20261230d" defer></script>
+<script src="assets/xiangqi-core.js?v=20261230d" defer></script>
+<script src="assets/games.js?v=20261230d" defer></script>
+<script src="assets/online-config.js?v=20261230d" defer></script>
+<script src="assets/online.js?v=20261230d" defer></script>
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="联机大厅 · NEXUS V10">
+<meta name="twitter:description" content="游客免登录的中国象棋 1v1 联机大厅，支持断线重连与本地回退。">
+<meta name="application-name" content="NEXUS">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+</head>
+<body class="v9 games-page" data-page="games" data-shell="v9">
+<a class="skip-link" href="#main">跳到主内容</a>
+<noscript><div class="noscript-note">NEXUS 依赖 JavaScript 运行。请在浏览器允许本站脚本后刷新页面。</div></noscript>
+<div id="siteHeader"></div>
+
+<main id="main" class="shell games-wrap">
+  <header class="v9-page-head v10-lobby-head v9-reveal">
+    <div>
+      <p class="v9-kicker">NEXUS // ONLINE LOBBY</p>
+      <h1>联机大厅</h1>
+      <p>游客免登录。创建房间、输入房间号或快速匹配，与朋友下一局中国象棋。远程服务未配置时自动使用本机双标签演示。</p>
+    </div>
+    <div class="v10-head-status" aria-label="联机模式">
+      <span class="v10-head-dot" aria-hidden="true"></span>
+      <b id="onlineHeadMode">DETECTING</b>
+      <small>GUEST ACCESS</small>
+    </div>
+  </header>
+
+  <nav class="game-tabs" role="tablist" aria-label="大厅与棋牌玩法">
+    <button class="game-tab is-on" id="tabOnline" type="button" role="tab" aria-selected="true" aria-controls="panelOnline" data-game="online" tabindex="0">联机大厅</button>
+    <button class="game-tab" id="tabChess" type="button" role="tab" aria-selected="false" aria-controls="panelChess" data-game="chess" tabindex="-1">本地对弈</button>
+    <button class="game-tab" id="tabDoudizhu" type="button" role="tab" aria-selected="false" aria-controls="panelDoudizhu" data-game="doudizhu" tabindex="-1">斗地主 · 待开</button>
+  </nav>
+
+  <section class="game-panel" id="panelOnline" role="tabpanel" aria-labelledby="tabOnline">
+    <div class="online-console">
+      <div class="online-identity glass" aria-label="游客身份">
+        <div class="online-identity-main">
+          <span class="online-avatar" id="onlineAvatar" aria-hidden="true">G</span>
+          <div class="online-identity-copy">
+            <p class="online-label">GUEST IDENTITY / 匿名游客</p>
+            <div class="online-name-row">
+              <label class="sr-only" for="onlineGuestName">游客昵称</label>
+              <input id="onlineGuestName" type="text" maxlength="16" autocomplete="off" value="游客-0000">
+              <button class="btn ghost sm" id="onlineSaveName" type="button">保存昵称</button>
+            </div>
+            <p class="mini-note" id="onlineGuestMeta">首次进入自动生成匿名游客身份，仅保存在当前浏览器。</p>
+          </div>
+        </div>
+        <div class="online-identity-actions">
+          <span class="online-status-pill" id="onlineBackendBadge">检测中</span>
+          <button class="btn ghost sm" id="onlineResetGuest" type="button">重置游客</button>
+        </div>
+      </div>
+      <p class="online-backend-note" id="onlineBackendNote">正在检测联机服务…</p>
+
+      <div class="online-lobby" id="onlineLobby">
+        <div class="online-grid">
+          <article class="glass online-card" aria-labelledby="onlineStartTitle">
+            <div class="online-card-head">
+              <div><p class="online-label">START / ROOM</p><h2 id="onlineStartTitle">开一局中国象棋</h2></div>
+              <span class="badge">1V1</span>
+            </div>
+            <div class="online-action-row">
+              <button class="v9-btn primary" id="onlineCreateBtn" type="button">创建房间</button>
+              <button class="v9-btn ghost" id="onlineQuickBtn" type="button">快速匹配</button>
+              <button class="v9-btn ghost" id="onlineLocalBtn" type="button">先玩本地</button>
+            </div>
+            <div class="online-join-row">
+              <label for="onlineJoinCode">输入 6 位房间号</label>
+              <div class="online-join-controls">
+                <input id="onlineJoinCode" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="000000">
+                <button class="v9-btn" id="onlineJoinBtn" type="button">加入房间</button>
+              </div>
+            </div>
+            <p class="mini-note" id="onlineActionNote">创建房间后把房间号发给朋友；本机演示模式支持同一浏览器开两个标签页。</p>
+          </article>
+
+          <article class="glass online-card online-rules" aria-labelledby="onlineRulesTitle">
+            <div class="online-card-head">
+              <div><p class="online-label">LOBBY / PROTOCOL</p><h2 id="onlineRulesTitle">游客联机规则</h2></div>
+              <span class="badge">V10.0</span>
+            </div>
+            <ul class="online-rule-list">
+              <li><b>免注册</b><span>自动生成匿名游客 ID，可改昵称，不收集邮箱与手机号。</span></li>
+              <li><b>只存最小数据</b><span>只同步游客 ID、昵称、房间、棋局与对局结果。</span></li>
+              <li><b>可回退</b><span>远程不可用或离线时切到本机演示，不阻塞本地象棋。</span></li>
+              <li><b>会过期</b><span>等待与空闲房间 30 分钟回收；清缓存即新游客，战绩不找回。</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <div class="online-room-shell" id="onlineRoomShell" hidden>
+        <div class="online-room-head glass">
+          <div class="online-room-id">
+            <p class="online-label">ROOM CODE</p>
+            <div class="online-code-row"><strong id="onlineRoomCode">------</strong><button class="btn ghost sm" id="onlineCopyCode" type="button">复制</button></div>
+          </div>
+          <div class="online-room-status" aria-live="polite">
+            <span class="online-status-pill" id="onlineRoomState">等待对手</span>
+            <p id="onlineRoomMeta">—</p>
+          </div>
+          <div class="online-room-actions">
+            <button class="btn ghost sm" id="onlineLeaveBtn" type="button">离开房间</button>
+          </div>
+        </div>
+
+        <div class="online-waiting glass" id="onlineWaiting">
+          <div class="online-radar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h2>等待另一位游客加入…</h2>
+          <p>把房间号 <b id="onlineWaitCode">------</b> 发给朋友。对方打开联机大厅并输入房间号，即可执黑加入。</p>
+          <button class="v9-btn primary" id="onlineWaitCancel" type="button">取消等待</button>
+        </div>
+
+        <div class="online-arena" id="onlineArena" hidden>
+          <div class="chess-layout">
+            <div class="chess-board-col">
+              <div class="board-meta online-board-meta"><span><b>中国象棋</b> · <span id="onlineVsLabel">联机对局</span></span><span id="onlineSideLabel">—</span></div>
+              <div class="xq-stage">
+                <div class="xq-board" id="onlineXqBoard" role="group" aria-label="联机中国象棋棋盘，红方在下，黑方在上">
+                  <svg class="xq-lines" viewBox="0 0 8 9" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <g fill="none" stroke="rgba(58, 39, 18, .72)" stroke-width="1.15">
+                      <rect x="0" y="0" width="8" height="9" rx=".12" stroke-width="1.6"></rect>
+                      <path d="M0 1H8 M0 2H8 M0 3H8 M0 4H8 M0 5H8 M0 6H8 M0 7H8 M0 8H8"></path>
+                      <path d="M0 0V9 M8 0V9"></path>
+                      <path d="M1 0V4.5 M1 5.5V9 M2 0V4.5 M2 5.5V9 M3 0V4.5 M3 5.5V9 M4 0V4.5 M4 5.5V9 M5 0V4.5 M5 5.5V9 M6 0V4.5 M6 5.5V9 M7 0V4.5 M7 5.5V9"></path>
+                      <path d="M3 0L5 2 M5 0L3 2 M3 7L5 9 M5 7L3 9" stroke-width="1.1"></path>
+                    </g>
+                  </svg>
+                  <div class="xq-river" aria-hidden="true"><span>楚河</span><span>汉界</span></div>
+                  <div class="xq-points" id="onlineXqPoints"></div>
+                </div>
+              </div>
+              <div class="online-player-row">
+                <div class="online-player is-red"><span>红方</span><b id="onlineRedName">—</b><small id="onlineRedTag">—</small></div>
+                <div class="online-player is-black"><span>黑方</span><b id="onlineBlackName">—</b><small id="onlineBlackTag">—</small></div>
+              </div>
+            </div>
+
+            <aside class="chess-side" aria-label="联机对局信息与操作">
+              <div class="xq-status" aria-live="polite">
+                <div class="xq-status-top"><span class="xq-turn" id="onlineTurn">红方走棋</span><span id="onlineMoveNo">OPENING</span></div>
+                <h2 id="onlineStatusText">等待入座</h2>
+                <p id="onlineStatusSub">玩家到齐后由红方先走。</p>
+              </div>
+              <div class="online-arena-actions">
+                <button class="btn ghost sm" id="onlineDrawBtn" type="button">提议和棋</button>
+                <button class="btn ghost sm" id="onlineResignBtn" type="button">认输</button>
+                <button class="btn sm" id="onlineRematchBtn" type="button" hidden>再来一局</button>
+              </div>
+              <div class="xq-history">
+                <div class="xq-history-head"><span>MOVE LOG / ONLINE</span><b id="onlineHistoryCount">0 手</b></div>
+                <ol class="xq-moves" id="onlineMoves" aria-label="联机走子记录"><li class="xq-empty">走子记录会在这里同步出现。</li></ol>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <div class="online-toast" id="onlineToast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </section>
+
+  <section class="game-panel" id="panelChess" role="tabpanel" aria-labelledby="tabChess" hidden>
+    <div class="chess-layout">
+      <div class="chess-board-col">
+        <div class="board-meta"><span><b>中国象棋</b> · 本地对弈</span><span>红先 / 点击走子</span></div>
+        <div class="xq-stage">
+          <div class="xq-board" id="xqBoard" role="group" aria-label="中国象棋棋盘，红方在下，黑方在上">
+            <svg class="xq-lines" viewBox="0 0 8 9" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="rgba(58, 39, 18, .72)" stroke-width="1.15">
+                <rect x="0" y="0" width="8" height="9" rx=".12" stroke-width="1.6"></rect>
+                <path d="M0 1H8 M0 2H8 M0 3H8 M0 4H8 M0 5H8 M0 6H8 M0 7H8 M0 8H8"></path>
+                <path d="M0 0V9 M8 0V9"></path>
+                <path d="M1 0V4.5 M1 5.5V9 M2 0V4.5 M2 5.5V9 M3 0V4.5 M3 5.5V9 M4 0V4.5 M4 5.5V9 M5 0V4.5 M5 5.5V9 M6 0V4.5 M6 5.5V9 M7 0V4.5 M7 5.5V9"></path>
+                <path d="M3 0L5 2 M5 0L3 2 M3 7L5 9 M5 7L3 9" stroke-width="1.1"></path>
+              </g>
+            </svg>
+            <div class="xq-river" aria-hidden="true"><span>楚河</span><span>汉界</span></div>
+            <div class="xq-points" id="xqPoints"></div>
+          </div>
+        </div>
+        <div class="xq-legend" aria-label="棋盘标记说明">
+          <span><i></i>可走位置</span>
+          <span><i class="dot-capture"></i>可吃子</span>
+          <span>↵ 选中棋子</span>
+          <span>红方在下</span>
+        </div>
+      </div>
+
+      <aside class="chess-side" aria-label="对局信息与操作">
+        <div class="xq-status" aria-live="polite">
+          <div class="xq-status-top">
+            <span class="xq-turn" id="xqTurn">红方走棋</span>
+            <span id="xqMoveNo">OPENING</span>
+          </div>
+          <h2 id="xqStatusText">轮到你</h2>
+          <p id="xqStatusSub">点一枚红子，棋盘会标出可走位置。目标位置为绿点，可吃子为红圈。</p>
+        </div>
+
+        <div class="xq-controls">
+          <div class="xq-controls-grid">
+            <label>模式
+              <select id="xqMode" aria-label="对局模式">
+                <option value="ai" selected>人机对战</option>
+                <option value="pvp">本地双人</option>
+              </select>
+            </label>
+            <label>我执
+              <select id="xqSide" aria-label="选择执子">
+                <option value="r" selected>红方</option>
+                <option value="b">黑方</option>
+              </select>
+            </label>
+            <label>AI 强度
+              <select id="xqLevel" aria-label="AI 强度">
+                <option value="1">入门</option>
+                <option value="2" selected>标准</option>
+                <option value="3">进阶</option>
+              </select>
+            </label>
+          </div>
+          <div class="xq-actions">
+            <button class="btn ghost sm" id="xqUndo" type="button">悔棋</button>
+            <button class="btn ghost sm" id="xqRestart" type="button">重开</button>
+          </div>
+        </div>
+
+        <div class="xq-history">
+          <div class="xq-history-head"><span>MOVE LOG</span><b id="xqHistoryCount">0 手</b></div>
+          <ol class="xq-moves" id="xqMoves" aria-label="走子记录">
+            <li class="xq-empty">走子记录会按顺序出现在这里。红先，黑后。</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="game-panel" id="panelDoudizhu" role="tabpanel" aria-labelledby="tabDoudizhu" hidden>
+    <div class="game-soon">
+      <div>
+        <p class="v9-kicker">DOUDIZHU / NEXT</p>
+        <h2>斗地主，V10.1 见。</h2>
+        <p>单机练习局排在 V10.1：1 人对 2 个本地 AI，叫地主、出牌、提示、结算。V10.0 先集中打磨中国象棋联机。</p>
+        <ul class="soon-list">
+          <li><b>牌型引擎</b> 单张、对子、三带、顺子、连对、飞机、炸弹、王炸。</li>
+          <li><b>本地 AI</b> 记牌、让牌、压牌与残局收束。</li>
+          <li><b>单机闭环</b> 叫地主 → 出牌 → 春天 / 反春 → 复盘。</li>
+        </ul>
+      </div>
+      <div class="soon-cards" aria-label="斗地主组件状态">
+        <div class="soon-card red"><b>牌型引擎</b>规则先写测试，再写界面。</div>
+        <div class="soon-card"><b>叫地主</b>叫分、抢地主、明牌。</div>
+        <div class="soon-card"><b>两个 AI</b>农民配合与地主压制。</div>
+        <div class="soon-card"><b>复盘</b>每一步为什么这样出。</div>
+        <div class="soon-card"><b>不做</b>联网、金币、排行、下注。</div>
+        <div class="soon-card"><b>状态</b>V10.1，先把手上的象棋下完。</div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="siteFooter"></div>
+</body>
+</html>

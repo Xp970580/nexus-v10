@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script defer src="assets/version.js?v=20261230d"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>能力中枢 · NEXUS V10</title>
+<meta name="description" content="NEXUS 能力中枢：把工具、AI、自动化、文件处理、数据备份、创作、玄学与情报收进一个可搜索的入口。">
+<meta name="theme-color" content="#050912">
+<link rel="preload" href="assets/core.js?v=20261230d" as="script">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="能力中枢 · NEXUS V9">
+<meta property="og:description" content="不是更多入口，而是把已有能力组织成一张可执行的地图。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css?v=20261230d">
+<link rel="stylesheet" href="assets/plus.css?v=20261230d">
+<link rel="stylesheet" href="assets/tokens.css?v=20261230d">
+<link rel="stylesheet" href="assets/components.css?v=20261230d">
+<link rel="stylesheet" href="assets/v9.css?v=20261230d">
+<link rel="stylesheet" href="assets/workshop.css?v=20261230d">
+<script src="assets/core.js?v=20261230d" defer></script>
+<script src="assets/plus.js?v=20261230d" defer></script>
+<script src="assets/capabilities.js?v=20261230d" defer></script>
+<script src="assets/v9.js?v=20261230d" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NEXUS · 本地优先的个人 WebOS">
+<meta name="twitter:image" content="assets/og-cover.png">
+<meta name="twitter:image:alt" content="NEXUS V9 分享封面：今天，先做一件真正重要的事。">
+
+<meta property="og:site_name" content="NEXUS">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="能力中枢 · NEXUS V9">
+<meta name="twitter:description" content="NEXUS 能力中枢：把工具、AI、自动化、文件处理、数据备份、创作、玄学与情报收进一个可搜索的入口。">
+<meta name="application-name" content="NEXUS">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="assets/v10.css?v=20261230d">
+</head>
+<body class="v9" data-page="capabilities" data-shell="v9">
+<a class="skip-link" href="#main">跳到主内容</a>
+<noscript><div class="noscript-note">NEXUS 依赖 JavaScript 运行。请在浏览器允许本站脚本后刷新页面。</div></noscript>
+<div id="siteHeader"></div>
+
+<main class="shell ws-shell" id="main">
+  <section class="ws-hero v9-reveal" aria-labelledby="capTitle">
+    <div>
+      <p class="ws-kicker">CAPABILITY / MAP</p>
+      <h1 id="capTitle">一个入口，<br><span>装下所有能力。</span></h1>
+      <p class="ws-hero-lead">这里不是又一个导航页。它把 NEXUS 已经能做的事、需要你手动做的事、以及不该由浏览器做的事，分开摆清楚。搜索、筛选、直接开始。</p>
+      <div class="ws-hero-actions">
+        <a class="v9-btn primary" href="automation.html">打开自动化工坊 <span aria-hidden="true">↗</span></a>
+        <a class="v9-btn ghost" href="tools.html">先逛工具库</a>
+        <a class="v9-btn ghost" href="datavault.html">备份我的数据</a>
+      </div>
+    </div>
+    <aside class="ws-hero-aside" aria-label="能力中枢说明">
+      <p class="ws-kicker">LOCAL FIRST</p>
+      <p>所有工具优先在当前浏览器完成。自动化工坊只生成脚本，不替你执行；文件工坊的图片不会上传；数据保险库只读写本机存储。</p>
+    </aside>
+  </section>
+
+  <section class="ws-stats v9-reveal" aria-label="能力概览">
+    <div class="ws-stat"><span>LIVE CAPABILITIES</span><b id="capStatLive">—</b><small>当前可直接使用</small></div>
+    <div class="ws-stat"><span>LOCAL TOOLS</span><b id="capStatTools">—</b><small>浏览器本地计算</small></div>
+    <div class="ws-stat"><span>MY NOTES</span><b id="capStatNotes">—</b><small>本机便签</small></div>
+    <div class="ws-stat"><span>FAVORITES</span><b id="capStatFavs">—</b><small>统一收藏</small></div>
+  </section>
+
+  <section class="ws-toolbar v9-reveal" aria-label="筛选能力">
+    <label class="ws-search" for="capSearch">
+      <span aria-hidden="true">⌕</span>
+      <input id="capSearch" type="search" placeholder="搜索能力：自动备份、PDF、AI 总结、玄机…" autocomplete="off" enterkeyhint="search" aria-label="搜索能力">
+    </label>
+    <div class="ws-chips" id="capChips" role="group" aria-label="按类别筛选"></div>
+    <span class="ws-count" id="capCount" role="status" aria-live="polite">—</span>
+  </section>
+
+  <section aria-labelledby="capGridTitle">
+    <div class="ws-section-head">
+      <div><h2 id="capGridTitle">能力地图</h2><p>每张卡都能直接打开；带“NEW”的是这轮新装进来的。</p></div>
+      <a class="text-link" href="about.html">边界与隐私 →</a>
+    </div>
+    <div class="ws-grid" id="capGrid"></div>
+    <div class="ws-empty" id="capEmpty" hidden>没有匹配的能力。试试更短的关键词，或切回“全部”。</div>
+  </section>
+
+  <section class="ws-section" aria-labelledby="capFlowsTitle">
+    <div class="ws-section-head">
+      <div><h2 id="capFlowsTitle">跨页面工作流</h2><p>不是单点工具，而是把几步串成一条可执行的路径。</p></div>
+      <span class="badge">FLOWS / LOCAL</span>
+    </div>
+    <div class="ws-flow-grid">
+      <article class="ws-flow">
+        <h3>情报 → 摘要 → 便签</h3>
+        <p>看到一条热榜，先存标题，再带去 AI 外脑做摘要，最后回到便签。</p>
+        <div class="ws-flow-steps"><span>情报雷达</span><span>AI 外脑</span><span>便签</span></div>
+        <a href="news.html">从情报开始 →</a>
+      </article>
+      <article class="ws-flow">
+        <h3>工具结果 → AI → 便签</h3>
+        <p>JSON、正则、哈希的结果可以直接带进 AI，让它解释下一步。</p>
+        <div class="ws-flow-steps"><span>工具库</span><span>AI 外脑</span><span>我的内容</span></div>
+        <a href="tools.html">从工具开始 →</a>
+      </article>
+      <article class="ws-flow">
+        <h3>自动脚本 → 预览 → 下载</h3>
+        <p>选一个配方，填路径，先生成只读预览，再下载 PowerShell 脚本。</p>
+        <div class="ws-flow-steps"><span>自动化工坊</span><span>预览</span><span>下载</span></div>
+        <a href="automation.html">打开自动化工坊 →</a>
+      </article>
+      <article class="ws-flow">
+        <h3>图片 → 压缩 → 下载</h3>
+        <p>批量压缩、改尺寸、转 WebP；原图不上传，处理在浏览器完成。</p>
+        <div class="ws-flow-steps"><span>文件工坊</span><span>压缩</span><span>下载</span></div>
+        <a href="filelab.html">打开文件工坊 →</a>
+      </article>
+      <article class="ws-flow">
+        <h3>排盘 → 解读 → 存档</h3>
+        <p>玄机排盘结果可以存为便签，回到时间线继续看。</p>
+        <div class="ws-flow-steps"><span>玄机</span><span>结果</span><span>便签</span></div>
+        <a href="xuanji/index.html">进入玄机 →</a>
+      </article>
+      <article class="ws-flow">
+        <h3>备份 → 导出 → 恢复</h3>
+        <p>把便签、收藏、对话和设置导出成一个 JSON；需要时再导入。</p>
+        <div class="ws-flow-steps"><span>数据保险库</span><span>导出</span><span>导入</span></div>
+        <a href="datavault.html">打开数据保险库 →</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="ws-section" aria-labelledby="capBoundaryTitle">
+    <div class="ws-section-head">
+      <div><h2 id="capBoundaryTitle">能力边界</h2><p>把“能做”和“不能做”写清楚，比假装全能更有用。</p></div>
+    </div>
+    <div class="ws-flow-grid">
+      <article class="ws-flow">
+        <h3>浏览器能直接做</h3>
+        <p>文本处理、编码解码、哈希、二维码、图片压缩、数据备份、AI 对话、排盘、离线访问。</p>
+        <div class="ws-flow-steps"><span>本地计算</span><span>不上传</span></div>
+      </article>
+      <article class="ws-flow">
+        <h3>需要你手动做</h3>
+        <p>运行自动化工坊生成的 PowerShell 脚本、安装 PWA、注册第三方 API、部署 Netlify Functions。</p>
+        <div class="ws-flow-steps"><span>下载后执行</span><span>由你确认</span></div>
+      </article>
+      <article class="ws-flow">
+        <h3>这里不做</h3>
+        <p>不碰微信/QQ，不读聊天记录，不自动删除你的文件，不绕过网络限制，不伪装成在线服务。</p>
+        <div class="ws-flow-steps"><span>隐私边界</span><span>可回滚</span></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div id="siteFooter"></div>
+</body>
+</html>
+

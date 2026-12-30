@@ -1,0 +1,39 @@
+# NEXUS 改动日志
+
+口径：同一台机器、Edge 159、缩放 100%、桌面 1080×760、手机 390×844；每项 3 轮取中位数。
+
+| 轮次 | 改动 | 指标变化 | 回滚 |
+|---|---|---|---|
+| R0 | 只测不改：41 页基线、82 张截图、Lighthouse 3 轮、链接/触控/可达图 | 建立基线：性能 95 / 无障碍 99 / 最佳实践 96 / SEO 100；load 中位 52.3ms；死链 0；390 溢出 0；控制台 9 条 | 不适用（未改站点） |
+| R1-item1 | 首页 Today 3 固定排在 Hero 之后、捕获条之前；Hero 第三个按钮改为“更多能力”文字入口；手机端时钟卡压成状态条 | Today 3 首卡：1080×760 由 797 → 586；390×844 由 1138 → 674；标题 724/1045 → 513/581 | `backup/2026-12-13-pre-r1/v8/index.html`、`assets/v9.css`、`assets/home.js` |
+| R1-item2 | 首页与情报页热榜首屏改为只读缓存/回退；新增 `NexusData.loadHotCached()`；只有点“同步”才走网络 | 首页加载阶段热榜请求 1 → 0；点击同步后请求 4 条并回到“第三方热榜 · 15 条”；全量 41 页 ×3 轮控制台 3 条 → 0 条 | `backup/2026-12-13-pre-r1/v8/assets/data.js`、`home.js`、`news-before-item2.js` |
+| R1-item3 | AI 页加载不再自动探测 8767；状态改为“发送时检测”，发送时由 `ensureProxyReady()` 预检；补离线/在线状态条 | AI 页加载失败请求 1 → 0；点发送后 1 次可控 `ERR_CONNECTION_REFUSED`，提示“本地 AI 代理没有启动”，状态变“代理未启动” | `backup/2026-12-13-pre-r1/v8/assets/ai.js` |
+| R1-item4 | 共用 `core.js` 的“更多”面板加“同频广场”入口，一次覆盖所有 V9 套壳页 | 可达 38/41 → 39/41；`community.html` depth=1；404 与 share 仍不可达（预期） | `backup/2026-12-13-pre-r1/core-before-item4.js` |
+| R1-item5 | 工具结果面板加真实 `<a href="../share.html">打开只读分享页`；有结果时点击生成只读 `share.html#...` 链接 | 可达 39/41 → 40/41；`share.html` depth=2；工具页 href 计数 1 条 | `backup/2026-12-13-pre-r1/toolkit-before-item5.js` |
+| R1-item6 | 404 页保留原 3 个泛入口，新增“最近 3 个入口”（回到今日 / 我的内容 / 个人中枢） | 404 新增 3 条站内链接全部 200；`runtime-links.test.js` 9/9 PASS，41 页覆盖、0 空链、0 死链 | `backup/2026-12-13-pre-r1/v8/404.html` |
+| P0 | 版本单源 `assets/version.js` + `stamp-version.ps1` 生成 41 页 488 处新版本参数；SW 新 cache、skipWaiting、activate 删旧 cache、clients.claim；navigate no-cache | 干净配置实测：旧 cache `nexus-v9-20261210x` → 仅 `nexus-v9-20261213r1`；第二次 32 条 css/js 全带 `?v=20261213r1`；四个关键页控制台 0；Today 3 562/668 | `backup/2026-12-13-pre-p0/v8/` |
+| R2-item7 | 情报页三栏改雷达盘两栏；热榜默认 5 条、展开 15 条；右侧 3 个信号源；修“稍后读”按钮 28×38 竖排；热榜改为 codelife 主用、失败才回退 vvhan | 首条 489→478，第五条 830→690（底部 743<760）；390 第五条底部 746<844；加载期热榜请求 0，点同步 3 条 codelife 请求、点同步全程控制台 0 | `backup/2026-12-13-pre-r2-item7/`、`backup/2026-12-13-pre-r2-hotseq/` |
+| R2-item8 | 工具页搜索区改命令台；新增 RECENT / 03 最近 3 工具；四工坊一行、21 工具网格下沉 | 1080 命令台 258–525、首张工坊 627–759；390 命令台 454、工坊 698；21 tiles、筛选 json=3；控制台 0 | `backup/2026-12-13-pre-r2-item8/` |
+| R2-item9 | 个人页去掉大 Hero，压成档案卡 + 今日状态 + 最近 3 条活动；活动读取便签/收藏/签到 | 1080 header 103、activity 底部 735<760；390 header 115、activity top 769；种子数据 3 行活动；两宽度控制台 0 | `backup/2026-12-13-pre-r2-item9/` |
+| R2-item10 | 玄机页加 57px 深色 NEXUS 统一顶栏；浮动“← NEXUS”收进顶栏；保留米色排盘主体 | 6 个导航链接全 200；`nx-back` 0；body 米色/顶栏深色；1080 与 390 溢出 0；控制台 0 | `backup/2026-12-13-pre-r2-item10/` |
+| R2-gate CLS | `#siteHeader` 占位预留 header 高度；桌面 Today 3 列表预留 169px，避免本地数据渲染后整页下移 | CLS：0.125 → 0.021 → 0.0002（探针）；Lighthouse 性能 97 → 98（run8–10 中位 98，CLS 0/0.004） | `backup/2026-12-13-pre-r2-cls/`、`backup/2026-12-13-pre-r2-cls2/` |
+| R2 结束门 | CLS 修复后全站复跑：41 页×3 控制台、手机溢出、可达、Today 3、Lighthouse | 控制台 3×0；手机溢出 0；可达 40/41；Today 3 桌面 568–737 / 手机 674–845；Lighthouse 98/97/99（中位 98），a11y 99 | 无（仅复跑） |
+| LAB-1 | 从上传 169 项清单筛出 8 个纯本地项目，合并为 `lab.html` 一个入口：文风指纹、中文分词、记忆宫殿、文件去重、自动记账、时间日报、压缩实验、难度标定 | 8 个模块全部有输出；桌面 1080/760 与手机 390/844 均 `overflow=false`；`consoleErrors=[]`；Lighthouse 0.99 / 1 / 1 / 1；工具页变 22 tiles，`lab.html` 200 | `backup/2026-12-14-pre-lab/` |
+| LAB-version | 版本单源由 `20261213r1` 升到 `20261213r2`；42 页 499 处资源统一切换；新页面纳入可达图 | `VERSION=20261213r2`、`HTML_FILES=42`、`FAIL_COUNT=0`；可达 `41/42`（404 预期不可达） | `backup/2026-12-13-pre-p0/v8/`（版本源旧文件） |
+| GAMES-1 | 新增 `games.html` 棋牌室：中国象棋完整规则、本地双人/人机、三级 AI、悔棋、走子记录；工具页与“更多”面板加入口；斗地主标为下一版，不做联网/金币/下注 | 90 个棋盘点、32 枚棋子；人机两步后悔棋可回到开局；本地双人两步正常；390 宽 0 溢出；控制台 0；Lighthouse 桌面 100/100/100/100；实现、布局压缩与复验共 46 分钟 | `backup/2026-12-14-pre-games/` |
+| GAMES-version | 版本单源由 `20261213r2` 升到 `20261213r5`；43 页 511 处资源统一切换；SW 预缓存加入实验室与棋牌室；旧 cache 清理复验 | `VERSION=20261213r5`、`HTML_FILES=43`、`VERSION_REFERENCES=511`、`FAIL_COUNT=0`；cache 仅 `nexus-v9-20261213r5`；旧 r4 cache 已删 | `backup/2026-12-13-pre-p0/v8/`（版本源旧文件） |
+
+| OPT-audit | 全面优化先只测不改：43 页×2 视口矩阵（`tools/audit/full-audit.js`）+ 对比度/元信息/依赖扫描（`deep-audit.js`）+ 仓库既有 66 套件全量 QA | 矩阵 86 行：控制台 0／页面异常 0／横向溢出 0／重复 id 0／图片缺 alt 0／无名控件 0；桌面 load 中位 43ms；残留小字 20 处、小触控目标 11 页；全量 QA **16 个套件失败** | 不适用（未改站点） |
+| OPT-1 SW 真升级 | 版本收成单一来源后 sw.js 字节不再随版本变化、`updateViaCache` 默认 `imports` 又会把旧 version.js 从 HTTP 缓存读回来，导致新 SW 装上却算出旧 cache 名、旧缓存永不清 | sw.js 加 `BUILD_STAMP`（由 `stamp-version.ps1` 每次改写）+ `core.js` 注册改 `{ updateViaCache: 'none' }`；activate 只清 `nexus-v9-` 前缀。真发版模拟：cache `nexus-v9-20261213r6` → `…-probe` 且旧 cache 删除；回滚同样通过（sw-upgrade 9/9、sw-rollback 9/9、sw-cache-hygiene 全过） | `backup/2026-12-14-pre-opt/v8/sw.js`、`assets/core.js` |
+| OPT-2 首屏去阻塞 | head 里 `version.js` 是唯一同步脚本，43 页首屏都被它卡一次往返 | 43 页全部改 `defer`（仍在所有 defer 脚本之前，执行顺序不变）；`html-hygiene` 阻塞脚本 43 → 0 | `backup/2026-12-14-pre-opt/v8/`（43 页 HTML） |
+| OPT-3 可读性与可点性 | 8/8.5px 小字 20 处；`.nx-brand` 124×22、返回链接 19px 高、指标摘要 16px 高 | 小字统一 9.5px（v9.css×3、hub.css、workshop.css、xuanji 角标）；`.nx-brand`/`.back`/`summary` 补 ≥24px；`a11y-touch` 失败 → 通过 | `backup/2026-12-14-pre-opt/v8/assets/`、`xuanji/xuanji.css` |
+| OPT-4 棋牌页对比度与键盘 | 棋盘渐变底让对比度不可测；红子在木色上仅 2.62:1；页签只有 role=tab，无方向键 | 补纯色等效底 + 河界文字 `.56→.9` + 红子 `#a53628→#8b1f14`（3.59:1）；页签补方向键/Home/End + roving tabindex。`a11y-contrast` 43 页 5146 节点不达 AA 的页 1 → 0；`a11y-forms` 通过 | `backup/2026-12-14-pre-opt/v8/assets/games.css`、`games.js`、`games.html` |
+| OPT-5 元信息与门禁对齐 | 404/offline 缺 og、玄机缺 og 四件套、manifest 缺实验室/棋牌室入口；9 个套件还写死"41 页 + 从 sw.js 抠版本" | 补 og 7 处、manifest 2 个 shortcut、玄机页脚改读 `NEXUS_VERSION`；新增 `_version-lib.js`，套件改按磁盘 HTML 数与 `assets/version.js` 判定。全量 QA：16 失败 → **0 失败（66 套件 + rollback 全绿，`tools/audit/qa-run-r6.log`）** | `backup/2026-12-14-pre-opt/`、`docs/plans/NEXUS-X/v3/impl-tests/`（改动前未单独备份，按 git 历史回退） |
+| OPT-version | 版本 `20261213r5` → `20261213r6`；43 页 511 处资源参数切换；打 r6 发布包 | `VERSION=20261213r6`、`HTML_FILES=43`、`HTML_VERSION_REFERENCES=511`、`FAIL_COUNT=0`；`NEXUS-V9-20261213r6.zip` 125 文件 / 827.5KB / SHA `90002b07…`，`--check` 0 错 0 警 | `backup/2026-12-13-pre-p0/v8/`（版本源旧文件） |
+
+| V10-T05–T08 | 方向 B「极客赛博控制台」设计系统：`tokens.css` 换深蓝黑/青/琥珀色板与亮色；新增 `v10.css` 覆盖 42 个 v9 页面（xuanji 保留米色主体仅同步顶栏）；`core.js`/`plus.js` 主导航与移动 dock 统一 5 项（今日/工具/联机/内容/我的）；`community.html` 改 `noindex, nofollow` 并移除全站入口；首页新 Hero/Today 卡/6 模块矩阵；games 重写；AI/情报/个人等统一控制台页头 | 43 页中 42 页引用 v10.css；首页 DOM 404→430（≤500）；导航实测 5 项、标题 43 页唯一；`a11y-contrast` 43 页 5230 元素 0 违规；`a11y-touch` 0 小目标/0 小字；截图 10 页桌面 + 4 页移动目视通过 | `backup/2026-12-24-pre-v10-impl/`、`backup/2026-12-23-pre-v10/` |
+| V10-T09–T12 | 联机大厅：`games.html` 三 Tab（默认联机大厅 / 本地对弈 / 斗地主待开），新增 `online-config.js`（空配置=本机演示）与 `online.js`（localStorage 共享房间 + BroadcastChannel + 450ms 轮询 = 本机多标签 E2E 实测：建房/加入/走子同步/和棋/再来一局全过，`errors []`）；实现远程 Supabase 通道 + `online-schema.sql`（RLS/CAS/触发器/过期清理，静态审查未真库执行）；游客免登录、6 位码、30 分钟过期、刷新恢复 | 双标签 E2E 通过；远程 Supabase 未联调（如实标注）；games 页面移动端无横向溢出、0 控制台错误 | 新增文件；`backup/2026-12-24-pre-v10-impl/` |
+| V10-T13–T15 | 全站回归与性能修复：`deploy-readiness` 首轮因无 V10 ZIP 失败→构建发布包后 16/16；`perf-budget` 首轮平均传输 461.3KB > 460KB→`v9.css` clean-css 压缩 57,754→43,833B 后 **448.1KB**；`games.css` 8.5px→9.5px、`v10.css` 补 `.r-link` 26px；`community` 隐藏后 `structure-consistency`/`nav6` 适配 | 二轮 69 RUN `QA_PASS`（`docs/reports/qa-20261224-135916.log`）；43 页 full-audit：0 console/page error / 0 溢出 / 0 重复 id / 0 小字 / 0 小目标，桌面 load 中位 69→49ms；deep-audit 对比度 0 违规、无新外链/无外网字体；index 传输 543.9KB；gzip 平均 135.6KB | `backup/2026-12-24-pre-v10-impl/`；小修均在当前文件 |
+| V10-T16 | 版本收口 `20261224a`：43 页 V9→V10 标题、41 页 theme-color、SW `nexus-v10-` 缓存前缀与 191 条预缓存；`build_release.py` 改 V10 命名并加 `v10.css`/`online-config.js`/`online.js` 必需项；生成发布包与清单 | `NEXUS-V10-20261224a.zip` 128 文件 / 845.6 KB / 865,944 字节 / SHA256 `9c65004bdbb7e171a2ff34d22d359905576537cfdeecd5dfe2279fc166b32371`；`--check` 0 错 0 警；`deploy-readiness` 16/16、`ledger-truth` 9/9、`sw-cache-hygiene` 11/11（`nexus-v10-20261224a`）；未部署 | `backup/2026-12-24-pre-v10-impl/` |
+
+> 后续 R1–R5 每完成一项，立即在本表追加一行：改了什么、哪个数字变了、回滚到哪个备份。没有前后证据的行不写。
