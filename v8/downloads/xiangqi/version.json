@@ -1,12 +1,12 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 14,
-  "versionName": "0.4.1",
+  "versionCode": 15,
+  "versionName": "0.4.2",
   "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "sha256": "566d3a39a6350cc19b27ef470b12dad0bd22a92765e8815c038177545e855886",
-  "size": 56394487,
+  "sha256": "17785a934a6a4fd55763f987b047daae28157863a6daa593494cd0c2a024fa5d",
+  "size": 56394947,
   "publishedAt": "2026-12-30",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "v0.4.1：修复自动读盘在持续动画对局中永远不触发识别、结果被丢弃、二次确认被取消的问题；新增该场景截图回归。"
+  "notes": "v0.4.2：更新下载支持 HTTP Range 断点续传与退出后续传；APK 改为本站 CDN 下载；修复更新页大文件下载体验。"
 }
