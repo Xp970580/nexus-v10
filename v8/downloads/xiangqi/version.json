@@ -1,12 +1,12 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 17,
-  "versionName": "0.5.1",
+  "versionCode": 18,
+  "versionName": "0.5.2",
   "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "sha256": "510a4e7d556e8dafc21200748d19ffde152358f0a7d9a0ff01949165b2a3d369",
-  "size": 56418455,
+  "sha256": "bb34d34ee84af88a19807b0faef0e1d1ccea67454a95dc6710bafaf94ec25a61",
+  "size": 56419511,
   "publishedAt": "2026-12-30",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "v0.5.1：修复字体兜底模板缺失俥/傌/砲并加异体字门限（天天象棋开局回归全对）；自动读盘等待隐藏箭头后的干净帧、提示条变化不再漏帧、新盘面重算时清理旧箭头；核对棋盘保持执黑朝向；改进解释与同路多兵记谱。"
+  "notes": "v0.5.2：修复黑边棋谱格点错行、低置信棋盘拒绝输出、同帧确认旧帧回灌、PV 路线起点与更新 416 续传恢复；95 项测试全过。"
 }
