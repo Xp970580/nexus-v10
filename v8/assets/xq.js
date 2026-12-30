@@ -2,13 +2,13 @@
 (function () {
   'use strict';
 
-  var FALLBACK_VERSION = '0.4.2';
+  var FALLBACK_VERSION = '0.5.0';
   var FALLBACK_APK_URL = 'https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk';
   var staticInfo = {
     versionName: FALLBACK_VERSION,
     apkParts: [],
     apkUrl: FALLBACK_APK_URL,
-    size: 56394947
+    size: 56414203
   };
   var latestInfo = null;
   var busy = false;

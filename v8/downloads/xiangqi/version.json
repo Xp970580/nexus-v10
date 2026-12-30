@@ -1,12 +1,12 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 15,
-  "versionName": "0.4.2",
+  "versionCode": 16,
+  "versionName": "0.5.0",
   "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "sha256": "17785a934a6a4fd55763f987b047daae28157863a6daa593494cd0c2a024fa5d",
-  "size": 56394947,
+  "sha256": "15444c1cb3e030497fb22a7e9491416da01e89f2301d885475f6a0d917f4001b",
+  "size": 56414203,
   "publishedAt": "2026-12-30",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "v0.4.2：更新下载支持 HTTP Range 断点续传与退出后续传；APK 改为本站 CDN 下载；修复更新页大文件下载体验。"
+  "notes": "v0.5.0：屏幕箭头路线、棋盘格点对齐、读盘冲突保护与手动核对、只在我方回合用标准皮卡鱼思考（约1.5秒）、提示条不挡棋盘、设置可调"
 }
