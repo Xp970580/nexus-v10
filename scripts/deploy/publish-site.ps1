@@ -1,8 +1,12 @@
-# NEXUS 站点自动发布：统一版本戳 → 校验/打包 → 用 Netlify CLI 发布到 likui-god → 上线复验
+# NEXUS 站点自动发布（GitHub → Netlify）
+# 流程：统一版本戳 → 本地校验/归档 → git commit → git push origin main → Netlify 自动构建 → 线上版本复验
+#
 # 用法：
-#   pwsh -NoProfile -File scripts\deploy\publish-site.ps1 -Bump
-#   pwsh -NoProfile -File scripts\deploy\publish-site.ps1 -Version 20261230c -Message "改了什么"
-#   pwsh -NoProfile -File scripts\deploy\publish-site.ps1 -NoDeploy -SkipArchive   # 只本地整理版本戳
+#   pwsh -NoProfile -File scripts\deploy\publish-site.ps1 -Bump -Message "改了什么"
+#   pwsh -NoProfile -File scripts\deploy\publish-site.ps1 -Version 20261230e -Message "改了什么"
+#   pwsh -NoProfile -File scripts\deploy\publish-site.ps1 -NoDeploy -SkipArchive   # 只本地整理版本戳，不提交不推送
+#
+# 说明：不再使用本机 Netlify CLI 上传，也不再手动拖 ZIP。推送到 main 后由 Netlify 的 GitHub 集成自动部署。
 param(
   [string]$Version = '',
   [switch]$Bump,
@@ -13,12 +17,12 @@ param(
 $ErrorActionPreference = 'Stop'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 Set-Location $Root
-$Site = 'likui-god'
-$SiteUrl = "https://$Site.netlify.app"
-$Node = (Get-Command node -ErrorAction Stop).Source
-$Cli = Join-Path $Root 'tools\netlify-cli\node_modules\netlify-cli\bin\run.js'
+$Branch = 'main'
+$Remote = 'origin'
+$SiteUrl = 'https://likui-god.netlify.app'
 $VerFile = Join-Path $Root 'v8\assets\version.js'
-if (-not (Test-Path -LiteralPath $Cli)) { throw "缺少本地 Netlify CLI：$Cli" }
+$Git = (Get-Command git -ErrorAction Stop).Source
+$Node = (Get-Command node -ErrorAction Stop).Source
 
 function Get-SiteVersion {
   $t = Get-Content -LiteralPath $VerFile -Raw -Encoding UTF8
@@ -34,6 +38,14 @@ function Get-NextVersion([string]$cur) {
   }
   return "${today}a"
 }
+
+# 确认仓库、分支、远端都正确
+$top = (& $Git rev-parse --show-toplevel 2>$null | Out-String).Trim()
+if ($LASTEXITCODE -ne 0 -or (Resolve-Path $top).Path -ne $Root) { throw "当前目录不是 NEXUS Git 仓库根目录：$Root" }
+$curBranch = (& $Git rev-parse --abbrev-ref HEAD).Trim()
+if ($curBranch -ne $Branch) { throw "当前在分支 $curBranch，自动部署只允许 $Branch；请先切换。" }
+$remoteUrl = (& $Git remote get-url $Remote 2>$null | Out-String).Trim()
+if ($LASTEXITCODE -ne 0 -or -not $remoteUrl) { throw "未配置 Git 远端 $Remote" }
 
 $cur = Get-SiteVersion
 if ($Bump -and -not $Version) { $Version = Get-NextVersion $cur }
@@ -53,42 +65,49 @@ if ($LASTEXITCODE -ne 0) { throw 'stamp-version.ps1 失败' }
 if ($LASTEXITCODE -ne 0) { throw 'version-check.ps1 失败' }
 
 if (-not $SkipArchive) {
-  Write-Output '[2/4] 构建并校验发布包（ZIP 仅作归档，不再手动拖拽）…'
-  $zip = Join-Path $Root "releases\NEXUS-V10-$cur.zip"
+  Write-Output '[2/4] 构建并校验发布包（ZIP 仅作本地归档，不再上传或拖拽）…'
   & python (Join-Path $Root 'scripts\build\build_release.py') --version $cur --force
   if ($LASTEXITCODE -ne 0) { throw 'build_release.py 校验失败，已中止发布' }
 }
 else { Write-Output '[2/4] 已跳过归档 ZIP 构建' }
 
-if ($NoDeploy) { Write-Output "本地检查通过：$cur（NoDeploy，不发布）"; exit 0 }
+if ($NoDeploy) { Write-Output "本地检查通过：$cur（NoDeploy，不提交、不推送）"; exit 0 }
 
-Write-Output "[3/4] 发布到 Netlify 项目 $Site …"
+Write-Output "[3/4] 提交并推送 $Branch，触发 Netlify 自动部署…"
+& $Git add -A -- v8 netlify.toml
+if ($LASTEXITCODE -ne 0) { throw 'git add 失败' }
+& $Git diff --cached --quiet
+if ($LASTEXITCODE -eq 0) { throw '没有可提交的站点改动（v8 / netlify.toml）；如只改版本号请确认版本号有变化。' }
 $msg = if ($Message) { $Message } else { "NEXUS V10 $cur 自动发布" }
-$outLines = & $Node $Cli deploy --prod --dir v8 --functions v8/netlify/functions --site $Site --no-build --message $msg --json 2>&1
-$code = $LASTEXITCODE
-$outText = ($outLines | Out-String).Trim()
-$logPath = Join-Path $Root "releases\deploy-$Site-$cur.json"
-[IO.File]::WriteAllText($logPath, $outText, [Text.UTF8Encoding]::new($false))
-if ($code -ne 0) { Write-Output $outText; throw "Netlify 发布失败（退出码 $code），日志：$logPath" }
-$start = $outText.IndexOf('{'); $end = $outText.LastIndexOf('}')
-if ($start -lt 0 -or $end -le $start) { Write-Output $outText; throw '无法解析 Netlify 发布输出' }
-$dep = $outText.Substring($start, $end - $start + 1) | ConvertFrom-Json
-Write-Output "deploy_id=$($dep.deploy_id) url=$($dep.deploy_url)"
+& $Git commit -m $msg
+if ($LASTEXITCODE -ne 0) { throw 'git commit 失败' }
+$commit = (& $Git rev-parse --short HEAD).Trim()
+$pushed = $false
+for ($i = 1; $i -le 3; $i++) {
+  & $Git push $Remote $Branch
+  if ($LASTEXITCODE -eq 0) { $pushed = $true; break }
+  Write-Output "git push 第 $i 次失败，稍后重试…"
+  Start-Sleep -Seconds 4
+}
+if (-not $pushed) { throw 'git push 失败；本地提交已保留，可稍后手动 git push origin main' }
+Write-Output "已推送 commit $commit 到 $Remote/$Branch"
 
-Write-Output '[4/4] 复验线上版本…'
+Write-Output '[4/4] 等待 Netlify 自动构建并复验线上版本…'
 $ok = $false
-for ($i = 1; $i -le 12; $i++) {
-  Start-Sleep -Seconds 3
+$lastErr = ''
+for ($i = 1; $i -le 36; $i++) {
+  Start-Sleep -Seconds 5
   try {
-    $r = Invoke-WebRequest -Uri "$SiteUrl/assets/version.js?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -UseBasicParsing -TimeoutSec 20
-    $h = Invoke-WebRequest -Uri "$SiteUrl/xq.html?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -UseBasicParsing -TimeoutSec 20
-    $m = Invoke-WebRequest -Uri "$SiteUrl/downloads/xiangqi/version.json?t=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" -UseBasicParsing -TimeoutSec 20
+    $stamp = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+    $r = Invoke-WebRequest -Uri "$SiteUrl/assets/version.js?t=$stamp" -UseBasicParsing -TimeoutSec 20
+    $h = Invoke-WebRequest -Uri "$SiteUrl/xq.html?t=$stamp" -UseBasicParsing -TimeoutSec 20
+    $m = Invoke-WebRequest -Uri "$SiteUrl/downloads/xiangqi/version.json?t=$stamp" -UseBasicParsing -TimeoutSec 20
     if ($r.Content -match [regex]::Escape("NEXUS_VERSION = '$cur'") -and $h.Content -match [regex]::Escape("?v=$cur") -and $m.StatusCode -eq 200) {
       $ok = $true; break
     }
   } catch { $lastErr = $_.Exception.Message }
 }
-if (-not $ok) { throw "上线复验未通过：线上尚未出现版本 $cur（$lastErr）" }
+if (-not $ok) { throw "推送成功，但 $SiteUrl 尚未出现版本 $cur（请到 Netlify 项目 likui-god 的 Deploys 查看构建日志；$lastErr）" }
 $manifest = $m.Content | ConvertFrom-Json
-Write-Output "PASS 线上已生效：站点版本 $cur；APK 版本 v$($manifest.versionName) / versionCode $($manifest.versionCode)；分片 $($manifest.apkParts.Count) 个"
+Write-Output "PASS 自动部署已生效：站点版本 $cur；APK v$($manifest.versionName) / versionCode $($manifest.versionCode)"
 Write-Output "线上首页：$SiteUrl/   更新页：$SiteUrl/xq.html"
