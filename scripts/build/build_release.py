@@ -3,7 +3,7 @@
 """
 NEXUS V10 · 发布包构建与校验
 ============================
-一条命令从 v8/ 生成可直接拖到 Netlify Drop 的 ZIP：
+一条命令从 v8/ 生成本地归档/校验用 ZIP（正式上线走 scripts/deploy/publish-site.ps1 的 GitHub→Netlify 自动部署）：
   - ZIP 根目录就是 index.html，不套 v8/ 这一层
   - 排除备份、中间产物、.docx/.zip/.py 等不该发布的文件
   - 构建前在临时副本上做版本戳统一、结构/引用/敏感信息检查
@@ -453,7 +453,7 @@ def main():
         print(f"清单：{manifest_path}")
         print(f"SHA256：{manifest['zipSha256']}")
         print(f"文件数：{manifest['fileCount']}  压缩包：{manifest['zipBytes'] / 1024:.1f} KB")
-        print("\n下一步：按《发布与部署检查单.md》逐项确认后再拖到 Netlify Drop。")
+        print("\n说明：ZIP 仅作本地归档与校验；正式上线请运行 scripts\\deploy\\publish-site.ps1 自动推送部署，不再手动拖 Netlify Drop。")
     finally:
         shutil.rmtree(staging_parent, ignore_errors=True)
 

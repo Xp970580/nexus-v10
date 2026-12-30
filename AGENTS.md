@@ -47,7 +47,7 @@ pwsh -NoProfile -File scripts\deploy\publish-apk.ps1 `
   -Notes "v<新版本> 更新说明"
 ```
 
-它会从 APK 读取真实包名/版本号/SHA-256，生成并上传 GitHub Release（APK + version.json），更新站点更新源，再调用 `publish-site.ps1 -Bump` 推送自动部署并复验线上。GitHub CLI 已在 `tools\gh\bin\gh.exe` 并登录 `Xp970580`。不要用微信文件传输助手发安装包。
+它会从 APK 读取真实包名/版本号/SHA-256，生成并上传 GitHub Release（APK + version.json），把站点更新清单的 `apkUrl` 指向本站 CDN 固定地址 `https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk`，再调用 `publish-site.ps1 -Bump` 推送；Netlify 构建时由 `scripts/deploy/fetch-apk.mjs` 自动从 GitHub Release 最新版拉取 APK 到站内并校验大小/SHA-256，最终复验线上版本与站内 APK 字节数。GitHub CLI 已在 `tools\gh\bin\gh.exe` 并登录 `Xp970580`。不要用微信文件传输助手发安装包。
 
 ## 红线
 
