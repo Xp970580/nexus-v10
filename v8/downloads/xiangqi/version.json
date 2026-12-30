@@ -1,15 +1,15 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 22,
-  "versionName": "0.5.6",
+  "versionCode": 23,
+  "versionName": "0.5.7",
   "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper-lite.apk",
-  "sha256": "d8a9f729b770960aa3f7fb7888074121156b45a90ced8117d60a791a6e8c51f1",
-  "size": 5704969,
+  "sha256": "f14a6d495493ae936db499e4cea339528ece8d483e7fb9b05f02da9947bdaf9a",
+  "size": 5706477,
   "fullApkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "fullSha256": "d219468fc97cf622d1225052fd3c7dfb82e4bc04663c8524f5857e1195f764cb",
-  "fullSize": 56424403,
+  "fullSha256": "0bf8ac9271d7a5cf007b137cdbe5c86cb3001e6a3751fe34cf4b3fa543fe118c",
+  "fullSize": 56425923,
   "publishedAt": "2026-12-31",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "v0.5.6：精简更新包约5.4MB复用NNUE模型 + 6路并发断点下载 + 网页完整包/App精简包双包发布"
+  "notes": "v0.5.7 修复自动读盘漏帧后永久卡冲突；新增多步合法走法追子恢复、棋盘区域指纹探针避免每秒反复隐藏箭头识别导致闪烁/误识别；隐藏箭头后等画面稳定再取干净帧；移除固定220ms丢帧窗口；诊断日志更具体；识别更及时。"
 }
