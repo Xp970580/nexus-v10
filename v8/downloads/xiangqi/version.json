@@ -1,12 +1,12 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 16,
-  "versionName": "0.5.0",
+  "versionCode": 17,
+  "versionName": "0.5.1",
   "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "sha256": "15444c1cb3e030497fb22a7e9491416da01e89f2301d885475f6a0d917f4001b",
-  "size": 56414203,
+  "sha256": "510a4e7d556e8dafc21200748d19ffde152358f0a7d9a0ff01949165b2a3d369",
+  "size": 56418455,
   "publishedAt": "2026-12-30",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "v0.5.0：屏幕箭头路线、棋盘格点对齐、读盘冲突保护与手动核对、只在我方回合用标准皮卡鱼思考（约1.5秒）、提示条不挡棋盘、设置可调"
+  "notes": "v0.5.1：修复字体兜底模板缺失俥/傌/砲并加异体字门限（天天象棋开局回归全对）；自动读盘等待隐藏箭头后的干净帧、提示条变化不再漏帧、新盘面重算时清理旧箭头；核对棋盘保持执黑朝向；改进解释与同路多兵记谱。"
 }
