@@ -19,6 +19,7 @@ tools/
 .trae/
 .vscode/
 v8/downloads/xiangqi/parts/
+v8/downloads/xiangqi/*.tmp
 *.apk
 *.bak
 

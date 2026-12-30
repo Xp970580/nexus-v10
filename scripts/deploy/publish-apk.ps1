@@ -1,6 +1,7 @@
 # 手机象棋支招器 · 一条命令发布新版 APK（GitHub Releases + 站点自动部署）
-# 流程：读取 APK 版本 → 生成 GitHub Release 资产（APK + version.json）→ 上传到 GitHub Releases
-#       → 更新站点 v8/downloads/xiangqi/version.json 与 xq.html 兜底 → 调用 publish-site.ps1 推送自动部署
+# 流程：读取 APK 版本 → 生成 GitHub Release 资产（APK + version.json）→ 上传到 GitHub Releases（留档）
+#       → 更新站点 v8/downloads/xiangqi/version.json 指向本站 CDN 固定地址与 xq.html 兜底 → 推送触发 Netlify 构建
+#       → Netlify 构建时由 fetch-apk.mjs 自动从 GitHub Release 拉取最新 APK 到站内并校验大小/SHA-256
 #
 # 用法：
 #   pwsh -NoProfile -File scripts\deploy\publish-apk.ps1 -ApkPath "D:\学习\学习\手机象棋支招器\象棋支招器-v0.4.2.apk" -Notes "这一版改了什么"
@@ -22,7 +23,7 @@ if (-not (Test-Path -LiteralPath $ApkPath)) { throw "找不到 APK：$ApkPath" }
 $ApkPath = (Resolve-Path -LiteralPath $ApkPath).Path
 $ExpectedPackage = 'com.jiahao.xiangqi'
 $Repo = 'Xp970580/nexus-v10'
-$LatestApkUrl = "https://github.com/$Repo/releases/latest/download/xiangqi-helper.apk"
+$LatestApkUrl = 'https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk'
 
 function Find-Gh {
   $envToken = if ($env:GH_TOKEN) { $env:GH_TOKEN } elseif ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } else { '' }
@@ -80,7 +81,7 @@ $manifestJson = $manifest | ConvertTo-Json -Depth 6
 [IO.File]::WriteAllText($manifestAsset, $manifestJson, [Text.UTF8Encoding]::new($false))
 [IO.File]::WriteAllText($notesAsset, $Notes, [Text.UTF8Encoding]::new($false))
 
-# 3) 更新站点更新清单（GitHub 固定最新地址，不再使用分片）
+# 3) 更新站点更新清单（指向本站 CDN 固定地址；Netlify 构建会自动同步 APK，不再使用分片）
 $downloads = Join-Path $Root 'v8\downloads\xiangqi'
 if (-not (Test-Path -LiteralPath $downloads)) { throw "缺少站点目录：$downloads" }
 [IO.File]::WriteAllText((Join-Path $downloads 'version.json'), $manifestJson, [Text.UTF8Encoding]::new($false))

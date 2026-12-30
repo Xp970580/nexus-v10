@@ -95,19 +95,22 @@ Write-Output "已推送 commit $commit 到 $Remote/$Branch"
 Write-Output '[4/4] 等待 Netlify 自动构建并复验线上版本…'
 $ok = $false
 $lastErr = ''
-for ($i = 1; $i -le 36; $i++) {
+for ($i = 1; $i -le 48; $i++) {
   Start-Sleep -Seconds 5
   try {
     $stamp = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
     $r = Invoke-WebRequest -Uri "$SiteUrl/assets/version.js?t=$stamp" -UseBasicParsing -TimeoutSec 20
     $h = Invoke-WebRequest -Uri "$SiteUrl/xq.html?t=$stamp" -UseBasicParsing -TimeoutSec 20
     $m = Invoke-WebRequest -Uri "$SiteUrl/downloads/xiangqi/version.json?t=$stamp" -UseBasicParsing -TimeoutSec 20
+    $mj = $m.Content | ConvertFrom-Json
     if ($r.Content -match [regex]::Escape("NEXUS_VERSION = '$cur'") -and $h.Content -match [regex]::Escape("?v=$cur") -and $m.StatusCode -eq 200) {
-      $ok = $true; break
+      $apk = Invoke-WebRequest -Uri "$SiteUrl/downloads/xiangqi/xiangqi-helper.apk" -Method Head -UseBasicParsing -TimeoutSec 20
+      $apkLen = [int64]$apk.Headers['Content-Length']
+      if ($apk.StatusCode -eq 200 -and $apkLen -eq [int64]$mj.size) { $ok = $true; $manifest = $mj; break }
+      $lastErr = "APK 尚未就绪：HTTP $($apk.StatusCode)，Content-Length=$apkLen，期望=$($mj.size)"
     }
   } catch { $lastErr = $_.Exception.Message }
 }
-if (-not $ok) { throw "推送成功，但 $SiteUrl 尚未出现版本 $cur（请到 Netlify 项目 likui-god 的 Deploys 查看构建日志；$lastErr）" }
-$manifest = $m.Content | ConvertFrom-Json
+if (-not $ok) { throw "推送成功，但 $SiteUrl 尚未出现版本 $cur 或站内 APK 未就绪（请到 Netlify 项目 likui-god 的 Deploys 查看构建日志；$lastErr）" }
 Write-Output "PASS 自动部署已生效：站点版本 $cur；APK v$($manifest.versionName) / versionCode $($manifest.versionCode)"
 Write-Output "线上首页：$SiteUrl/   更新页：$SiteUrl/xq.html"
