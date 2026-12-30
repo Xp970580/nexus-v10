@@ -105,12 +105,25 @@ for ($i = 1; $i -le 48; $i++) {
     $mj = $m.Content | ConvertFrom-Json
     if ($r.Content -match [regex]::Escape("NEXUS_VERSION = '$cur'") -and $h.Content -match [regex]::Escape("?v=$cur") -and $m.StatusCode -eq 200) {
       # 用 curl -I 只取响应头，避免 Invoke-WebRequest 对大文件 HEAD 异常耗时
+      $fullSize = if ($mj.fullSize) { [int64]$mj.fullSize } else { [int64]$mj.size }
       $headText = (& curl.exe -sS -I --max-time 20 "$SiteUrl/downloads/xiangqi/xiangqi-helper.apk" 2>&1 | Out-String)
       $statusMatch = [regex]::Match($headText, '(?m)^HTTP/\S+\s+(\d+)')
       $lenMatch = [regex]::Match($headText, '(?im)^Content-Length:\s*(\d+)')
       $apkLen = if ($lenMatch.Success) { [int64]$lenMatch.Groups[1].Value } else { -1 }
-      if ($statusMatch.Success -and [int]$statusMatch.Groups[1].Value -eq 200 -and $apkLen -eq [int64]$mj.size) { $ok = $true; $manifest = $mj; break }
-      $lastErr = "APK 尚未就绪：HTTP=$($statusMatch.Groups[1].Value)，Content-Length=$apkLen，期望=$($mj.size)"
+      $fullReady = ($statusMatch.Success -and [int]$statusMatch.Groups[1].Value -eq 200 -and $apkLen -eq $fullSize)
+      # 双包清单：额外确认精简更新包也已同步到站内
+      $liteReady = $true
+      $liteErr = ''
+      if ($fullReady -and $mj.fullSize) {
+        $liteHead = (& curl.exe -sS -I --max-time 20 "$SiteUrl/downloads/xiangqi/xiangqi-helper-lite.apk" 2>&1 | Out-String)
+        $liteStatus = [regex]::Match($liteHead, '(?m)^HTTP/\S+\s+(\d+)')
+        $liteLenMatch = [regex]::Match($liteHead, '(?im)^Content-Length:\s*(\d+)')
+        $liteLen = if ($liteLenMatch.Success) { [int64]$liteLenMatch.Groups[1].Value } else { -1 }
+        $liteReady = ($liteStatus.Success -and [int]$liteStatus.Groups[1].Value -eq 200 -and $liteLen -eq [int64]$mj.size)
+        if (-not $liteReady) { $liteErr = "；精简更新包未就绪：HTTP=$($liteStatus.Groups[1].Value)，Content-Length=$liteLen，期望=$($mj.size)" }
+      }
+      if ($fullReady -and $liteReady) { $ok = $true; $manifest = $mj; break }
+      $lastErr = "APK 尚未就绪：HTTP=$($statusMatch.Groups[1].Value)，Content-Length=$apkLen，期望=$fullSize$liteErr"
     }
   } catch { $lastErr = $_.Exception.Message }
 }

@@ -12,6 +12,7 @@
 # 依赖：GitHub CLI（gh）已登录，或设置 GH_TOKEN；脚本优先查找 tools\gh\bin\gh.exe。
 param(
   [Parameter(Mandatory = $true)][string]$ApkPath,
+  [string]$LiteApkPath = '',
   [string]$Notes = '',
   [switch]$PrepareOnly,
   [switch]$NoPush,
@@ -24,6 +25,7 @@ $ApkPath = (Resolve-Path -LiteralPath $ApkPath).Path
 $ExpectedPackage = 'com.jiahao.xiangqi'
 $Repo = 'Xp970580/nexus-v10'
 $LatestApkUrl = 'https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk'
+$LatestLiteApkUrl = 'https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper-lite.apk'
 
 function Find-Gh {
   $envToken = if ($env:GH_TOKEN) { $env:GH_TOKEN } elseif ($env:GITHUB_TOKEN) { $env:GITHUB_TOKEN } else { '' }
@@ -49,7 +51,26 @@ if ($pkg -ne $ExpectedPackage) { throw "APK 包名不对：$pkg（应为 $Expect
 $versionCode = [int]$codeText
 $size = (Get-Item -LiteralPath $ApkPath).Length
 $sha = (Get-FileHash -LiteralPath $ApkPath -Algorithm SHA256).Hash.ToLowerInvariant()
-Write-Output "APK：$pkg v$ver ($versionCode)，$([math]::Round($size / 1MB, 2)) MB，SHA-256=$sha"
+Write-Output "完整 APK：$pkg v$ver ($versionCode)，$([math]::Round($size / 1MB, 2)) MB，SHA-256=$sha"
+
+# 1b) 可选精简更新包（不含 NNUE 模型，供 App 内更新快速下载）；版本必须与完整包一致
+$hasLite = -not [string]::IsNullOrWhiteSpace($LiteApkPath)
+$liteSize = $size
+$liteSha = $sha
+if ($hasLite) {
+  if (-not (Test-Path -LiteralPath $LiteApkPath)) { throw "找不到精简更新包：$LiteApkPath" }
+  $LiteApkPath = (Resolve-Path -LiteralPath $LiteApkPath).Path
+  $liteBadging = (& $aapt dump badging $LiteApkPath 2>&1 | Select-Object -First 1 | Out-String).Trim()
+  if ($liteBadging -notmatch "package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'") { throw "无法解析精简更新包版本信息：$liteBadging" }
+  $litePkg, $liteCodeText, $liteVer = $Matches[1], $Matches[2], $Matches[3]
+  if ($litePkg -ne $ExpectedPackage) { throw "精简更新包包名不对：$litePkg（应为 $ExpectedPackage）" }
+  if ([int]$liteCodeText -ne $versionCode -or $liteVer -ne $ver) {
+    throw "精简更新包版本与完整包不一致：$liteVer ($liteCodeText) vs $ver ($versionCode)"
+  }
+  $liteSize = (Get-Item -LiteralPath $LiteApkPath).Length
+  $liteSha = (Get-FileHash -LiteralPath $LiteApkPath -Algorithm SHA256).Hash.ToLowerInvariant()
+  Write-Output "精简更新包：$litePkg v$liteVer ($liteCodeText)，$([math]::Round($liteSize / 1MB, 2)) MB，SHA-256=$liteSha"
+}
 
 # 2) 准备 GitHub Release 资产（本地暂存，release/ 已被 .gitignore 忽略）
 if (-not $Notes) {
@@ -61,18 +82,27 @@ if (-not $Notes) {
 $releaseDir = Join-Path $Root "releases\github\v$ver"
 New-Item -ItemType Directory -Path $releaseDir -Force | Out-Null
 $apkAsset = Join-Path $releaseDir 'xiangqi-helper.apk'
+$liteApkAsset = Join-Path $releaseDir 'xiangqi-helper-lite.apk'
 $manifestAsset = Join-Path $releaseDir 'version.json'
 $notesAsset = Join-Path $releaseDir 'release-notes.md'
-if (-not $PrepareOnly) { Copy-Item -LiteralPath $ApkPath -Destination $apkAsset -Force }
+if (-not $PrepareOnly) {
+  Copy-Item -LiteralPath $ApkPath -Destination $apkAsset -Force
+  if ($hasLite) { Copy-Item -LiteralPath $LiteApkPath -Destination $liteApkAsset -Force }
+}
 
+# 旧版 App（<=v0.5.5）只认识 apkUrl/size/sha256：有精简包时指向精简包，保证 App 内更新下载小包；
+# 网页端下载完整包，使用 fullApkUrl/fullSize/fullSha256；没有精简包时全部指向完整包。
 $manifest = [ordered]@{
   app = 'xiangqi-helper'
   packageName = $pkg
   versionCode = $versionCode
   versionName = $ver
-  apkUrl = $LatestApkUrl
-  sha256 = $sha
-  size = $size
+  apkUrl = if ($hasLite) { $LatestLiteApkUrl } else { $LatestApkUrl }
+  sha256 = if ($hasLite) { $liteSha } else { $sha }
+  size = if ($hasLite) { $liteSize } else { $size }
+  fullApkUrl = $LatestApkUrl
+  fullSha256 = $sha
+  fullSize = $size
   publishedAt = (Get-Date -Format 'yyyy-MM-dd')
   pageUrl = 'https://likui-god.netlify.app/xq.html'
   notes = $Notes
@@ -120,12 +150,15 @@ $releaseTitle = "手机象棋支招器 v$ver"
 & $gh auth status --hostname github.com *> $null
 if ($LASTEXITCODE -ne 0) { throw 'GitHub CLI 尚未登录。请运行 gh auth login（或设置 GH_TOKEN）后重试。' }
 & $gh release view $tag --repo $Repo *> $null
-if ($LASTEXITCODE -eq 0) {
+$releaseExists = ($LASTEXITCODE -eq 0)
+$uploadAssets = @($apkAsset, $manifestAsset)
+if ($hasLite) { $uploadAssets += $liteApkAsset }
+if ($releaseExists) {
   Write-Output "Release $tag 已存在，覆盖上传 APK 与 version.json…"
-  & $gh release upload $tag $apkAsset $manifestAsset --repo $Repo --clobber
+  & $gh release upload $tag @uploadAssets --repo $Repo --clobber
 } else {
   Write-Output "创建 GitHub Release $tag 并上传 APK 与 version.json…"
-  & $gh release create $tag $apkAsset $manifestAsset --repo $Repo --title $releaseTitle --notes-file $notesAsset
+  & $gh release create $tag @uploadAssets --repo $Repo --title $releaseTitle --notes-file $notesAsset
 }
 if ($LASTEXITCODE -ne 0) { throw 'GitHub Release 上传失败' }
 
