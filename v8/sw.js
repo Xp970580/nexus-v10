@@ -5,7 +5,7 @@ importScripts('./assets/version.js');
 // 构建戳：由 tools/stamp-version.ps1 写入。
 // 浏览器判断 SW 是否更新只看 sw.js 自身字节，所以版本号虽在 version.js，
 // 这里仍要留一行随版本变化的戳，否则升版后 SW 不会重装、旧缓存也不会被清。
-const BUILD_STAMP = '20261230k';
+const BUILD_STAMP = '20261230l';
 const VERSION = self.NEXUS_VERSION;
 if (!VERSION) throw new Error('[NEXUS] version.js 未提供 NEXUS_VERSION');
 const CACHE = 'nexus-v10-' + VERSION;

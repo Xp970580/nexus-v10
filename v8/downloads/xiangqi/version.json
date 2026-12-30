@@ -1,12 +1,12 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 19,
-  "versionName": "0.5.3",
+  "versionCode": 20,
+  "versionName": "0.5.4",
   "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "sha256": "d84a690299bee45e58285aa9020eb11da759648b2898d371ba33298d44b4839a",
-  "size": 56419847,
+  "sha256": "1203240a605a7bd853a86104ea33e5f85c752f6b951860d319e81c820a18356a",
+  "size": 56421223,
   "publishedAt": "2026-12-30",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "修复跨版本更新续传串包、自动读盘提示条整屏坐标、悬浮回传棋盘残留参数；95项测试全过，Lint 0错误。"
+  "notes": "v0.5.4：深度检查全部代码，修复悬浮窗并发/旧回调/可见性门禁、确认走棋方与箭头方向、棋力切换清旧结果、候选去重、取消更彻底、断点续传416自动重下"
 }
