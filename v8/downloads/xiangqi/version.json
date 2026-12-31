@@ -1,15 +1,15 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 26,
-  "versionName": "0.5.10",
+  "versionCode": 27,
+  "versionName": "0.5.11",
   "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper-lite.apk",
-  "sha256": "de73da31423836863e9868091b5332e5413374bab3b56634888e8cd16bc82cb0",
-  "size": 2617596,
+  "sha256": "8e05195be3215d7df1fc465715720a30294a31caa957f336d15c4b43cd20e191",
+  "size": 2618156,
   "fullApkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "fullSha256": "ade5c7768118cea08408e75087c49dc4e5cf6aa5b3a4726c6aa40e5a540583a9",
-  "fullSize": 53337078,
+  "fullSha256": "d8252379dbc5124e854046b9854a2fb1d04cc80113a6e8ac317a810c79ae6354",
+  "fullSize": 53337642,
   "publishedAt": "2026-12-31",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "v0.5.10：改用棋子布局粗指纹判断走子/稳定，忽略选中光圈与落点动画，修复对局中一直卡在“正在识别棋盘…”不出建议的问题；更新后请重新打开支招器再进对局。"
+  "notes": "v0.5.11：修复读盘冲突卡死——同一新盘面连续多帧确认后自动重新同步；拦截多出第三枚车等明显误识别；更新后重开支招器再进对局。"
 }
