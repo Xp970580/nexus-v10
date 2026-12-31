@@ -1,15 +1,15 @@
 {
   "app": "xiangqi-helper",
   "packageName": "com.jiahao.xiangqi",
-  "versionCode": 25,
-  "versionName": "0.5.9",
+  "versionCode": 26,
+  "versionName": "0.5.10",
   "apkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper-lite.apk",
-  "sha256": "e1837dd71dba8182282a278dfd2d520a55eaee3209a365ff94cf2645f0017848",
+  "sha256": "de73da31423836863e9868091b5332e5413374bab3b56634888e8cd16bc82cb0",
   "size": 2617596,
   "fullApkUrl": "https://likui-god.netlify.app/downloads/xiangqi/xiangqi-helper.apk",
-  "fullSha256": "315fab95cf15c1ac8d0128c1f36fb4e44cb8d2aa79e9ffcdcfc1dbc2d4efd829",
-  "fullSize": 53337082,
+  "fullSha256": "ade5c7768118cea08408e75087c49dc4e5cf6aa5b3a4726c6aa40e5a540583a9",
+  "fullSize": 53337078,
   "publishedAt": "2026-12-31",
   "pageUrl": "https://likui-god.netlify.app/xq.html",
-  "notes": "v0.5.9 修复自动读盘取到动画中间帧、使用过时旧帧结果、识别期间提前恢复箭头导致读盘错误/冲突的问题；取帧前强制等待画面稳定。"
+  "notes": "v0.5.10：改用棋子布局粗指纹判断走子/稳定，忽略选中光圈与落点动画，修复对局中一直卡在“正在识别棋盘…”不出建议的问题；更新后请重新打开支招器再进对局。"
 }
